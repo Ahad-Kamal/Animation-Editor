@@ -1,0 +1,324 @@
+#include "Game/Gameplay/Entities/Player.hpp"
+#include "Game/Gameplay/Game.hpp"
+#include "Game/Gameplay/Entity.hpp"
+#include "Engine/Core/Engine.hpp"
+#include "Engine/Core/Clock.hpp"
+#include "Engine/Core/NamedStrings.hpp"
+#include "Engine/Renderer/Camera.hpp"
+#include "Engine/Math/MathUtils.hpp"
+#include "ThirdParty/DearImGui/imgui.h"
+
+
+//-----------------------------------------------------------------------------------------------
+Player::Player( Vec3 const& startingPosition, EulerAngles orientation )
+	:	Entity( g_game, startingPosition )
+{
+	m_orientation = orientation;
+	m_position = startingPosition;
+
+	g_engine->m_eventSys->SubscribeEventCallbackFunction( "MouseScrolled", Event_MouseScrolled );
+}
+
+//-----------------------------------------------------------------------------------------------
+Player::~Player()
+{
+
+}
+
+//-----------------------------------------------------------------------------------------------
+void Player::Update( [[maybe_unused]] float deltaSeconds )
+{
+	float systemDeltaSeconds = static_cast<float>( Clock::GetSystemClock().GetDeltaSeconds() );
+	m_position += m_velocity;
+
+	if( g_game->m_currentState == GAME_STATE_PLAY )
+	{
+		CameraControlsKeyboard( systemDeltaSeconds );
+		CameraControlsController( systemDeltaSeconds );
+	}
+
+	g_game->m_worldCamera->SetPosition( m_position );
+	g_game->m_worldCamera->SetOrientation( m_orientation );
+}
+
+//-----------------------------------------------------------------------------------------------
+void Player::Render() const
+{
+
+}
+
+//-----------------------------------------------------------------------------------------------
+void Player::CameraControlsKeyboard( float deltaSeconds )
+{
+	InputSystem* input = g_engine->m_input;
+
+	// Note: Come back to this later if I want the camera to be able to rotate around an arbitrary pivot instead of the origin
+	/*if( input->WasKeyJustPressed( KEYCODE_MIDDLE_MOUSE ) )
+	{
+		m_pivotPoint = GetPivotPoint();
+	}*/
+
+	ImGuiIO& io = ImGui::GetIO();
+	io.MouseDown[ 0 ] = input->IsKeyDown( KEYCODE_LEFT_MOUSE );
+
+	if( ImGui::IsWindowHovered( ImGuiHoveredFlags_AnyWindow ) || io.WantCaptureMouse )
+	{
+		return;
+	}
+	else if( input->IsKeyDown( KEYCODE_RIGHT_MOUSE ) )
+	{
+		m_velocity = Vec3();
+		input->SetCursorMode( CursorMode::FPS );
+		RotateCameraAroundCenter();
+		return;
+	}
+	else if( !input->IsKeyDown( KEYCODE_LEFT_MOUSE ) )
+	{
+		m_velocity = Vec3();
+		input->SetCursorMode( CursorMode::POINTER );
+		return;
+	}
+	else
+	{
+		input->SetCursorMode( CursorMode::FPS );
+	}
+
+	Vec3 forwardVector = m_orientation.GetForwardDir_IFwd_JLeft_KUp();
+	float speedFactor = 5.f;
+	if( input->IsKeyDown( KEYCODE_SHIFT ) )
+	{
+		speedFactor *= 10.f;
+	}
+
+	m_velocity = Vec3();
+
+	// Left and Right
+	if( input->IsKeyDown( 'A' ) )
+	{
+		m_velocity.x += forwardVector.GetRotated90DegreesAboutZ().x * deltaSeconds * speedFactor;
+		m_velocity.y += forwardVector.GetRotated90DegreesAboutZ().y * deltaSeconds * speedFactor;
+
+	}
+	if( input->IsKeyDown( 'D' ) )
+	{
+		m_velocity.x -= forwardVector.GetRotated90DegreesAboutZ().x * deltaSeconds * speedFactor;
+		m_velocity.y -= forwardVector.GetRotated90DegreesAboutZ().y * deltaSeconds * speedFactor;
+	}
+
+	// Forward and Back
+	if( input->IsKeyDown( 'W' ) )
+	{
+		m_velocity.x += forwardVector.x * deltaSeconds * speedFactor;
+		m_velocity.y += forwardVector.y * deltaSeconds * speedFactor;
+		m_velocity.z += forwardVector.z * deltaSeconds * speedFactor;
+	}
+	if( input->IsKeyDown( 'S' ) )
+	{
+		m_velocity.x -= forwardVector.x * deltaSeconds * speedFactor;
+		m_velocity.y -= forwardVector.y * deltaSeconds * speedFactor;
+		m_velocity.z -= forwardVector.z * deltaSeconds * speedFactor;
+	}
+
+	// Up and Down
+	if( input->IsKeyDown( 'Z' ) )
+	{
+		m_velocity.z += deltaSeconds * speedFactor;
+	}
+	if( input->IsKeyDown( 'C' ) )
+	{
+		m_velocity.z -= deltaSeconds * speedFactor;
+	}
+
+	// Yaw
+	if( input->m_cursorState.m_cursorMode == CursorMode::FPS )
+	{
+		m_orientation.m_yawDegrees -= input->m_cursorState.m_cursorClientDelta.x * 0.075f;
+	}
+
+	// Pitch
+	if( input->m_cursorState.m_cursorMode == CursorMode::FPS )
+	{
+		m_orientation.m_pitchDegrees += input->m_cursorState.m_cursorClientDelta.y * 0.075f;
+		m_orientation.m_pitchDegrees = GetClamped( m_orientation.m_pitchDegrees, -85.f, 85.f );
+	}
+
+	// Roll
+	if( input->IsKeyDown( 'E' ) )
+	{
+		m_orientation.m_rollDegrees += 90.f * deltaSeconds;
+		m_orientation.m_rollDegrees = GetClamped( m_orientation.m_rollDegrees, -45.f, 45.f );
+	}
+	if( input->IsKeyDown( 'Q' ) )
+	{
+		m_orientation.m_rollDegrees -= 90.f * deltaSeconds;
+		m_orientation.m_rollDegrees = GetClamped( m_orientation.m_rollDegrees, -45.f, 45.f );
+	}
+
+	// Reset
+	if( input->WasKeyJustPressed( 'H' ) )
+	{
+		m_position = Vec3();
+		m_velocity = Vec3();
+		m_orientation = EulerAngles();
+	}
+}
+
+//-----------------------------------------------------------------------------------------------
+void Player::CameraControlsController( float deltaSeconds )
+{
+	XboxController const& controller = g_engine->m_input->m_controllers[ 0 ];
+	Vec3 forwardVector = m_orientation.GetForwardDir_IFwd_JLeft_KUp();
+	float speedFactor = 5.f;
+
+	if( controller.GetButton( XboxButtonID::A ).m_isPressed )
+	{
+		speedFactor *= 10.f;
+	}
+
+	// Yaw
+	if( g_engine->m_input->m_cursorState.m_cursorMode == CursorMode::FPS )
+	{
+		m_orientation.m_yawDegrees -= controller.GetRightStick().GetPosition().x * 0.125f;
+	}
+
+	// Pitch
+	if( g_engine->m_input->m_cursorState.m_cursorMode == CursorMode::FPS )
+	{
+		m_orientation.m_pitchDegrees -= controller.GetRightStick().GetPosition().y * 0.125f;
+		m_orientation.m_pitchDegrees = GetClamped( m_orientation.m_pitchDegrees, -85.f, 85.f );
+	}
+
+	// Roll
+	if( controller.GetLeftTrigger() )
+	{
+		m_orientation.m_rollDegrees += 90.f * deltaSeconds;
+		m_orientation.m_rollDegrees = GetClamped( m_orientation.m_rollDegrees, -45.f, 45.f );
+	}
+	if( controller.GetRightTrigger() )
+	{
+		m_orientation.m_rollDegrees -= 90.f * deltaSeconds;
+		m_orientation.m_rollDegrees = GetClamped( m_orientation.m_rollDegrees, -45.f, 45.f );
+	}
+
+	// Up and Down
+	if( controller.GetButton( XboxButtonID::RIGHT_BUMPER ).m_isPressed )
+	{
+		m_velocity.z += deltaSeconds * speedFactor;
+	}
+	if( controller.GetButton( XboxButtonID::LEFT_BUMPER ).m_isPressed )
+	{
+		m_velocity.z -= deltaSeconds * speedFactor;
+	}
+
+	// Left and Right
+	if( controller.GetLeftStick().GetPosition().x > 0.5f )
+	{
+		m_velocity.x += forwardVector.GetRotated90DegreesAboutZ().x * deltaSeconds * speedFactor;
+		m_velocity.y += forwardVector.GetRotated90DegreesAboutZ().y * deltaSeconds * speedFactor;
+
+	}
+	if( controller.GetLeftStick().GetPosition().x < -0.5f )
+	{
+		m_velocity.x -= forwardVector.GetRotated90DegreesAboutZ().x * deltaSeconds * speedFactor;
+		m_velocity.y -= forwardVector.GetRotated90DegreesAboutZ().y * deltaSeconds * speedFactor;
+	}
+
+	// Forward and Back
+	if( controller.GetLeftStick().GetPosition().y > 0.5f )
+	{
+		m_velocity.x += forwardVector.x * deltaSeconds * speedFactor;
+		m_velocity.y += forwardVector.y * deltaSeconds * speedFactor;
+		m_velocity.z += forwardVector.z * deltaSeconds * speedFactor;
+	}
+	if( controller.GetLeftStick().GetPosition().y < -0.5f ) 
+	{
+		m_velocity.x -= forwardVector.x * deltaSeconds * speedFactor;
+		m_velocity.y -= forwardVector.y * deltaSeconds * speedFactor;
+		m_velocity.z -= forwardVector.z * deltaSeconds * speedFactor;
+	}
+
+	if( controller.GetButton( XboxButtonID::START ).m_isPressed && ! controller.GetButton( XboxButtonID::START ).m_wasPressedLastFrame )
+	{
+		m_position = Vec3();
+		m_velocity = Vec3();
+		m_orientation = EulerAngles();
+	}
+}
+
+//-----------------------------------------------------------------------------------------------
+void Player::RotateCameraAroundCenter( Vec3 const& pivotPoint /*= Vec3()*/ )
+{
+	InputSystem* input = g_engine->m_input;
+	Mat44 transformMatrix;
+	Vec3 translationFromPivot = m_position - pivotPoint;
+	EulerAngles rotation;
+
+	// Yaw
+	if( input->m_cursorState.m_cursorMode == CursorMode::FPS )
+	{
+		rotation.m_yawDegrees -= input->m_cursorState.m_cursorClientDelta.x * 0.075f;
+	}
+
+	// Pitch
+	if( input->m_cursorState.m_cursorMode == CursorMode::FPS )
+	{
+		m_orientation.m_pitchDegrees += input->m_cursorState.m_cursorClientDelta.y * 0.075f;
+		m_orientation.m_pitchDegrees = GetClamped( m_orientation.m_pitchDegrees, -85.f, 85.f );
+	}
+
+	// Translate to pivot
+	m_position = pivotPoint;
+	// Apply rotation
+	transformMatrix.AppendZRotation( rotation.m_yawDegrees );
+	// Translate back
+	transformMatrix.AppendTranslation3D( translationFromPivot );
+	m_position = transformMatrix.TransformPosition3D( m_position );
+
+	Mat44 lookAtMatrix = Mat44::MakeLookAtTransform( m_position, pivotPoint );
+	m_orientation.m_yawDegrees = lookAtMatrix.GetEulerAngles().m_yawDegrees;
+}
+
+//-----------------------------------------------------------------------------------------------
+Vec3 Player::GetPivotPoint()
+{
+	Vec3 fwdNormal = m_orientation.GetForwardDir_IFwd_JLeft_KUp();
+	float height = m_position.z;
+	float kValue = fwdNormal.z;
+	
+	if( fabsf( kValue ) < 0.001f )
+	{
+		return m_position;
+	}
+
+	float distToPivot = height / kValue;
+	Vec3 pivotPoint = ( fwdNormal * fabsf( distToPivot ) ) + m_position;
+
+	return pivotPoint;
+}
+
+//-----------------------------------------------------------------------------------------------
+bool Player::Event_MouseScrolled( EventArgs& args )
+{
+	if( g_game->m_currentState != GAME_STATE_PLAY )
+	{
+		return false;
+	}
+	if( g_engine->m_input->IsKeyDown( KEYCODE_MIDDLE_MOUSE ) )
+	{
+		return false;
+	}
+	if( ImGui::IsWindowHovered( ImGuiHoveredFlags_AnyWindow ) )
+	{
+		return false;
+	}
+
+	int scrollValue = args.GetValue( "ScrollValue", 0 );
+
+	Player* player = g_game->m_player;
+	Vec3 forwardVector = player->m_orientation.GetForwardDir_IFwd_JLeft_KUp();
+	player->m_velocity.x += forwardVector.x * scrollValue;
+	player->m_velocity.y += forwardVector.y * scrollValue;
+	player->m_velocity.z += forwardVector.z * scrollValue;
+
+	return true;
+}

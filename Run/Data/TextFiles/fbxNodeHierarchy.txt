@@ -1,0 +1,201 @@
+<node name='Armature' translation='(0.000000, 0.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+	<attribute type='null' name='Armature'/>
+	<node name='root' translation='(0.000000, 0.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+		<attribute type='skeleton' name='root'/>
+		<node name='pelvis' translation='(0.000000, 0.050100, 0.916700)' rotation='(104.458652, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+			<attribute type='skeleton' name='pelvis'/>
+			<node name='spine_01' translation='(0.000000, 0.138176, 0.000000)' rotation='(-7.419564, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name='spine_01'/>
+				<node name='spine_02' translation='(0.000000, 0.124035, 0.000000)' rotation='(-8.864473, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='spine_02'/>
+					<node name='spine_03' translation='(0.000000, 0.141272, 0.000000)' rotation='(-0.030784, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='spine_03'/>
+						<node name='neck_01' translation='(0.000000, 0.172891, 0.000000)' rotation='(12.744307, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='neck_01'/>
+							<node name='Head' translation='(0.000000, 0.082587, -0.000000)' rotation='(-9.024703, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='Head'/>
+							</node>
+						</node>
+						<node name='clavicle_l' translation='(0.018800, 0.140554, 0.080895)' rotation='(-86.374736, -59.463764, -3.155138)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='clavicle_l'/>
+							<node name='upperarm_l' translation='(-0.030072, 0.218582, -0.016969)' rotation='(-61.958060, 90.036073, -91.460946)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='upperarm_l'/>
+								<node name='lowerarm_l' translation='(0.000000, 0.274440, 0.000000)' rotation='(1.969033, -0.002345, 0.000010)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='lowerarm_l'/>
+									<node name='hand_l' translation='(0.000000, 0.272641, 0.000000)' rotation='(-0.987761, 0.000000, 0.000027)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='hand_l'/>
+										<node name='index_01_l' translation='(0.002000, 0.119900, 0.030900)' rotation='(0.000038, 89.999586, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='index_01_l'/>
+											<node name='index_02_l' translation='(0.000000, 0.040700, 0.000000)' rotation='(-0.000000, -0.000014, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='index_02_l'/>
+												<node name='index_03_l' translation='(-0.000000, 0.034800, 0.000000)' rotation='(-0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='index_03_l'/>
+													<node name='index_04_leaf_l' translation='(0.000000, 0.030100, 0.000000)' rotation='(-0.000000, 179.999582, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='index_04_leaf_l'/>
+													</node>
+												</node>
+											</node>
+										</node>
+										<node name='middle_01_l' translation='(-0.000400, 0.121600, 0.005200)' rotation='(-90.009134, 87.293000, -90.009182)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='middle_01_l'/>
+											<node name='middle_02_l' translation='(0.000000, 0.042347, 0.000000)' rotation='(-0.000001, -0.000014, 0.173446)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='middle_02_l'/>
+												<node name='middle_03_l' translation='(-0.000000, 0.033933, 0.000000)' rotation='(0.000001, 0.000000, -0.129453)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='middle_03_l'/>
+													<node name='middle_04_leaf_l' translation='(-0.000000, 0.034437, 0.000000)' rotation='(-0.000000, 179.999582, -0.000001)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='middle_04_leaf_l'/>
+													</node>
+												</node>
+											</node>
+										</node>
+										<node name='pinky_01_l' translation='(0.001600, 0.107700, -0.040800)' rotation='(-90.006252, 86.157550, -90.006300)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='pinky_01_l'/>
+											<node name='pinky_02_l' translation='(-0.000000, 0.040291, -0.000000)' rotation='(0.000001, -0.000014, -0.095602)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='pinky_02_l'/>
+												<node name='pinky_03_l' translation='(-0.000000, 0.027665, -0.000000)' rotation='(-0.000000, 0.000000, 0.069846)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='pinky_03_l'/>
+													<node name='pinky_04_leaf_l' translation='(-0.000000, 0.028164, 0.000000)' rotation='(-0.000000, 179.999582, -0.000003)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='pinky_04_leaf_l'/>
+													</node>
+												</node>
+											</node>
+										</node>
+										<node name='ring_01_l' translation='(-0.000100, 0.119100, -0.017100)' rotation='(-90.011641, 87.959805, -90.011689)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='ring_01_l'/>
+											<node name='ring_02_l' translation='(-0.000000, 0.039325, 0.000000)' rotation='(-0.000000, -0.000014, 0.001400)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='ring_02_l'/>
+												<node name='ring_03_l' translation='(0.000000, 0.030920, 0.000000)' rotation='(0.000001, 0.000000, -0.122281)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='ring_03_l'/>
+													<node name='ring_04_leaf_l' translation='(0.000000, 0.031823, 0.000000)' rotation='(-0.000000, 179.999582, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='ring_04_leaf_l'/>
+													</node>
+												</node>
+											</node>
+										</node>
+										<node name='thumb_01_l' translation='(0.022800, 0.027300, 0.033600)' rotation='(-24.289189, 179.960376, -29.327876)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='thumb_01_l'/>
+											<node name='thumb_02_l' translation='(-0.000000, 0.043030, -0.000000)' rotation='(-0.015570, -0.008491, 0.005497)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='thumb_02_l'/>
+												<node name='thumb_03_l' translation='(-0.000000, 0.049078, -0.000000)' rotation='(0.028409, 0.009289, -0.061339)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='thumb_03_l'/>
+													<node name='thumb_04_leaf_l' translation='(-0.000000, 0.040862, 0.000000)' rotation='(0.000038, 60.819153, 0.000059)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='thumb_04_leaf_l'/>
+													</node>
+												</node>
+											</node>
+										</node>
+									</node>
+								</node>
+							</node>
+						</node>
+						<node name='clavicle_r' translation='(-0.018800, 0.140554, 0.080895)' rotation='(-86.374736, 59.463764, 3.155138)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='clavicle_r'/>
+							<node name='upperarm_r' translation='(0.030072, 0.218582, -0.016969)' rotation='(-61.960662, -90.036073, 91.463828)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='upperarm_r'/>
+								<node name='lowerarm_r' translation='(-0.000000, 0.274440, 0.000000)' rotation='(1.969039, 0.002352, -0.000017)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='lowerarm_r'/>
+									<node name='hand_r' translation='(0.000000, 0.272641, 0.000000)' rotation='(-0.987761, -0.000000, -0.000027)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='hand_r'/>
+										<node name='index_01_r' translation='(-0.002000, 0.119900, 0.030900)' rotation='(0.000045, -89.999586, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='index_01_r'/>
+											<node name='index_02_r' translation='(-0.000000, 0.040700, 0.000000)' rotation='(-0.000000, 0.000014, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='index_02_r'/>
+												<node name='index_03_r' translation='(0.000000, 0.034800, 0.000000)' rotation='(-0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='index_03_r'/>
+													<node name='index_04_leaf_r' translation='(-0.000000, 0.030100, 0.000000)' rotation='(-0.000000, -179.999582, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='index_04_leaf_r'/>
+													</node>
+												</node>
+											</node>
+										</node>
+										<node name='middle_01_r' translation='(0.000400, 0.121600, 0.005200)' rotation='(-90.009128, -87.293000, 90.009182)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='middle_01_r'/>
+											<node name='middle_02_r' translation='(-0.000000, 0.042347, 0.000000)' rotation='(-0.000001, 0.000014, -0.173446)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='middle_02_r'/>
+												<node name='middle_03_r' translation='(0.000000, 0.033933, 0.000000)' rotation='(0.000001, -0.000000, 0.129453)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='middle_03_r'/>
+													<node name='middle_04_leaf_r' translation='(0.000000, 0.034437, 0.000000)' rotation='(-0.000000, -179.999582, 0.000001)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='middle_04_leaf_r'/>
+													</node>
+												</node>
+											</node>
+										</node>
+										<node name='pinky_01_r' translation='(-0.001600, 0.107700, -0.040800)' rotation='(-90.006245, -86.157550, 90.006307)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='pinky_01_r'/>
+											<node name='pinky_02_r' translation='(0.000000, 0.040291, -0.000000)' rotation='(0.000001, 0.000014, 0.095595)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='pinky_02_r'/>
+												<node name='pinky_03_r' translation='(0.000000, 0.027665, -0.000000)' rotation='(-0.000000, -0.000000, -0.069839)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='pinky_03_r'/>
+													<node name='pinky_04_leaf_r' translation='(0.000000, 0.028164, -0.000000)' rotation='(-0.000000, -179.999582, 0.000003)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='pinky_04_leaf_r'/>
+													</node>
+												</node>
+											</node>
+										</node>
+										<node name='ring_01_r' translation='(0.000100, 0.119100, -0.017100)' rotation='(-90.011634, -87.959805, 90.011689)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='ring_01_r'/>
+											<node name='ring_02_r' translation='(0.000000, 0.039325, 0.000000)' rotation='(0.000000, 0.000014, -0.001400)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='ring_02_r'/>
+												<node name='ring_03_r' translation='(-0.000000, 0.030920, 0.000000)' rotation='(0.000001, -0.000000, 0.122281)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='ring_03_r'/>
+													<node name='ring_04_leaf_r' translation='(-0.000000, 0.031823, 0.000000)' rotation='(-0.000000, -179.999582, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='ring_04_leaf_r'/>
+													</node>
+												</node>
+											</node>
+										</node>
+										<node name='thumb_01_r' translation='(-0.022800, 0.027300, 0.033600)' rotation='(-24.289201, -179.960376, 29.327883)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='thumb_01_r'/>
+											<node name='thumb_02_r' translation='(0.000000, 0.043030, 0.000000)' rotation='(-0.015548, 0.008489, -0.005492)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='thumb_02_r'/>
+												<node name='thumb_03_r' translation='(0.000000, 0.049078, -0.000000)' rotation='(0.028408, -0.009298, 0.061338)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='thumb_03_r'/>
+													<node name='thumb_04_leaf_r' translation='(0.000000, 0.040862, 0.000000)' rotation='(0.000037, -60.819133, -0.000059)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='thumb_04_leaf_r'/>
+													</node>
+												</node>
+											</node>
+										</node>
+									</node>
+								</node>
+							</node>
+						</node>
+					</node>
+				</node>
+			</node>
+			<node name='thigh_l' translation='(0.089000, 0.027771, 0.046024)' rotation='(165.941877, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name='thigh_l'/>
+				<node name='calf_l' translation='(0.000000, 0.400310, 0.000000)' rotation='(4.193812, -0.015001, -0.001099)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='calf_l'/>
+					<node name='foot_l' translation='(-0.000000, 0.429480, 0.000000)' rotation='(-63.885737, -0.011081, 0.053288)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='foot_l'/>
+						<node name='ball_l' translation='(0.000000, 0.173301, -0.000000)' rotation='(30.708606, -179.940651, 0.000004)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='ball_l'/>
+							<node name='ball_leaf_l' translation='(-0.000000, 0.078900, -0.000000)' rotation='(-0.000002, -0.000002, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='ball_leaf_l'/>
+							</node>
+						</node>
+					</node>
+				</node>
+			</node>
+			<node name='thigh_r' translation='(-0.089000, 0.027771, 0.046024)' rotation='(165.941877, 0.000000, 0.000001)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name='thigh_r'/>
+				<node name='calf_r' translation='(-0.000000, 0.400310, -0.000000)' rotation='(4.193812, -0.015001, -0.001099)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='calf_r'/>
+					<node name='foot_r' translation='(0.000000, 0.429480, 0.000000)' rotation='(-63.885730, -0.011081, 0.053289)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='foot_r'/>
+						<node name='ball_r' translation='(-0.000000, 0.173301, -0.000000)' rotation='(30.708606, -179.940651, 0.000004)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='ball_r'/>
+							<node name='ball_leaf_r' translation='(-0.000000, 0.078900, 0.000000)' rotation='(-0.000002, -0.000002, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='ball_leaf_r'/>
+							</node>
+						</node>
+					</node>
+				</node>
+			</node>
+		</node>
+	</node>
+</node>
+<node name='Mannequin' translation='(0.000000, 0.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+	<attribute type='mesh' name='Mannequin.001'/>
+</node>
