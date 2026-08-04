@@ -1,0 +1,53 @@
+<node name='Armature' translation='(0.000000, 0.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+	<node name='skl_root' translation='(0.000000, 49.154000, -3.790620)' rotation='(0.000000, 90.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+		<attribute type='skeleton' name=''/>
+		<node name='leg_l1' translation='(-2.457700, 0.825928, 11.550000)' rotation='(180.000000, 0.000022, 180.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+			<attribute type='skeleton' name=''/>
+			<node name='leg_l2' translation='(0.000488, -22.973200, 0.000000)' rotation='(180.000000, -0.000022, 180.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name=''/>
+				<node name='ankle_l1' translation='(0.000492, -16.066100, 0.000001)' rotation='(180.000000, 0.000022, 180.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name=''/>
+				</node>
+			</node>
+		</node>
+		<node name='leg_r1' translation='(-2.457700, 0.825912, -11.550000)' rotation='(180.000000, 0.000091, 180.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+			<attribute type='skeleton' name=''/>
+			<node name='leg_r2' translation='(0.000027, -22.973200, 0.000032)' rotation='(180.000000, 0.000022, 180.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name=''/>
+				<node name='ankle_r1' translation='(0.001968, -16.066200, 0.000025)' rotation='(180.000000, -0.000091, 180.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name=''/>
+				</node>
+			</node>
+		</node>
+		<node name='spin' translation='(0.000000, 7.779410, -0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+			<attribute type='skeleton' name=''/>
+			<node name='arm_l1' translation='(0.260825, 23.599500, 18.100000)' rotation='(0.000000, -90.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name=''/>
+				<node name='arm_l2' translation='(15.670000, 0.000000, -0.000005)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name=''/>
+					<node name='wrist_l1' translation='(15.000000, 0.000008, 0.000005)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name=''/>
+					</node>
+				</node>
+			</node>
+			<node name='arm_r1' translation='(0.260827, 23.599500, -18.100000)' rotation='(0.000000, 90.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name=''/>
+				<node name='arm_r2' translation='(15.670000, 0.000000, 0.000002)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name=''/>
+					<node name='wrist_r1' translation='(15.000000, 0.000000, -0.000001)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name=''/>
+					</node>
+				</node>
+			</node>
+			<node name='face_1' translation='(0.000000, 34.212800, -0.000000)' rotation='(180.000000, 0.000022, 180.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name=''/>
+			</node>
+		</node>
+	</node>
+</node>
+<node name='polygon0' translation='(0.000000, 0.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+	<attribute type='mesh' name=''/>
+</node>
+<node name='polygon1' translation='(0.000000, 0.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+	<attribute type='mesh' name=''/>
+</node>

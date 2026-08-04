@@ -1,0 +1,1632 @@
+<node name='Camera' translation='(735.889160, 495.830933, 692.579102)' rotation='(22.768804, 142.108328, 34.348495)' scaling='(100.000000, 100.000008, 99.999992)'>
+	<attribute type='camera' name='Camera'/>
+</node>
+<node name='Light' translation='(407.624542, 590.386230, -100.545395)' rotation='(47.533571, 107.220767, 10.743660)' scaling='(100.000008, 100.000000, 100.000000)'>
+	<attribute type='light' name='Light'/>
+</node>
+<node name='elp_body' translation='(0.000000, 0.000000, 0.000000)' rotation='(-90.000009, 0.000000, 0.000000)' scaling='(100.000000, 100.000000, 100.000000)'>
+	<attribute type='null' name='elp_body'/>
+	<node name='G_body_root' translation='(0.000000, 0.000000, 0.000000)' rotation='(89.999968, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+		<attribute type='skeleton' name='G_body_root'/>
+		<node name='G_pelvis' translation='(0.000000, 106.999992, 0.000018)' rotation='(-0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+			<attribute type='skeleton' name='G_pelvis'/>
+			<node name='G_pelvis_def' translation='(0.000000, 0.000000, -0.000000)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name='G_pelvis_def'/>
+				<node name='G_buttocks_DVR_L' translation='(10.200000, 0.000003, -7.100000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_buttocks_DVR_L'/>
+					<node name='G_buttocks_DVR_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_buttocks_DVR_L_end'/>
+					</node>
+				</node>
+				<node name='G_buttocks_DVR_R' translation='(-10.200000, 0.000003, -7.100000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_buttocks_DVR_R'/>
+					<node name='G_buttocks_DVR_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_buttocks_DVR_R_end'/>
+					</node>
+				</node>
+				<node name='G_zubon_hipline_DVR' translation='(0.000000, -16.500000, -2.300002)' rotation='(-0.000014, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_zubon_hipline_DVR'/>
+					<node name='G_zubon_hipline_DVR_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_zubon_hipline_DVR_end'/>
+					</node>
+				</node>
+			</node>
+			<node name='G_waist' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name='G_waist'/>
+				<node name='G_waist_def' translation='(0.000000, 0.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_waist_def'/>
+					<node name='G_Cos_waist_DVR_L' translation='(14.300000, 2.900002, 0.000000)' rotation='(-0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_waist_DVR_L'/>
+						<node name='G_Cos_waist_DVR_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_waist_DVR_L_end'/>
+						</node>
+					</node>
+					<node name='G_Cos_waist_DVR_R' translation='(-14.300000, 2.900002, 0.000000)' rotation='(-0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_waist_DVR_R'/>
+						<node name='G_Cos_waist_DVR_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_waist_DVR_R_end'/>
+						</node>
+					</node>
+				</node>
+				<node name='G_stomach' translation='(0.000000, 10.000000, 0.000002)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_stomach'/>
+					<node name='G_stomach_def' translation='(0.000000, 0.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_stomach_def'/>
+						<node name='G_Cos_stomach_DVR_R' translation='(-10.300000, -0.500000, -0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_stomach_DVR_R'/>
+							<node name='G_Cos_stomach_DVR_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_stomach_DVR_R_end'/>
+							</node>
+						</node>
+						<node name='G_Cos_stomach_DVR_L' translation='(10.300000, -0.500000, -0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_stomach_DVR_L'/>
+							<node name='G_Cos_stomach_DVR_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_stomach_DVR_L_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_chest' translation='(0.000000, 10.000000, 0.000002)' rotation='(-0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_chest'/>
+						<node name='G_neck' translation='(0.000000, 15.999992, 0.000003)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_neck'/>
+							<node name='G_neck_def' translation='(0.000000, 0.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_neck_def'/>
+								<node name='G_neck_def_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_neck_def_end'/>
+								</node>
+							</node>
+							<node name='G_Head_Attach' translation='(0.000000, 10.000000, 0.000002)' rotation='(-0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Head_Attach'/>
+								<node name='G_Head_Attach_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Head_Attach_end'/>
+								</node>
+							</node>
+						</node>
+						<node name='G_shoulder_L' translation='(1.000000, 14.999992, 0.000003)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_shoulder_L'/>
+							<node name='G_clavicle_L' translation='(8.000000, -1.000000, -0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_clavicle_L'/>
+								<node name='G_uparm_L' translation='(4.500000, 1.000000, 0.000000)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_uparm_L'/>
+									<node name='G_lowarm_L' translation='(25.000000, 0.000000, -0.000000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_lowarm_L'/>
+										<node name='G_hand_L' translation='(26.000000, 0.000000, -0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_hand_L'/>
+											<node name='G_fng_L_b1_' translation='(11.760002, -2.500002, 5.179999)' rotation='(0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_fng_L_b1_'/>
+												<node name='G_fng_L_b2_' translation='(4.489998, -0.000002, 0.000000)' rotation='(-0.000006, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_fng_L_b2_'/>
+													<node name='G_fng_L_b3_' translation='(3.459999, -0.000002, 0.000000)' rotation='(0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_fng_L_b3_'/>
+														<node name='G_fng_L_b3__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+															<attribute type='skeleton' name='G_fng_L_b3__end'/>
+														</node>
+													</node>
+												</node>
+											</node>
+											<node name='G_fng_L_c1_' translation='(12.190002, -2.500001, 2.239999)' rotation='(-0.000014, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_fng_L_c1_'/>
+												<node name='G_fng_L_c2_' translation='(4.940002, -0.000001, -0.000000)' rotation='(0.000008, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_fng_L_c2_'/>
+													<node name='G_fng_L_c3_' translation='(3.680000, -0.000001, -0.000000)' rotation='(0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_fng_L_c3_'/>
+														<node name='G_fng_L_c3__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+															<attribute type='skeleton' name='G_fng_L_c3__end'/>
+														</node>
+													</node>
+												</node>
+											</node>
+											<node name='G_fng_L_a1_' translation='(1.919998, -1.199999, 4.929999)' rotation='(0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_fng_L_a1_'/>
+												<node name='G_fng_L_a2_' translation='(0.000000, -6.619997, -0.000001)' rotation='(-0.000006, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_fng_L_a2_'/>
+													<node name='G_fng_L_a3_' translation='(0.000000, -4.080004, -0.000001)' rotation='(0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_fng_L_a3_'/>
+														<node name='G_fng_L_a3__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+															<attribute type='skeleton' name='G_fng_L_a3__end'/>
+														</node>
+													</node>
+												</node>
+											</node>
+											<node name='G_fist_L' translation='(12.000000, -2.500000, 0.720000)' rotation='(0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_fist_L'/>
+												<node name='G_fng_L_e1_' translation='(-1.120003, 0.000001, -4.090000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_fng_L_e1_'/>
+													<node name='G_fng_L_e2_' translation='(3.699997, 0.000001, -0.000000)' rotation='(-0.000006, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_fng_L_e2_'/>
+														<node name='G_fng_L_e3_' translation='(3.080002, 0.000002, -0.000000)' rotation='(0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+															<attribute type='skeleton' name='G_fng_L_e3_'/>
+															<node name='G_fng_L_e3__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+																<attribute type='skeleton' name='G_fng_L_e3__end'/>
+															</node>
+														</node>
+													</node>
+												</node>
+												<node name='G_fng_L_d1_' translation='(-0.120003, 0.000000, -1.490000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_fng_L_d1_'/>
+													<node name='G_fng_L_d2_' translation='(4.340004, 0.000000, 0.000000)' rotation='(0.000001, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_fng_L_d2_'/>
+														<node name='G_fng_L_d3_' translation='(3.470001, 0.000000, -0.000000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+															<attribute type='skeleton' name='G_fng_L_d3_'/>
+															<node name='G_fng_L_d3__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+																<attribute type='skeleton' name='G_fng_L_d3__end'/>
+															</node>
+														</node>
+													</node>
+												</node>
+											</node>
+											<node name='G_grip_L' translation='(8.449997, -4.559999, 3.709999)' rotation='(0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_grip_L'/>
+												<node name='G_grip_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_grip_L_end'/>
+												</node>
+											</node>
+										</node>
+										<node name='G_lowarmlow_L' translation='(23.400002, 0.000000, -0.000000)' rotation='(-0.000000, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_lowarmlow_L'/>
+											<node name='G_lowarmlow_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_lowarmlow_L_end'/>
+											</node>
+										</node>
+										<node name='G_lowarmup_L' translation='(2.599998, 0.000000, -0.000000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_lowarmup_L'/>
+											<node name='G_lowarmup_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_lowarmup_L_end'/>
+											</node>
+										</node>
+										<node name='G_lowarmmid_L' translation='(13.000000, 0.000000, -0.000000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_lowarmmid_L'/>
+											<node name='G_Cos_jacket_cuffs_base_L' translation='(-5.000000, 0.000000, 0.000000)' rotation='(0.000000, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_cuffs_base_L'/>
+												<node name='G_Cos_jacket_cuffs_FL' translation='(5.599998, -1.300004, 3.899999)' rotation='(0.000000, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_jacket_cuffs_FL'/>
+													<node name='G_Cos_jacket_cuffs_FL_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_Cos_jacket_cuffs_FL_end'/>
+													</node>
+												</node>
+												<node name='G_Cos_jacket_cuffs_upL' translation='(5.599998, 4.399994, 0.000001)' rotation='(-89.999982, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_jacket_cuffs_upL'/>
+													<node name='G_Cos_jacket_cuffs_upL_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_Cos_jacket_cuffs_upL_end'/>
+													</node>
+												</node>
+												<node name='G_Cos_jacket_cuffs_BL' translation='(5.599998, -0.699995, -6.099999)' rotation='(0.000027, -179.999991, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_jacket_cuffs_BL'/>
+													<node name='G_Cos_jacket_cuffs_BL_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_Cos_jacket_cuffs_BL_end'/>
+													</node>
+												</node>
+												<node name='G_Cos_jacket_cuffs_lowL' translation='(5.599998, -6.100006, -0.100001)' rotation='(90.000030, 0.000000, -0.000005)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_jacket_cuffs_lowL'/>
+													<node name='G_Cos_jacket_cuffs_lowL_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_Cos_jacket_cuffs_lowL_end'/>
+													</node>
+												</node>
+											</node>
+										</node>
+										<node name='G_wrist_L' translation='(24.700001, 0.000000, -0.000000)' rotation='(-0.000000, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_wrist_L'/>
+											<node name='G_wrist_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_wrist_L_end'/>
+											</node>
+										</node>
+										<node name='G_elbow_L' translation='(0.000000, 0.000000, -0.000000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_elbow_L'/>
+											<node name='G_elbowEdge_L' translation='(-0.000000, 0.000002, -4.599999)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_elbowEdge_L'/>
+												<node name='G_elbowEdge_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_elbowEdge_L_end'/>
+												</node>
+											</node>
+											<node name='G_Cos_jacket_elbowEdge_L' translation='(-0.000000, 0.000002, -6.400000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_elbowEdge_L'/>
+												<node name='G_Cos_jacket_elbowEdge_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_jacket_elbowEdge_L_end'/>
+												</node>
+											</node>
+										</node>
+										<node name='G_Cos_wristBand_rot_L' translation='(23.000000, 0.000000, -0.000000)' rotation='(-0.000000, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_wristBand_rot_L'/>
+											<node name='G_Cos_wrist_band_base_L' translation='(0.099998, 0.000000, -0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_wrist_band_base_L'/>
+												<node name='G_Cos_wrist_band_FL' translation='(0.000000, -0.000002, 5.099999)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_wrist_band_FL'/>
+													<node name='G_Cos_wrist_band_FL_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_Cos_wrist_band_FL_end'/>
+													</node>
+												</node>
+												<node name='G_Cos_wrist_band_BL' translation='(-0.000000, 0.000002, -5.199999)' rotation='(-0.000000, -179.999991, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_wrist_band_BL'/>
+													<node name='G_Cos_wrist_band_BL_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_Cos_wrist_band_BL_end'/>
+													</node>
+												</node>
+												<node name='G_Cos_wrist_band_upL' translation='(0.000000, 5.000000, 0.000001)' rotation='(-89.999968, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_wrist_band_upL'/>
+													<node name='G_Cos_wrist_band_upL_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_Cos_wrist_band_upL_end'/>
+													</node>
+												</node>
+												<node name='G_Cos_wrist_band_lowL' translation='(0.000000, -5.000000, -0.000001)' rotation='(90.000030, 0.000000, -0.000005)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_wrist_band_lowL'/>
+													<node name='G_Cos_wrist_band_lowL_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_Cos_wrist_band_lowL_end'/>
+													</node>
+												</node>
+											</node>
+										</node>
+									</node>
+									<node name='G_uparmup_L' translation='(2.500000, 0.000000, -0.000000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_uparmup_L'/>
+										<node name='G_Cos_jacket_cutecns_upL' translation='(2.153872, 5.698090, -1.855718)' rotation='(-2.059248, 1.514495, -14.569164)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_cutecns_upL'/>
+											<node name='G_Cos_jacket_cutecns_upL_end' translation='(0.000000, 0.999994, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_cutecns_upL_end'/>
+											</node>
+										</node>
+										<node name='G_Cos_jacket_cutecns_FL' translation='(2.159254, 3.835250, 3.455062)' rotation='(38.701385, -5.050334, -8.507860)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_cutecns_FL'/>
+											<node name='G_Cos_jacket_cutecns_FL_end' translation='(0.000000, 0.999997, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_cutecns_FL_end'/>
+											</node>
+										</node>
+										<node name='G_Cos_jacket_cutecns_BL' translation='(2.170832, 3.210467, -6.912767)' rotation='(-50.577940, 0.058987, -11.938086)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_cutecns_BL'/>
+											<node name='G_Cos_jacket_cutecns_BL_end' translation='(0.000000, 1.000004, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_cutecns_BL_end'/>
+											</node>
+										</node>
+										<node name='G_Cos_jacket_uparmup_upL' translation='(-0.800000, 6.000000, 0.000001)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_uparmup_upL'/>
+											<node name='G_Cos_jacket_uparmup_upL_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_uparmup_upL_end'/>
+											</node>
+										</node>
+										<node name='G_Cos_jacket_uparmup_BL' translation='(-0.500000, -0.100003, -8.399998)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_uparmup_BL'/>
+											<node name='G_Cos_jacket_uparmup_BL_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_uparmup_BL_end'/>
+											</node>
+										</node>
+									</node>
+									<node name='G_uparmlow_L' translation='(22.500000, 0.000000, -0.000000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_uparmlow_L'/>
+										<node name='G_uparmlow_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_uparmlow_L_end'/>
+										</node>
+									</node>
+									<node name='G_uparmmid_L' translation='(12.500000, 0.000000, -0.000000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_uparmmid_L'/>
+										<node name='G_uparmmid_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_uparmmid_L_end'/>
+										</node>
+									</node>
+									<node name='G_shldrhalf_L' translation='(0.000000, 0.000000, -0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_shldrhalf_L'/>
+										<node name='G_Cos_shldrhalf_L_def' translation='(0.100000, 0.000000, -0.000000)' rotation='(0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_shldrhalf_L_def'/>
+											<node name='G_Cos_shldrhalf_L_def_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_shldrhalf_L_def_end'/>
+											</node>
+										</node>
+										<node name='G_Cos_jacket_shldrhalf_L' translation='(0.000000, 0.100006, 0.000000)' rotation='(0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_shldrhalf_L'/>
+											<node name='G_Cos_jacket_shldrhalf_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_shldrhalf_L_end'/>
+											</node>
+										</node>
+									</node>
+								</node>
+								<node name='G_clavicle_L_def' translation='(0.100000, 0.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_clavicle_L_def'/>
+									<node name='G_clavicle_L_def_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_clavicle_L_def_end'/>
+									</node>
+								</node>
+								<node name='G_Cos_jacket_clavicle_L_def' translation='(1.900000, 6.100006, -0.199999)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_jacket_clavicle_L_def'/>
+									<node name='G_Cos_jacket_clavicle_L_def_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_jacket_clavicle_L_def_end'/>
+									</node>
+								</node>
+							</node>
+							<node name='G_Cos_jacket_BL1_' translation='(7.400000, 3.399996, -6.399999)' rotation='(-24.999954, -179.999991, 0.000004)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_jacket_BL1_'/>
+								<node name='G_Cos_jacket_BL2_' translation='(0.000000, -8.700000, 0.000011)' rotation='(24.999959, -0.000004, 0.000002)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_jacket_BL2_'/>
+									<node name='G_Cos_jacket_BL3_' translation='(0.000000, -8.699993, 0.000002)' rotation='(-0.000019, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_jacket_BL3_'/>
+										<node name='G_Cos_jacket_BL3__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_BL3__end'/>
+										</node>
+									</node>
+								</node>
+							</node>
+							<node name='G_Cos_jacket_SL1_' translation='(10.479122, 0.600004, 6.120878)' rotation='(-23.000116, 45.000046, -0.000028)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_jacket_SL1_'/>
+								<node name='G_Cos_jacket_SL2_' translation='(0.000004, -10.499989, -0.200015)' rotation='(23.000081, -0.000061, 0.000011)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_jacket_SL2_'/>
+									<node name='G_Cos_jacket_SL3_' translation='(-0.000000, -7.099976, -0.000002)' rotation='(0.000028, -0.000000, 0.000001)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_jacket_SL3_'/>
+										<node name='G_Cos_jacket_SL3__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_SL3__end'/>
+										</node>
+									</node>
+								</node>
+							</node>
+							<node name='G_Cos_jacket_base_L' translation='(6.300000, 4.800003, 0.000001)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_jacket_base_L'/>
+								<node name='G_Cos_jacket_FL1_' translation='(-0.300000, -0.100006, 0.100000)' rotation='(38.500014, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_jacket_FL1_'/>
+									<node name='G_Cos_jacket_FL2_' translation='(-0.000000, 0.100010, 8.899996)' rotation='(5.200232, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_jacket_FL2_'/>
+										<node name='G_Cos_jacket_FL3_' translation='(0.300000, -1.499947, 9.899994)' rotation='(-42.000237, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_FL3_'/>
+											<node name='G_Cos_jacket_FL4_' translation='(0.000000, -7.500008, 0.000001)' rotation='(-0.000006, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_FL4_'/>
+												<node name='G_Cos_jacket_FL4__end' translation='(0.000000, 0.999998, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_jacket_FL4__end'/>
+												</node>
+											</node>
+										</node>
+									</node>
+									<node name='G_Cos_jacket_coller_FML1_' translation='(0.500000, 0.900004, 7.300003)' rotation='(-0.000000, 89.999996, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_jacket_coller_FML1_'/>
+										<node name='G_Cos_jacket_coller_FML2_' translation='(-0.000002, 0.000003, 4.299999)' rotation='(0.000000, -0.000021, 0.000022)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_coller_FML2_'/>
+											<node name='G_Cos_jacket_coller_FML2__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_coller_FML2__end'/>
+											</node>
+										</node>
+									</node>
+								</node>
+								<node name='G_Cos_jacket_coller_SL1_' translation='(-0.400000, -0.600006, 0.100000)' rotation='(-0.000000, -89.999989, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_jacket_coller_SL1_'/>
+									<node name='G_Cos_jacket_coller_SL2_' translation='(0.000000, 1.699997, -0.000000)' rotation='(-82.999742, 0.000108, -15.000277)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_jacket_coller_SL2_'/>
+										<node name='G_Cos_jacket_coller_SL2__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_coller_SL2__end'/>
+										</node>
+									</node>
+								</node>
+							</node>
+							<node name='G_shoulder_L_def' translation='(0.100000, 0.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_shoulder_L_def'/>
+								<node name='G_shoulder_L_def_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_shoulder_L_def_end'/>
+								</node>
+							</node>
+							<node name='G_Cos_jacket_L1_' translation='(14.410000, -9.399994, 0.029998)' rotation='(-0.000000, 89.999989, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_jacket_L1_'/>
+								<node name='G_Cos_jacket_L2_' translation='(0.000000, -0.800003, -0.000000)' rotation='(0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_jacket_L2_'/>
+									<node name='G_Cos_jacket_L3_' translation='(0.000000, -6.139999, -0.000000)' rotation='(-0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_jacket_L3_'/>
+										<node name='G_Cos_jacket_L3__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_L3__end'/>
+										</node>
+									</node>
+								</node>
+							</node>
+						</node>
+						<node name='G_shoulder_R' translation='(-1.000000, 14.999992, 0.000003)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_shoulder_R'/>
+							<node name='G_clavicle_R' translation='(-8.000000, -1.000000, -0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_clavicle_R'/>
+								<node name='G_uparm_R' translation='(-4.500000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_uparm_R'/>
+									<node name='G_lowarm_R' translation='(-25.000000, 0.000000, -0.000000)' rotation='(0.000000, -0.000025, -0.000219)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_lowarm_R'/>
+										<node name='G_lowarmup_R' translation='(-2.599998, 0.000011, 0.000001)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_lowarmup_R'/>
+											<node name='G_lowarmup_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_lowarmup_R_end'/>
+											</node>
+										</node>
+										<node name='G_lowarmlow_R' translation='(-23.400002, -0.000007, 0.000010)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_lowarmlow_R'/>
+											<node name='G_lowarmlow_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_lowarmlow_R_end'/>
+											</node>
+										</node>
+										<node name='G_hand_R' translation='(-26.000000, -0.000002, 0.000011)' rotation='(-0.000000, 0.000025, 0.000219)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_hand_R'/>
+											<node name='G_fng_R_b1_' translation='(-11.760002, -2.500002, 5.179999)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_fng_R_b1_'/>
+												<node name='G_fng_R_b2_' translation='(-4.489998, -0.000002, 0.000000)' rotation='(-0.000006, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_fng_R_b2_'/>
+													<node name='G_fng_R_b3_' translation='(-3.459999, -0.000002, -0.000000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_fng_R_b3_'/>
+														<node name='G_fng_R_b3__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+															<attribute type='skeleton' name='G_fng_R_b3__end'/>
+														</node>
+													</node>
+												</node>
+											</node>
+											<node name='G_fng_R_c1_' translation='(-12.190002, -2.500001, 2.239999)' rotation='(-0.000014, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_fng_R_c1_'/>
+												<node name='G_fng_R_c2_' translation='(-4.940002, -0.000001, -0.000000)' rotation='(0.000008, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_fng_R_c2_'/>
+													<node name='G_fng_R_c3_' translation='(-3.680000, -0.000001, 0.000000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_fng_R_c3_'/>
+														<node name='G_fng_R_c3__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+															<attribute type='skeleton' name='G_fng_R_c3__end'/>
+														</node>
+													</node>
+												</node>
+											</node>
+											<node name='G_fng_R_a1_' translation='(-1.919998, -1.199999, 4.929999)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_fng_R_a1_'/>
+												<node name='G_fng_R_a2_' translation='(0.000000, -6.619997, -0.000001)' rotation='(-0.000006, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_fng_R_a2_'/>
+													<node name='G_fng_R_a3_' translation='(0.000000, -4.080004, -0.000001)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_fng_R_a3_'/>
+														<node name='G_fng_R_a3__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+															<attribute type='skeleton' name='G_fng_R_a3__end'/>
+														</node>
+													</node>
+												</node>
+											</node>
+											<node name='G_fist_R' translation='(-12.000000, -2.500000, 0.720000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_fist_R'/>
+												<node name='G_fng_R_e1_' translation='(1.120003, 0.000001, -4.090000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_fng_R_e1_'/>
+													<node name='G_fng_R_e2_' translation='(-3.699997, 0.000001, -0.000000)' rotation='(-0.000006, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_fng_R_e2_'/>
+														<node name='G_fng_R_e3_' translation='(-3.080002, 0.000002, 0.000000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+															<attribute type='skeleton' name='G_fng_R_e3_'/>
+															<node name='G_fng_R_e3__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+																<attribute type='skeleton' name='G_fng_R_e3__end'/>
+															</node>
+														</node>
+													</node>
+												</node>
+												<node name='G_fng_R_d1_' translation='(0.120003, 0.000000, -1.490000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_fng_R_d1_'/>
+													<node name='G_fng_R_d2_' translation='(-4.340004, 0.000000, 0.000000)' rotation='(0.000001, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_fng_R_d2_'/>
+														<node name='G_fng_R_d3_' translation='(-3.470001, 0.000000, 0.000000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+															<attribute type='skeleton' name='G_fng_R_d3_'/>
+															<node name='G_fng_R_d3__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+																<attribute type='skeleton' name='G_fng_R_d3__end'/>
+															</node>
+														</node>
+													</node>
+												</node>
+											</node>
+											<node name='G_grip_R' translation='(-8.449997, -4.559999, 3.709999)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_grip_R'/>
+												<node name='G_grip_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_grip_R_end'/>
+												</node>
+											</node>
+										</node>
+										<node name='G_lowarmmid_R' translation='(-13.000000, 0.000002, 0.000006)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_lowarmmid_R'/>
+											<node name='G_Cos_jacket_cuffs_base_R' translation='(5.000000, 0.000006, -0.000002)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_cuffs_base_R'/>
+												<node name='G_Cos_jacket_cuffs_FR' translation='(-5.599999, -1.299990, 3.900002)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_jacket_cuffs_FR'/>
+													<node name='G_Cos_jacket_cuffs_FR_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_Cos_jacket_cuffs_FR_end'/>
+													</node>
+												</node>
+												<node name='G_Cos_jacket_cuffs_BR' translation='(-5.600002, -0.699995, -6.099998)' rotation='(0.000027, -179.999991, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_jacket_cuffs_BR'/>
+													<node name='G_Cos_jacket_cuffs_BR_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_Cos_jacket_cuffs_BR_end'/>
+													</node>
+												</node>
+												<node name='G_Cos_jacket_cuffs_upR' translation='(-5.600000, 4.400009, 0.000003)' rotation='(-89.999968, 0.000027, 0.000025)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_jacket_cuffs_upR'/>
+													<node name='G_Cos_jacket_cuffs_upR_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_Cos_jacket_cuffs_upR_end'/>
+													</node>
+												</node>
+												<node name='G_Cos_jacket_cuffs_lowR' translation='(-5.599998, -6.099991, -0.099999)' rotation='(90.000009, 0.000027, 0.000019)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_jacket_cuffs_lowR'/>
+													<node name='G_Cos_jacket_cuffs_lowR_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_Cos_jacket_cuffs_lowR_end'/>
+													</node>
+												</node>
+											</node>
+										</node>
+										<node name='G_wrist_R' translation='(-24.700001, -0.000012, 0.000011)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_wrist_R'/>
+											<node name='G_wrist_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_wrist_R_end'/>
+											</node>
+										</node>
+										<node name='G_elbow_R' translation='(0.000000, 0.000006, 0.000000)' rotation='(-0.000000, 0.000025, 0.000219)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_elbow_R'/>
+											<node name='G_elbowEdge_R' translation='(0.000000, 0.000002, -4.599999)' rotation='(0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_elbowEdge_R'/>
+												<node name='G_elbowEdge_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_elbowEdge_R_end'/>
+												</node>
+											</node>
+											<node name='G_Cos_jacket_elbowEdge_R' translation='(0.000000, 0.000002, -6.400000)' rotation='(0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_elbowEdge_R'/>
+												<node name='G_Cos_jacket_elbowEdge_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_jacket_elbowEdge_R_end'/>
+												</node>
+											</node>
+										</node>
+										<node name='G_Cos_wristBand_rot_R' translation='(-23.000000, -0.000006, 0.000010)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_wristBand_rot_R'/>
+											<node name='G_Cos_wrist_band_base_R' translation='(-0.099998, -0.000006, 0.000000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_wrist_band_base_R'/>
+												<node name='G_Cos_wrist_band_FR' translation='(0.000002, -0.000008, 5.099999)' rotation='(-0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_wrist_band_FR'/>
+													<node name='G_Cos_wrist_band_FR_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_Cos_wrist_band_FR_end'/>
+													</node>
+												</node>
+												<node name='G_Cos_wrist_band_lowR' translation='(0.000004, -5.000006, -0.000001)' rotation='(90.000030, 0.000025, 0.000019)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_wrist_band_lowR'/>
+													<node name='G_Cos_wrist_band_lowR_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_Cos_wrist_band_lowR_end'/>
+													</node>
+												</node>
+												<node name='G_Cos_wrist_band_BR' translation='(-0.000002, -0.000004, -5.199999)' rotation='(0.000000, -179.999991, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_wrist_band_BR'/>
+													<node name='G_Cos_wrist_band_BR_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_Cos_wrist_band_BR_end'/>
+													</node>
+												</node>
+												<node name='G_Cos_wrist_band_upR' translation='(-0.000004, 4.999994, 0.000001)' rotation='(-89.999968, 0.000025, 0.000025)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_wrist_band_upR'/>
+													<node name='G_Cos_wrist_band_upR_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_Cos_wrist_band_upR_end'/>
+													</node>
+												</node>
+											</node>
+										</node>
+									</node>
+									<node name='G_uparmup_R' translation='(-2.500000, 0.000000, -0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_uparmup_R'/>
+										<node name='G_Cos_jacket_cutecns_BR' translation='(-2.170832, 3.210467, -6.912767)' rotation='(-51.052901, 6.653463, 3.708526)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_cutecns_BR'/>
+											<node name='G_Cos_jacket_cutecns_BR_end' translation='(0.000000, 1.000004, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_cutecns_BR_end'/>
+											</node>
+										</node>
+										<node name='G_Cos_jacket_cutecns_FR' translation='(-2.159254, 3.835250, 3.455062)' rotation='(38.546333, -1.815520, 3.027518)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_cutecns_FR'/>
+											<node name='G_Cos_jacket_cutecns_FR_end' translation='(0.000000, 0.999997, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_cutecns_FR_end'/>
+											</node>
+										</node>
+										<node name='G_Cos_jacket_cutecns_upR' translation='(-2.153872, 5.698090, -1.855718)' rotation='(-2.058526, -0.199023, 14.521867)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_cutecns_upR'/>
+											<node name='G_Cos_jacket_cutecns_upR_end' translation='(0.000000, 0.999994, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_cutecns_upR_end'/>
+											</node>
+										</node>
+										<node name='G_Cos_jacket_uparmup_upR' translation='(0.800000, 6.000000, 0.000001)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_uparmup_upR'/>
+											<node name='G_Cos_jacket_uparmup_upR_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_uparmup_upR_end'/>
+											</node>
+										</node>
+										<node name='G_Cos_jacket_uparmup_BR' translation='(0.500000, -0.100003, -8.399998)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_uparmup_BR'/>
+											<node name='G_Cos_jacket_uparmup_BR_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_uparmup_BR_end'/>
+											</node>
+										</node>
+									</node>
+									<node name='G_uparmlow_R' translation='(-22.500000, 0.000000, -0.000000)' rotation='(-0.000000, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_uparmlow_R'/>
+										<node name='G_uparmlow_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_uparmlow_R_end'/>
+										</node>
+									</node>
+									<node name='G_uparmmid_R' translation='(-12.500000, 0.000000, -0.000000)' rotation='(-0.000000, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_uparmmid_R'/>
+										<node name='G_uparmmid_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_uparmmid_R_end'/>
+										</node>
+									</node>
+									<node name='G_shldrhalf_R' translation='(0.000000, 0.000000, -0.000000)' rotation='(0.000000, -0.000012, -0.000109)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_shldrhalf_R'/>
+										<node name='G_Cos_shldrhalf_R_def' translation='(-0.100000, 0.000005, 0.000000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_shldrhalf_R_def'/>
+											<node name='G_Cos_shldrhalf_R_def_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_shldrhalf_R_def_end'/>
+											</node>
+										</node>
+										<node name='G_Cos_jacket_shldrhalf_R' translation='(-0.000000, 0.100011, 0.000000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_shldrhalf_R'/>
+											<node name='G_Cos_jacket_shldrhalf_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_shldrhalf_R_end'/>
+											</node>
+										</node>
+									</node>
+								</node>
+								<node name='G_clavicle_R_def' translation='(-0.100000, 0.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_clavicle_R_def'/>
+									<node name='G_clavicle_R_def_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_clavicle_R_def_end'/>
+									</node>
+								</node>
+								<node name='G_Cos_jacket_clavicle_R_def' translation='(-1.900000, 6.100006, -0.199999)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_jacket_clavicle_R_def'/>
+									<node name='G_Cos_jacket_clavicle_R_def_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_jacket_clavicle_R_def_end'/>
+									</node>
+								</node>
+							</node>
+							<node name='G_shoulder_R_def' translation='(-0.100000, 0.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_shoulder_R_def'/>
+								<node name='G_shoulder_R_def_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_shoulder_R_def_end'/>
+								</node>
+							</node>
+							<node name='G_Cos_jacket_base_R' translation='(-6.300000, 4.800003, 0.000001)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_jacket_base_R'/>
+								<node name='G_Cos_jacket_FR1_' translation='(0.300000, -0.100006, 0.100000)' rotation='(38.500014, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_jacket_FR1_'/>
+									<node name='G_Cos_jacket_FR2_' translation='(0.000000, 0.100010, 8.899996)' rotation='(5.200232, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_jacket_FR2_'/>
+										<node name='G_Cos_jacket_FR3_' translation='(-0.300000, -1.499947, 9.899994)' rotation='(-42.000237, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_FR3_'/>
+											<node name='G_Cos_jacket_FR4_' translation='(0.000000, -7.500008, 0.000001)' rotation='(-0.000006, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_FR4_'/>
+												<node name='G_Cos_jacket_clover' translation='(0.890000, -5.959999, 1.820000)' rotation='(-0.000007, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+													<attribute type='skeleton' name='G_Cos_jacket_clover'/>
+													<node name='G_Cos_jacket_clover_end' translation='(0.000000, 0.999998, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+														<attribute type='skeleton' name='G_Cos_jacket_clover_end'/>
+													</node>
+												</node>
+											</node>
+										</node>
+									</node>
+									<node name='G_Cos_jacket_coller_FMR1_' translation='(-0.500000, 0.900004, 7.300003)' rotation='(-0.000000, -89.999996, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_jacket_coller_FMR1_'/>
+										<node name='G_Cos_jacket_coller_FMR2_' translation='(0.000002, 0.000003, 4.299999)' rotation='(0.000000, 0.000021, -0.000022)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_coller_FMR2_'/>
+											<node name='G_Cos_jacket_coller_FMR2__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+												<attribute type='skeleton' name='G_Cos_jacket_coller_FMR2__end'/>
+											</node>
+										</node>
+									</node>
+								</node>
+								<node name='G_Cos_jacket_coller_SR1_' translation='(0.400000, -0.600006, 0.100000)' rotation='(-0.000000, 89.999989, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_jacket_coller_SR1_'/>
+									<node name='G_Cos_jacket_coller_SR2_' translation='(-0.000000, 1.699997, -0.000000)' rotation='(-82.999742, -0.000108, 15.000277)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_jacket_coller_SR2_'/>
+										<node name='G_Cos_jacket_coller_SR2__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_coller_SR2__end'/>
+										</node>
+									</node>
+								</node>
+							</node>
+							<node name='G_Cos_jacket_BR1_' translation='(-7.400000, 3.399996, -6.399999)' rotation='(-24.999954, -179.999991, 0.000004)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_jacket_BR1_'/>
+								<node name='G_Cos_jacket_BR2_' translation='(-0.000001, -8.700000, 0.000014)' rotation='(24.999959, -0.000004, 0.000002)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_jacket_BR2_'/>
+									<node name='G_Cos_jacket_BR3_' translation='(0.000000, -8.699993, 0.000002)' rotation='(-0.000019, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_jacket_BR3_'/>
+										<node name='G_Cos_jacket_BR3__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_BR3__end'/>
+										</node>
+									</node>
+								</node>
+							</node>
+							<node name='G_Cos_jacket_SR1_' translation='(-10.480000, 0.600004, 6.120000)' rotation='(-23.000116, -45.000046, 0.000028)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_jacket_SR1_'/>
+								<node name='G_Cos_jacket_SR2_' translation='(-0.000004, -10.499981, -0.200016)' rotation='(23.000081, 0.000061, -0.000011)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_jacket_SR2_'/>
+									<node name='G_Cos_jacket_SR3_' translation='(0.000001, -7.099976, -0.000002)' rotation='(0.000028, 0.000000, -0.000001)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_jacket_SR3_'/>
+										<node name='G_Cos_jacket_SR3__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_SR3__end'/>
+										</node>
+									</node>
+								</node>
+							</node>
+							<node name='G_Cos_jacket_R1_' translation='(-14.410000, -9.399994, 0.029998)' rotation='(-0.000000, -89.999989, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_jacket_R1_'/>
+								<node name='G_Cos_jacket_R2_' translation='(-0.000000, -0.800003, -0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_jacket_R2_'/>
+									<node name='G_Cos_jacket_R3_' translation='(-0.000000, -6.000000, -0.000000)' rotation='(-0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_jacket_R3_'/>
+										<node name='G_Cos_jacket_R3__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+											<attribute type='skeleton' name='G_Cos_jacket_R3__end'/>
+										</node>
+									</node>
+								</node>
+							</node>
+						</node>
+						<node name='G_chest_def' translation='(0.000000, 0.000000, 0.000000)' rotation='(-0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_chest_def'/>
+							<node name='G_kouhaikin_DVR_L' translation='(11.500000, 5.900004, -6.399999)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_kouhaikin_DVR_L'/>
+								<node name='G_kouhaikin_DVR_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_kouhaikin_DVR_L_end'/>
+								</node>
+							</node>
+							<node name='G_kouhaikin_DVR_R' translation='(-11.500000, 5.900004, -6.399999)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_kouhaikin_DVR_R'/>
+								<node name='G_kouhaikin_DVR_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_kouhaikin_DVR_R_end'/>
+								</node>
+							</node>
+						</node>
+						<node name='G_breast_base' translation='(0.000000, 4.499992, 0.000001)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_breast_base'/>
+							<node name='G_breast_cnt_L' translation='(2.000000, 0.000001, -4.000000)' rotation='(0.000000, 20.000006, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_breast_cnt_L'/>
+								<node name='G_breast_def_L' translation='(-0.000001, -0.000002, 9.125030)' rotation='(0.000000, -0.000005, 0.000007)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_breast_def_L'/>
+									<node name='G_breast_def_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_breast_def_L_end'/>
+									</node>
+								</node>
+							</node>
+							<node name='G_breast_cnt_R' translation='(-2.000000, 0.000001, -4.000000)' rotation='(0.000000, -20.000006, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_breast_cnt_R'/>
+								<node name='G_breast_def_R' translation='(0.000001, -0.000002, 9.125030)' rotation='(0.000000, 0.000005, -0.000007)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_breast_def_R'/>
+									<node name='G_breast_def_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_breast_def_R_end'/>
+									</node>
+								</node>
+							</node>
+							<node name='G_Cos_breast_mid' translation='(0.000000, -1.000005, 12.599999)' rotation='(0.000055, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_breast_mid'/>
+								<node name='G_Cos_breast_mid_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_breast_mid_end'/>
+								</node>
+							</node>
+						</node>
+						<node name='G_neck_half' translation='(0.000000, 15.499992, 0.000003)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_neck_half'/>
+							<node name='G_Cos_NeckCollar_base' translation='(0.000000, 5.500000, 0.200001)' rotation='(18.999862, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_NeckCollar_base'/>
+								<node name='G_Cos_NeckCollar_F' translation='(0.000000, -0.000005, 4.200001)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_NeckCollar_F'/>
+									<node name='G_Cos_NeckCollar_F_end' translation='(0.000000, 1.000007, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_NeckCollar_F_end'/>
+									</node>
+								</node>
+								<node name='G_Cos_NeckCollar_B' translation='(0.000000, 0.000007, -6.299995)' rotation='(0.000027, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_NeckCollar_B'/>
+									<node name='G_Cos_NeckCollar_B_end' translation='(0.000000, 1.000007, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_NeckCollar_B_end'/>
+									</node>
+								</node>
+								<node name='G_Cos_NeckCollar_L' translation='(4.800000, -0.000006, -0.000000)' rotation='(0.000012, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_NeckCollar_L'/>
+									<node name='G_Cos_NeckCollar_L_end' translation='(0.000000, 1.000007, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_NeckCollar_L_end'/>
+									</node>
+								</node>
+								<node name='G_Cos_NeckCollar_R' translation='(-4.800000, -0.000006, -0.000000)' rotation='(0.000012, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_NeckCollar_R'/>
+									<node name='G_Cos_NeckCollar_R_end' translation='(0.000000, 1.000007, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_NeckCollar_R_end'/>
+									</node>
+								</node>
+							</node>
+						</node>
+						<node name='G_Cos_jacket_BK1_' translation='(0.000000, 19.299997, -7.199996)' rotation='(-29.999956, -179.999991, 0.000004)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_jacket_BK1_'/>
+							<node name='G_Cos_jacket_BK2_' translation='(-0.000000, -9.600010, 0.500010)' rotation='(30.000004, -0.000004, 0.000003)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_jacket_BK2_'/>
+								<node name='G_Cos_jacket_BK3_' translation='(-0.000000, -8.700001, 0.000011)' rotation='(-0.000072, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_jacket_BK3_'/>
+									<node name='G_Cos_jacket_BK3__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+										<attribute type='skeleton' name='G_Cos_jacket_BK3__end'/>
+									</node>
+								</node>
+							</node>
+						</node>
+						<node name='G_Cos_jacket_coller_BK1_' translation='(0.000000, 19.699991, -6.499995)' rotation='(0.000027, -179.999991, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_jacket_coller_BK1_'/>
+							<node name='G_Cos_jacket_coller_BK2_' translation='(-0.000000, 3.100408, 0.187670)' rotation='(104.999986, -0.000007, -0.000005)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_jacket_coller_BK2_'/>
+								<node name='G_Cos_jacket_coller_BK2__end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_jacket_coller_BK2__end'/>
+								</node>
+							</node>
+							<node name='G_Cos_jacket_coller_BL' translation='(-4.400000, 2.700001, -1.700002)' rotation='(93.400399, -54.400018, -0.000197)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_jacket_coller_BL'/>
+								<node name='G_Cos_jacket_coller_BL_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_jacket_coller_BL_end'/>
+								</node>
+							</node>
+							<node name='G_Cos_jacket_coller_BR' translation='(4.400001, 2.700001, -1.700001)' rotation='(93.400385, 54.399971, 0.000176)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_jacket_coller_BR'/>
+								<node name='G_Cos_jacket_coller_BR_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_Cos_jacket_coller_BR_end'/>
+								</node>
+							</node>
+						</node>
+						<node name='G_kouhaikin_DRVN_L' translation='(11.500000, 5.900004, -6.399999)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_kouhaikin_DRVN_L'/>
+							<node name='G_kouhaikin_DRVN_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_kouhaikin_DRVN_L_end'/>
+							</node>
+						</node>
+						<node name='G_kouhaikin_DRVN_R' translation='(-11.500000, 5.900004, -6.399999)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_kouhaikin_DRVN_R'/>
+							<node name='G_kouhaikin_DRVN_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_kouhaikin_DRVN_R_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_Cos_stomach_DRVN_L' translation='(10.300000, -0.500000, -0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_stomach_DRVN_L'/>
+						<node name='G_Cos_stomach_DRVN_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_stomach_DRVN_L_end'/>
+						</node>
+					</node>
+					<node name='G_Cos_stomach_DRVN_R' translation='(-10.300000, -0.500000, -0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_stomach_DRVN_R'/>
+						<node name='G_Cos_stomach_DRVN_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_stomach_DRVN_R_end'/>
+						</node>
+					</node>
+				</node>
+				<node name='G_Cos_waist_DRVN_L' translation='(14.300000, 2.900002, 0.000000)' rotation='(-0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_Cos_waist_DRVN_L'/>
+					<node name='G_Cos_waist_DRVN_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_waist_DRVN_L_end'/>
+					</node>
+				</node>
+				<node name='G_Cos_waist_DRVN_R' translation='(-14.300000, 2.900002, 0.000000)' rotation='(-0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_Cos_waist_DRVN_R'/>
+					<node name='G_Cos_waist_DRVN_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_waist_DRVN_R_end'/>
+					</node>
+				</node>
+			</node>
+			<node name='G_thigh_L' translation='(10.000000, -10.000000, -0.000002)' rotation='(-0.000164, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name='G_thigh_L'/>
+				<node name='G_calf_L' translation='(0.000000, -39.999996, -0.000003)' rotation='(0.000338, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_calf_L'/>
+					<node name='G_foot_L' translation='(0.000000, -41.999996, -0.000060)' rotation='(-0.000174, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_foot_L'/>
+						<node name='G_toe_L' translation='(0.000000, -11.000001, 10.999995)' rotation='(0.000055, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_toe_L'/>
+							<node name='G_toesole_L' translation='(0.000000, -3.999998, 2.100003)' rotation='(-0.000027, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_toesole_L'/>
+								<node name='G_toesole_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_toesole_L_end'/>
+								</node>
+							</node>
+							<node name='G_toeup_L' translation='(0.000000, 2.200005, 6.999998)' rotation='(-0.000055, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_toeup_L'/>
+								<node name='G_toeup_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_toeup_L_end'/>
+								</node>
+							</node>
+						</node>
+						<node name='G_footsole_L' translation='(-0.000000, -14.999998, -1.800002)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_footsole_L'/>
+							<node name='G_footsole_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_footsole_L_end'/>
+							</node>
+						</node>
+						<node name='G_foot_lcl_scl_L' translation='(0.000000, 0.000000, 0.000000)' rotation='(-0.000039, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_foot_lcl_scl_L'/>
+							<node name='G_foot_lcl_scl_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_foot_lcl_scl_L_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_calflow_L' translation='(0.000000, -39.899994, 0.000002)' rotation='(0.000000, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_calflow_L'/>
+						<node name='G_calflow_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_calflow_L_end'/>
+						</node>
+					</node>
+					<node name='G_calfmid_L' translation='(0.000000, -20.999996, 0.000001)' rotation='(0.000000, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_calfmid_L'/>
+						<node name='G_calfmusclemid_L' translation='(0.000000, 0.099998, -0.000000)' rotation='(-0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_calfmusclemid_L'/>
+							<node name='G_calfmusclemid_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_calfmusclemid_L_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_calfup_L' translation='(0.000000, -4.200001, 0.000000)' rotation='(0.000000, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_calfup_L'/>
+						<node name='G_calfmuscleup_L' translation='(0.000000, 0.099998, -0.000000)' rotation='(-0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_calfmuscleup_L'/>
+							<node name='G_calfmuscleup_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_calfmuscleup_L_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_ankle_half_L' translation='(0.000000, -41.789997, -0.000054)' rotation='(-0.000087, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_ankle_half_L'/>
+						<node name='G_ankle_half_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_ankle_half_L_end'/>
+						</node>
+					</node>
+				</node>
+				<node name='G_thighup_L' translation='(0.000000, -4.000000, -0.000000)' rotation='(-0.000000, 0.000003, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_thighup_L'/>
+					<node name='G_thighmuscleup_L' translation='(-0.000000, 0.099998, 0.000000)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_thighmuscleup_L'/>
+						<node name='G_thighmuscleup_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_thighmuscleup_L_end'/>
+						</node>
+					</node>
+				</node>
+				<node name='G_knee_L' translation='(0.000000, -39.999996, 0.000001)' rotation='(0.000164, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_knee_L'/>
+					<node name='G_kneeCap_L' translation='(0.000000, -0.000001, 1.650032)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_kneeCap_L'/>
+						<node name='G_kneeCap_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_kneeCap_L_end'/>
+						</node>
+					</node>
+					<node name='G_knee_Low_L' translation='(0.000000, -2.300001, 5.500000)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_knee_Low_L'/>
+						<node name='G_knee_Low_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_knee_Low_L_end'/>
+						</node>
+					</node>
+					<node name='G_Cos_knee_BL' translation='(0.400000, 1.300001, -5.699999)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_knee_BL'/>
+						<node name='G_Cos_knee_BL_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_knee_BL_end'/>
+						</node>
+					</node>
+				</node>
+				<node name='G_thighlow_L' translation='(0.000000, -35.999996, -0.000002)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_thighlow_L'/>
+					<node name='G_thighmusclelow_L' translation='(0.000000, 0.099998, 0.000000)' rotation='(-0.000000, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_thighmusclelow_L'/>
+						<node name='G_thighmusclelow_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_thighmusclelow_L_end'/>
+						</node>
+					</node>
+				</node>
+				<node name='G_thighmid_L' translation='(0.000000, -20.000000, -0.000001)' rotation='(0.000000, 0.000001, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_thighmid_L'/>
+					<node name='G_thighmusclemid_L' translation='(-0.000000, 0.099998, 0.000000)' rotation='(-0.000000, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_thighmusclemid_L'/>
+						<node name='G_thighmusclemid_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_thighmusclemid_L_end'/>
+						</node>
+					</node>
+				</node>
+				<node name='G_siri_L' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.071975, 0.000002, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_siri_L'/>
+					<node name='G_siri_L_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_siri_L_end'/>
+					</node>
+				</node>
+			</node>
+			<node name='G_thigh_R' translation='(-10.000000, -10.000000, -0.000002)' rotation='(-0.000164, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name='G_thigh_R'/>
+				<node name='G_calf_R' translation='(0.000000, -39.999996, -0.000003)' rotation='(0.000338, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_calf_R'/>
+					<node name='G_foot_R' translation='(-0.000093, -41.999996, 0.000002)' rotation='(-0.000174, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_foot_R'/>
+						<node name='G_toe_R' translation='(-0.000000, -11.000001, 10.999997)' rotation='(0.000055, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_toe_R'/>
+							<node name='G_toesole_R' translation='(0.000000, -3.999998, 2.100003)' rotation='(-0.000027, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_toesole_R'/>
+								<node name='G_toesole_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_toesole_R_end'/>
+								</node>
+							</node>
+							<node name='G_toeup_R' translation='(0.000000, 2.200005, 6.999998)' rotation='(-0.000055, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_toeup_R'/>
+								<node name='G_toeup_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+									<attribute type='skeleton' name='G_toeup_R_end'/>
+								</node>
+							</node>
+						</node>
+						<node name='G_footsole_R' translation='(-0.000000, -14.999998, -1.800002)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_footsole_R'/>
+							<node name='G_footsole_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_footsole_R_end'/>
+							</node>
+						</node>
+						<node name='G_foot_lcl_scl_R' translation='(-0.000000, 0.000000, 0.000000)' rotation='(0.001198, -0.000569, 0.002240)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_foot_lcl_scl_R'/>
+							<node name='G_foot_lcl_scl_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_foot_lcl_scl_R_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_calflow_R' translation='(-0.000000, -39.899994, 0.000002)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_calflow_R'/>
+						<node name='G_calflow_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_calflow_R_end'/>
+						</node>
+					</node>
+					<node name='G_calfmid_R' translation='(-0.000000, -20.999996, 0.000001)' rotation='(0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_calfmid_R'/>
+						<node name='G_calfmusclemid_R' translation='(-0.000000, 0.099998, -0.000000)' rotation='(-0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_calfmusclemid_R'/>
+							<node name='G_calfmusclemid_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_calfmusclemid_R_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_calfup_R' translation='(-0.000000, -4.200001, 0.000000)' rotation='(-0.000010, -0.175581, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_calfup_R'/>
+						<node name='G_calfmuscleup_R' translation='(-0.000000, 0.099998, 0.000000)' rotation='(0.000010, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_calfmuscleup_R'/>
+							<node name='G_calfmuscleup_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_calfmuscleup_R_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_ankle_half_R' translation='(-0.000083, -41.789997, 0.000002)' rotation='(-0.000087, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_ankle_half_R'/>
+						<node name='G_ankle_half_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_ankle_half_R_end'/>
+						</node>
+					</node>
+				</node>
+				<node name='G_thighup_R' translation='(0.000000, -4.000000, -0.000000)' rotation='(-0.000000, 0.000001, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_thighup_R'/>
+					<node name='G_thighmuscleup_R' translation='(-0.000000, 0.099998, 0.000000)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_thighmuscleup_R'/>
+						<node name='G_thighmuscleup_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_thighmuscleup_R_end'/>
+						</node>
+					</node>
+				</node>
+				<node name='G_knee_R' translation='(0.000000, -39.999996, 0.000001)' rotation='(0.000164, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_knee_R'/>
+					<node name='G_kneeCap_R' translation='(-0.000163, -0.000016, 1.650032)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_kneeCap_R'/>
+						<node name='G_kneeCap_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_kneeCap_R_end'/>
+						</node>
+					</node>
+					<node name='G_knee_Low_R' translation='(0.000000, -2.300001, 5.500000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_knee_Low_R'/>
+						<node name='G_knee_Low_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_knee_Low_R_end'/>
+						</node>
+					</node>
+					<node name='G_Cos_knee_BR' translation='(-0.400000, 1.300001, -5.699999)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_knee_BR'/>
+						<node name='G_Cos_knee_BR_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_knee_BR_end'/>
+						</node>
+					</node>
+				</node>
+				<node name='G_thighlow_R' translation='(0.000000, -35.999645, -0.000002)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_thighlow_R'/>
+					<node name='G_thighmusclelow_R' translation='(0.000000, 0.099998, 0.000000)' rotation='(-0.000000, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_thighmusclelow_R'/>
+						<node name='G_thighmusclelow_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_thighmusclelow_R_end'/>
+						</node>
+					</node>
+				</node>
+				<node name='G_thighmid_R' translation='(0.000000, -20.000000, -0.000001)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_thighmid_R'/>
+					<node name='G_thighmusclemid_R' translation='(-0.000000, 0.099998, 0.000000)' rotation='(-0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_thighmusclemid_R'/>
+						<node name='G_thighmusclemid_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_thighmusclemid_R_end'/>
+						</node>
+					</node>
+				</node>
+				<node name='G_siri_R' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.018460, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_siri_R'/>
+					<node name='G_siri_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_siri_R_end'/>
+					</node>
+				</node>
+			</node>
+			<node name='G_Cos_skirt_base' translation='(0.000000, 0.099998, 0.000000)' rotation='(0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name='G_Cos_skirt_base'/>
+				<node name='G_Cos_skirtup_FM_top_' translation='(0.000000, 2.699993, 10.499999)' rotation='(-119.999962, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_Cos_skirtup_FM_top_'/>
+					<node name='G_Cos_skirtup_FM_top_def' translation='(0.000000, 0.000000, -0.000002)' rotation='(-0.000020, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_FM_top_def'/>
+						<node name='G_Cos_skirtup_FM_top_def_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_FM_top_def_end'/>
+						</node>
+					</node>
+					<node name='G_Cos_skirtup_FM1_' translation='(0.000000, -0.100001, 0.000001)' rotation='(54.000077, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_FM1_'/>
+						<node name='G_Cos_skirtup_FM2_' translation='(0.000000, -9.700001, 0.000017)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_FM2_'/>
+							<node name='G_Cos_skirtup_FM2__end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_FM2__end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirtup_FM1_def' translation='(0.000000, 0.000001, 0.000000)' rotation='(0.000003, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_FM1_def'/>
+							<node name='G_Cos_skirtup_FM1_def_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_FM1_def_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_Cos_skirt_FM1_' translation='(0.000000, 1.800000, -2.900009)' rotation='(64.000170, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirt_FM1_'/>
+						<node name='G_Cos_skirt_FM2_' translation='(0.000000, -11.399994, 0.000040)' rotation='(0.000026, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_FM2_'/>
+							<node name='G_Cos_skirt_FM2__end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_FM2__end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirt_FM1_def' translation='(0.000000, 0.000006, 0.000003)' rotation='(-0.000010, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_FM1_def'/>
+							<node name='G_Cos_skirt_FM1_def_end' translation='(0.000000, 1.000002, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_FM1_def_end'/>
+							</node>
+						</node>
+					</node>
+				</node>
+				<node name='G_Cos_skirtup_BL_top_' translation='(7.400000, 2.899997, -10.099999)' rotation='(60.000002, 30.000066, -177.999839)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_Cos_skirtup_BL_top_'/>
+					<node name='G_Cos_skirtup_BL_top_def' translation='(-0.000001, -0.000000, 0.000000)' rotation='(-0.000000, 0.000016, -0.000002)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_BL_top_def'/>
+						<node name='G_Cos_skirtup_BL_top_def_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_BL_top_def_end'/>
+						</node>
+					</node>
+					<node name='G_Cos_skirtup_BL1_' translation='(-0.000001, -0.099999, -0.000002)' rotation='(81.000163, -0.000196, -0.000135)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_BL1_'/>
+						<node name='G_Cos_skirtup_BL1_def' translation='(-0.000001, -0.000007, 0.000006)' rotation='(0.000005, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_BL1_def'/>
+							<node name='G_Cos_skirtup_BL1_def_end' translation='(0.000000, 1.000002, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_BL1_def_end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirtup_BL2_' translation='(-0.000006, -9.699998, 0.000016)' rotation='(0.000001, 0.000056, -0.000024)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_BL2_'/>
+							<node name='G_Cos_skirtup_BL2__end' translation='(0.000000, 1.000002, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_BL2__end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_Cos_skirt_BL1_' translation='(-0.199993, 1.900005, -2.899999)' rotation='(85.999984, -0.000132, 0.000111)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirt_BL1_'/>
+						<node name='G_Cos_skirt_BL2_' translation='(0.000006, -11.399992, -0.000013)' rotation='(-0.000028, -0.000002, 0.000005)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_BL2_'/>
+							<node name='G_Cos_skirt_BL2__end' translation='(0.000000, 0.999997, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_BL2__end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirt_BL1_def' translation='(0.000002, 0.000001, 0.000002)' rotation='(-0.000005, -0.000003, 0.000003)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_BL1_def'/>
+							<node name='G_Cos_skirt_BL1_def_end' translation='(0.000000, 0.999997, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_BL1_def_end'/>
+							</node>
+						</node>
+					</node>
+				</node>
+				<node name='G_Cos_skirtup_BM_top_' translation='(0.000000, 3.100003, -11.099999)' rotation='(60.000002, -0.000004, 179.999991)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_Cos_skirtup_BM_top_'/>
+					<node name='G_Cos_skirtup_BM_top_def' translation='(0.000000, 0.000004, 0.000010)' rotation='(-0.000032, 0.000004, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_BM_top_def'/>
+						<node name='G_Cos_skirtup_BM_top_def_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_BM_top_def_end'/>
+						</node>
+					</node>
+					<node name='G_Cos_skirtup_BM1_' translation='(0.000000, -0.099997, 0.000014)' rotation='(51.999794, 0.000012, 0.000004)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_BM1_'/>
+						<node name='G_Cos_skirtup_BM2_' translation='(0.000000, -9.699995, -0.000033)' rotation='(0.000026, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_BM2_'/>
+							<node name='G_Cos_skirtup_BM2__end' translation='(0.000000, 0.999998, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_BM2__end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirtup_BM1_def' translation='(0.000000, 0.000001, -0.000003)' rotation='(0.000002, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_BM1_def'/>
+							<node name='G_Cos_skirtup_BM1_def_end' translation='(0.000000, 0.999999, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_BM1_def_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_Cos_skirt_BM1_' translation='(-0.000000, 1.800002, -2.899996)' rotation='(62.000134, 0.000011, 0.000004)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirt_BM1_'/>
+						<node name='G_Cos_skirt_BM2_' translation='(-0.000000, -11.399990, 0.000035)' rotation='(0.000026, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_BM2_'/>
+							<node name='G_Cos_skirt_BM2__end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_BM2__end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirt_BM1_def' translation='(0.000000, 0.000003, -0.000003)' rotation='(-0.000006, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_BM1_def'/>
+							<node name='G_Cos_skirt_BM1_def_end' translation='(0.000000, 1.000002, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_BM1_def_end'/>
+							</node>
+						</node>
+					</node>
+				</node>
+				<node name='G_Cos_skirtup_BR_top_' translation='(-7.400000, 2.899997, -10.099999)' rotation='(60.000002, -30.000066, 177.999839)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_Cos_skirtup_BR_top_'/>
+					<node name='G_Cos_skirtup_BR_top_def' translation='(0.000001, -0.000000, 0.000000)' rotation='(-0.000000, -0.000016, 0.000002)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_BR_top_def'/>
+						<node name='G_Cos_skirtup_BR_top_def_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_BR_top_def_end'/>
+						</node>
+					</node>
+					<node name='G_Cos_skirt_BR1_' translation='(0.199993, 1.900005, -2.899999)' rotation='(85.999984, 0.000132, -0.000111)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirt_BR1_'/>
+						<node name='G_Cos_skirt_BR2_' translation='(-0.000006, -11.399992, -0.000013)' rotation='(-0.000028, 0.000002, -0.000005)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_BR2_'/>
+							<node name='G_Cos_skirt_BR2__end' translation='(0.000000, 0.999997, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_BR2__end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirt_BR1_def' translation='(-0.000002, 0.000001, 0.000002)' rotation='(-0.000005, 0.000003, -0.000003)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_BR1_def'/>
+							<node name='G_Cos_skirt_BR1_def_end' translation='(0.000000, 0.999997, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_BR1_def_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_Cos_skirtup_BR1_' translation='(0.000001, -0.099999, -0.000002)' rotation='(81.000163, 0.000196, 0.000135)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_BR1_'/>
+						<node name='G_Cos_skirtup_BR2_' translation='(0.000006, -9.699998, 0.000016)' rotation='(0.000001, -0.000056, 0.000024)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_BR2_'/>
+							<node name='G_Cos_skirtup_BR2__end' translation='(0.000000, 1.000002, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_BR2__end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirtup_BR1_def' translation='(0.000001, -0.000007, 0.000006)' rotation='(0.000005, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_BR1_def'/>
+							<node name='G_Cos_skirtup_BR1_def_end' translation='(0.000000, 1.000002, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_BR1_def_end'/>
+							</node>
+						</node>
+					</node>
+				</node>
+				<node name='G_Cos_skirtup_FL_top_' translation='(6.900000, 2.399998, 8.899999)' rotation='(-120.000085, 32.999967, 2.999983)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_Cos_skirtup_FL_top_'/>
+					<node name='G_Cos_skirtup_FL_top_def' translation='(-0.000002, -0.000003, -0.000004)' rotation='(-0.000015, -0.000010, 0.000045)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_FL_top_def'/>
+						<node name='G_Cos_skirtup_FL_top_def_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_FL_top_def_end'/>
+						</node>
+					</node>
+					<node name='G_Cos_skirt_FL1_' translation='(-0.300001, 1.900001, -2.800002)' rotation='(93.000095, -0.000027, 0.000016)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirt_FL1_'/>
+						<node name='G_Cos_skirt_FL2_' translation='(-0.000000, -10.600004, 0.000002)' rotation='(-0.000000, -0.000019, -0.000017)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_FL2_'/>
+							<node name='G_Cos_skirt_FL2__end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_FL2__end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirt_FL1_def' translation='(-0.000002, -0.000001, -0.000001)' rotation='(0.000002, 0.000001, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_FL1_def'/>
+							<node name='G_Cos_skirt_FL1_def_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_FL1_def_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_Cos_skirtup_FL1_' translation='(-0.000001, -0.100003, -0.000004)' rotation='(88.000055, -0.000042, 0.000045)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_FL1_'/>
+						<node name='G_Cos_skirtup_FL2_' translation='(-0.000001, -9.700006, -0.000005)' rotation='(-0.000026, -0.000000, -0.000005)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_FL2_'/>
+							<node name='G_Cos_skirtup_FL2__end' translation='(0.000000, 0.999999, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_FL2__end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirtup_FL1_def' translation='(0.000000, -0.000003, 0.000000)' rotation='(0.000003, -0.000001, -0.000001)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_FL1_def'/>
+							<node name='G_Cos_skirtup_FL1_def_end' translation='(0.000000, 0.999999, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_FL1_def_end'/>
+							</node>
+						</node>
+					</node>
+				</node>
+				<node name='G_Cos_skirtup_FR_top_' translation='(-6.900000, 2.399998, 8.899999)' rotation='(-120.000085, -32.999967, -2.999983)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_Cos_skirtup_FR_top_'/>
+					<node name='G_Cos_skirtup_FR_top_def' translation='(0.000002, -0.000003, -0.000004)' rotation='(-0.000015, 0.000010, -0.000045)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_FR_top_def'/>
+						<node name='G_Cos_skirtup_FR_top_def_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_FR_top_def_end'/>
+						</node>
+					</node>
+					<node name='G_Cos_skirt_FR1_' translation='(0.000001, 1.800000, -2.900002)' rotation='(93.000115, 0.000026, -0.000021)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirt_FR1_'/>
+						<node name='G_Cos_skirt_FR2_' translation='(-0.000005, -10.599997, 0.000005)' rotation='(-0.000001, 0.000020, 0.000026)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_FR2_'/>
+							<node name='G_Cos_skirt_FR2__end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_FR2__end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirt_FR1_def' translation='(-0.000002, 0.000007, 0.000002)' rotation='(-0.000002, -0.000001, -0.000003)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_FR1_def'/>
+							<node name='G_Cos_skirt_FR1_def_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_FR1_def_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_Cos_skirtup_FR1_' translation='(0.000001, -0.100003, -0.000004)' rotation='(88.000055, 0.000042, -0.000045)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_FR1_'/>
+						<node name='G_Cos_skirtup_FR1_def' translation='(-0.000000, -0.000003, 0.000000)' rotation='(0.000003, 0.000001, 0.000001)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_FR1_def'/>
+							<node name='G_Cos_skirtup_FR1_def_end' translation='(0.000000, 0.999999, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_FR1_def_end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirtup_FR2_' translation='(0.000001, -9.700006, -0.000005)' rotation='(-0.000026, 0.000000, 0.000005)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_FR2_'/>
+							<node name='G_Cos_skirtup_FR2__end' translation='(0.000000, 0.999999, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_FR2__end'/>
+							</node>
+						</node>
+					</node>
+				</node>
+				<node name='G_Cos_skirtup_SL_top_' translation='(15.900000, 2.400002, 0.000000)' rotation='(-128.999925, 89.999914, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_Cos_skirtup_SL_top_'/>
+					<node name='G_Cos_skirtup_SL_top_def' translation='(0.000000, 0.000003, 0.000001)' rotation='(0.000005, -0.000001, 0.000001)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_SL_top_def'/>
+						<node name='G_Cos_skirtup_SL_top_def_end' translation='(0.000000, 0.999998, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SL_top_def_end'/>
+						</node>
+					</node>
+					<node name='G_Cos_skirt_SL1_' translation='(-0.000005, 2.100004, -3.100003)' rotation='(90.999867, 0.000080, 0.000052)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirt_SL1_'/>
+						<node name='G_Cos_skirt_SL2_' translation='(-0.000001, -11.399997, -0.000011)' rotation='(-0.000000, 0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_SL2_'/>
+							<node name='G_Cos_skirt_SL2__end' translation='(0.000000, 0.999999, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_SL2__end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirt_SL1_def' translation='(0.000000, 0.000002, 0.000001)' rotation='(0.000009, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_SL1_def'/>
+							<node name='G_Cos_skirt_SL1_def_end' translation='(0.000000, 0.999999, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_SL1_def_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_Cos_skirtup_SL1_' translation='(0.000000, -0.099998, 0.000006)' rotation='(89.999921, 0.000084, 0.000011)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_SL1_'/>
+						<node name='G_Cos_skirtup_SL1_def' translation='(-0.000000, 0.000002, -0.000001)' rotation='(0.000004, 0.000003, 0.000007)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SL1_def'/>
+							<node name='G_Cos_skirtup_SL1_def_end' translation='(0.000000, 0.999999, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_SL1_def_end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirtup_SL2_' translation='(-0.000000, -9.700001, -0.100004)' rotation='(-1.499973, -0.000005, 0.000010)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SL2_'/>
+							<node name='G_Cos_skirtup_SL2__end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_SL2__end'/>
+							</node>
+						</node>
+					</node>
+				</node>
+				<node name='G_Cos_skirtup_SLB_top_' translation='(14.300000, 2.299998, -5.900000)' rotation='(-119.999839, 124.999866, 4.000411)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_Cos_skirtup_SLB_top_'/>
+					<node name='G_Cos_skirtup_SLB_top_def' translation='(-0.000001, -0.000002, 0.000004)' rotation='(-0.000003, 0.000005, -0.000014)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_SLB_top_def'/>
+						<node name='G_Cos_skirtup_SLB_top_def_end' translation='(0.000000, 1.000002, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SLB_top_def_end'/>
+						</node>
+					</node>
+					<node name='G_Cos_skirt_SLB1_' translation='(0.100010, 2.300005, -2.199986)' rotation='(69.000217, -0.000304, -0.000065)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirt_SLB1_'/>
+						<node name='G_Cos_skirt_SLB2_' translation='(-0.000003, -11.399995, 0.000003)' rotation='(0.000026, 0.000000, -0.000009)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_SLB2_'/>
+							<node name='G_Cos_skirt_SLB2__end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_SLB2__end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirt_SLB1_def' translation='(-0.000003, 0.000001, -0.000008)' rotation='(-0.000005, -0.000001, 0.000006)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_SLB1_def'/>
+							<node name='G_Cos_skirt_SLB1_def_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_SLB1_def_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_Cos_skirtup_SLB1_' translation='(-0.000000, -0.099998, 0.000004)' rotation='(54.000241, -0.000341, -0.000078)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_SLB1_'/>
+						<node name='G_Cos_skirtup_SLB1_def' translation='(0.000000, 0.000001, -0.000013)' rotation='(-0.000005, 0.000001, 0.000005)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SLB1_def'/>
+							<node name='G_Cos_skirtup_SLB1_def_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_SLB1_def_end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirtup_SLB2_' translation='(0.000000, -9.699999, -0.000003)' rotation='(-0.000028, 0.000043, -0.000043)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SLB2_'/>
+							<node name='G_Cos_skirtup_SLB2__end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_SLB2__end'/>
+							</node>
+						</node>
+					</node>
+				</node>
+				<node name='G_Cos_skirtup_SLF_top_' translation='(12.800000, 2.699995, 5.199999)' rotation='(-120.000072, 57.000012, -3.000036)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_Cos_skirtup_SLF_top_'/>
+					<node name='G_Cos_skirtup_SLF_top_def' translation='(-0.000003, 0.000001, -0.000006)' rotation='(0.000004, -0.000002, -0.000007)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_SLF_top_def'/>
+						<node name='G_Cos_skirtup_SLF_top_def_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SLF_top_def_end'/>
+						</node>
+					</node>
+					<node name='G_Cos_skirt_SLF1_' translation='(-0.000001, 1.700004, -2.900005)' rotation='(61.999936, -0.000001, 0.000035)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirt_SLF1_'/>
+						<node name='G_Cos_skirt_SLF2_' translation='(-0.000004, -11.400000, -0.000031)' rotation='(0.000056, -0.000016, -0.000027)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_SLF2_'/>
+							<node name='G_Cos_skirt_SLF2__end' translation='(0.000000, 0.999998, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_SLF2__end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirt_SLF1_def' translation='(-0.000002, -0.000001, -0.000012)' rotation='(0.000005, 0.000003, -0.000003)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_SLF1_def'/>
+							<node name='G_Cos_skirt_SLF1_def_end' translation='(0.000000, 0.999999, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_SLF1_def_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_Cos_skirtup_SLF1_' translation='(-0.000004, -0.099998, -0.000012)' rotation='(51.000206, -0.000079, -0.000082)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_SLF1_'/>
+						<node name='G_Cos_skirtup_SLF1_def' translation='(-0.000000, 0.000000, -0.000000)' rotation='(0.000009, -0.000001, 0.000002)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SLF1_def'/>
+							<node name='G_Cos_skirtup_SLF1_def_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_SLF1_def_end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirtup_SLF2_' translation='(-0.000000, -9.700003, -0.099970)' rotation='(0.000001, -0.000004, -0.000008)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SLF2_'/>
+							<node name='G_Cos_skirtup_SLF2__end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_SLF2__end'/>
+							</node>
+						</node>
+					</node>
+				</node>
+				<node name='G_Cos_skirtup_SR_top_' translation='(-15.900000, 2.400002, 0.000000)' rotation='(-128.999925, -89.999914, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_Cos_skirtup_SR_top_'/>
+					<node name='G_Cos_skirtup_SR_top_def' translation='(-0.000000, 0.000003, 0.000001)' rotation='(0.000005, 0.000001, -0.000001)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_SR_top_def'/>
+						<node name='G_Cos_skirtup_SR_top_def_end' translation='(0.000000, 0.999998, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SR_top_def_end'/>
+						</node>
+					</node>
+					<node name='G_Cos_skirt_SR1_' translation='(0.000005, 2.100004, -3.100003)' rotation='(84.999846, -0.000083, -0.000099)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirt_SR1_'/>
+						<node name='G_Cos_skirt_SR2_' translation='(0.000002, -11.399994, -0.000011)' rotation='(-0.000000, -0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_SR2_'/>
+							<node name='G_Cos_skirt_SR2__end' translation='(0.000000, 0.999998, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_SR2__end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirt_SR1_def' translation='(-0.000000, -0.000002, 0.000004)' rotation='(-0.000000, -0.000000, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_SR1_def'/>
+							<node name='G_Cos_skirt_SR1_def_end' translation='(0.000000, 0.999998, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_SR1_def_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_Cos_skirtup_SR1_' translation='(-0.000000, -0.099998, 0.000006)' rotation='(89.999921, -0.000084, -0.000011)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_SR1_'/>
+						<node name='G_Cos_skirtup_SR1_def' translation='(0.000000, 0.000002, -0.000001)' rotation='(0.000004, -0.000003, -0.000007)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SR1_def'/>
+							<node name='G_Cos_skirtup_SR1_def_end' translation='(0.000000, 0.999999, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_SR1_def_end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirtup_SR2_' translation='(0.000000, -9.699996, -0.000004)' rotation='(-0.000027, -0.000003, -0.000007)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SR2_'/>
+							<node name='G_Cos_skirtup_SR2__end' translation='(0.000000, 0.999999, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_SR2__end'/>
+							</node>
+						</node>
+					</node>
+				</node>
+				<node name='G_Cos_skirtup_SRB_top_' translation='(-14.300000, 2.299998, -6.900000)' rotation='(-119.999839, -124.999866, -4.000411)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_Cos_skirtup_SRB_top_'/>
+					<node name='G_Cos_skirtup_SRB_top_def' translation='(0.000000, -0.000006, -0.000000)' rotation='(-0.000003, -0.000005, 0.000014)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_SRB_top_def'/>
+						<node name='G_Cos_skirtup_SRB_top_def_end' translation='(0.000000, 1.000002, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SRB_top_def_end'/>
+						</node>
+					</node>
+					<node name='G_Cos_skirt_SRB1_' translation='(0.699990, 2.800003, -1.899994)' rotation='(69.000231, 0.000302, 0.000070)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirt_SRB1_'/>
+						<node name='G_Cos_skirt_SRB2_' translation='(0.000003, -11.399998, 0.000020)' rotation='(0.000030, -0.000005, 0.000007)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_SRB2_'/>
+							<node name='G_Cos_skirt_SRB2__end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_SRB2__end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirt_SRB1_def' translation='(0.000002, 0.000001, 0.000009)' rotation='(-0.000005, -0.000001, -0.000004)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_SRB1_def'/>
+							<node name='G_Cos_skirt_SRB1_def_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_SRB1_def_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_Cos_skirtup_SRB1_' translation='(-0.000000, -0.100003, -0.000000)' rotation='(54.000241, 0.000341, 0.000078)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_SRB1_'/>
+						<node name='G_Cos_skirtup_SRB1_def' translation='(-0.000001, 0.000000, -0.000003)' rotation='(-0.000005, -0.000001, -0.000005)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SRB1_def'/>
+							<node name='G_Cos_skirtup_SRB1_def_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_SRB1_def_end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirtup_SRB2_' translation='(-0.000001, -9.700000, 0.000007)' rotation='(-0.000028, -0.000043, 0.000043)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SRB2_'/>
+							<node name='G_Cos_skirtup_SRB2__end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_SRB2__end'/>
+							</node>
+						</node>
+					</node>
+				</node>
+				<node name='G_Cos_skirtup_SRF_top_' translation='(-12.800000, 2.699995, 5.199999)' rotation='(-120.000072, -57.000012, 3.000036)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_Cos_skirtup_SRF_top_'/>
+					<node name='G_Cos_skirtup_SRF_top_def' translation='(0.000003, 0.000001, -0.000006)' rotation='(0.000004, 0.000002, 0.000007)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_SRF_top_def'/>
+						<node name='G_Cos_skirtup_SRF_top_def_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SRF_top_def_end'/>
+						</node>
+					</node>
+					<node name='G_Cos_skirt_SRF1_' translation='(0.000001, 1.700004, -2.900005)' rotation='(61.999936, 0.000001, -0.000035)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirt_SRF1_'/>
+						<node name='G_Cos_skirt_SRF2_' translation='(0.000004, -11.400000, -0.000031)' rotation='(0.000056, 0.000016, 0.000027)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_SRF2_'/>
+							<node name='G_Cos_skirt_SRF2__end' translation='(0.000000, 0.999998, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_SRF2__end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirt_SRF1_def' translation='(0.000002, -0.000001, -0.000012)' rotation='(0.000005, -0.000003, 0.000003)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirt_SRF1_def'/>
+							<node name='G_Cos_skirt_SRF1_def_end' translation='(0.000000, 0.999999, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirt_SRF1_def_end'/>
+							</node>
+						</node>
+					</node>
+					<node name='G_Cos_skirtup_SRF1_' translation='(0.000004, -0.099998, -0.000012)' rotation='(51.000206, 0.000079, 0.000082)' scaling='(1.000000, 1.000000, 1.000000)'>
+						<attribute type='skeleton' name='G_Cos_skirtup_SRF1_'/>
+						<node name='G_Cos_skirtup_SRF2_' translation='(0.000001, -9.700005, 0.000020)' rotation='(0.000001, 0.000003, 0.000034)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SRF2_'/>
+							<node name='G_Cos_skirtup_SRF2__end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_SRF2__end'/>
+							</node>
+						</node>
+						<node name='G_Cos_skirtup_SRF1_def' translation='(0.000000, 0.000000, -0.000000)' rotation='(0.000009, 0.000001, -0.000002)' scaling='(1.000000, 1.000000, 1.000000)'>
+							<attribute type='skeleton' name='G_Cos_skirtup_SRF1_def'/>
+							<node name='G_Cos_skirtup_SRF1_def_end' translation='(0.000000, 1.000001, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+								<attribute type='skeleton' name='G_Cos_skirtup_SRF1_def_end'/>
+							</node>
+						</node>
+					</node>
+				</node>
+			</node>
+			<node name='G_buttocks_DRVN_L' translation='(10.200000, 0.000003, -7.100000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name='G_buttocks_DRVN_L'/>
+				<node name='G_buttocks_DRVN_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_buttocks_DRVN_L_end'/>
+				</node>
+			</node>
+			<node name='G_buttocks_DRVN_R' translation='(-10.200000, 0.000003, -7.100000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name='G_buttocks_DRVN_R'/>
+				<node name='G_buttocks_DRVN_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_buttocks_DRVN_R_end'/>
+				</node>
+			</node>
+			<node name='G_pantsline_L' translation='(10.000000, -10.000000, 0.000028)' rotation='(-0.000164, 0.000003, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name='G_pantsline_L'/>
+				<node name='G_pantsline_L_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_pantsline_L_end'/>
+				</node>
+			</node>
+			<node name='G_pantsline_R' translation='(-10.000000, -10.000000, 0.000028)' rotation='(-0.000164, 0.000001, -0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name='G_pantsline_R'/>
+				<node name='G_pantsline_R_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_pantsline_R_end'/>
+				</node>
+			</node>
+			<node name='G_zubon_hipline_DRVN' translation='(0.000000, -16.500000, -2.300002)' rotation='(-0.000014, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+				<attribute type='skeleton' name='G_zubon_hipline_DRVN'/>
+				<node name='G_zubon_hipline_DRVN_end' translation='(0.000000, 1.000000, 0.000000)' rotation='(0.000000, 0.000000, 0.000000)' scaling='(1.000000, 1.000000, 1.000000)'>
+					<attribute type='skeleton' name='G_zubon_hipline_DRVN_end'/>
+				</node>
+			</node>
+		</node>
+	</node>
+</node>
+<node name='elp_body.001' translation='(0.000000, 0.000000, 0.000000)' rotation='(-90.000009, 0.000000, 0.000000)' scaling='(100.000000, 100.000000, 100.000000)'>
+	<attribute type='mesh' name='elp_body'/>
+</node>

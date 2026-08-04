@@ -1,0 +1,95 @@
+#include "Game/Framework/GameCommon.hpp"
+#include "Engine/Math/MathUtils.hpp"
+#include "Engine/Core/Engine.hpp"
+#include "Engine/Core/Vertex.hpp"
+#include "Engine/Core/StringUtils.hpp"
+#include "Engine/Core/ErrorWarningAssert.hpp"
+#include "Engine/Core/FbxUtills.hpp"
+#include "Engine/Renderer/ConstantBuffer.hpp"
+#include <iostream>
+#include <fstream>
+
+
+//-----------------------------------------------------------------------------------------------
+SoundID audio_music;
+SoundID audio_selectSound;
+SoundID audio_testSound;
+
+//-----------------------------------------------------------------------------------------------
+ConstantBuffer* g_lightCBO = nullptr;
+Vec4 g_sunColor = Vec4( 1.f, 1.f, 1.f, 0.85f );
+Vec3 g_sunDirection = Vec3( -1.f, -1.f, -1.f );
+std::vector<Light> g_lights;
+
+//-----------------------------------------------------------------------------------------------
+void SetLightConstants( Vec3 const& sunDirection, Vec4 const& sunColor, std::vector<Light> const& lights )
+{
+	LightConstants lightConstants;
+	lightConstants.c_sunDirection[ 0 ] = sunDirection.x;
+	lightConstants.c_sunDirection[ 1 ] = sunDirection.y;
+	lightConstants.c_sunDirection[ 2 ] = sunDirection.z;
+	lightConstants.c_sunColor[ 0 ] = sunColor.x;
+	lightConstants.c_sunColor[ 1 ] = sunColor.y;
+	lightConstants.c_sunColor[ 2 ] = sunColor.z;
+	lightConstants.c_sunColor[ 3 ] = sunColor.w;
+
+	int numLights = static_cast<int>( lights.size() );
+	lightConstants.c_numLights = numLights;
+	for( int lightIndex = 0; lightIndex < numLights; lightIndex++ )
+	{
+		lightConstants.c_lights[ lightIndex ] = lights[ lightIndex ];
+	}
+
+	g_engine->m_render->CopyCPUToGPU( &lightConstants, sizeof( LightConstants ), g_lightCBO );
+	g_engine->m_render->BindConstantBuffer( k_lightConstantSlot, g_lightCBO );
+}
+
+//-----------------------------------------------------------------------------------------------
+void CreateLightCBO()
+{
+	g_lightCBO = g_engine->m_render->CreateConstantBuffer( sizeof( LightConstants ) );
+}
+
+//-----------------------------------------------------------------------------------------------
+void DeleteLightCBO()
+{
+	delete g_lightCBO;
+	g_lightCBO = nullptr;
+}
+
+//-----------------------------------------------------------------------------------------------
+ConstantBuffer* g_boneCBO = nullptr;
+
+//-----------------------------------------------------------------------------------------------
+void SetBoneConstants( std::vector<Mat44> const& skinningMatrixes )
+{
+	int numBones = static_cast<int>( skinningMatrixes.size() );
+	
+	for( int boneIndex = 0; boneIndex < skinningMatrixes.size(); boneIndex++ )
+	{
+		s_boneConstants.c_skinningMatrices[ boneIndex ] = skinningMatrixes[ boneIndex ];
+	}
+	s_boneConstants.c_numBones = numBones;
+
+	g_engine->m_render->CopyCPUToGPU( &s_boneConstants, sizeof( BoneConstants ), g_boneCBO );
+	g_engine->m_render->BindConstantBuffer( k_boneConstantSlot, g_boneCBO );	
+}
+
+//-----------------------------------------------------------------------------------------------
+void CreateBoneCBO()
+{
+	g_boneCBO = g_engine->m_render->CreateConstantBuffer( sizeof( BoneConstants ) );
+}
+
+//-----------------------------------------------------------------------------------------------
+void DeleteBoneCBO()
+{
+	delete g_boneCBO;
+	g_boneCBO = nullptr;
+}
+
+//-----------------------------------------------------------------------------------------------
+void CreateSounds()
+{
+
+}
