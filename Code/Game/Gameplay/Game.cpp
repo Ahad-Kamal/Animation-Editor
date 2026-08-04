@@ -750,20 +750,16 @@ void Game::FbxTesting()
 	std::string fbxModelPath = "Data/Models/AnimatedWoman.fbx";
 	m_model = g_engine->m_render->CreateOrGetModel( fbxModelPath.c_str() );
 
-	if( m_model->m_mesh->m_modelToWorldTransform == Mat44() )
-	{
-		m_model->m_mesh->m_modelToWorldTransform.AppendZRotation( 90.f );
-		m_model->m_mesh->m_modelToWorldTransform.AppendScaleUniform3D( 0.4f );
+	m_model->m_mesh->m_modelToWorldTransform.AppendZRotation( 90.f );
+	m_model->m_mesh->m_modelToWorldTransform.AppendScaleUniform3D( 0.4f );
 
-		m_model->m_skeleton->m_modelToWorldTransform.AppendZRotation( 90.f );
-		m_model->m_skeleton->m_modelToWorldTransform.AppendScaleUniform3D( 0.4f );
+	m_model->m_skeleton->m_modelToWorldTransform.AppendZRotation( 90.f );
+	m_model->m_skeleton->m_modelToWorldTransform.AppendScaleUniform3D( 0.4f );
 
-		m_model->m_mesh->m_modelToWorldTransform.AppendScaleUniform3D( 0.015f );
-		m_model->m_skeleton->m_modelToWorldTransform.AppendScaleUniform3D( 0.015f );
+	m_model->m_mesh->m_modelToWorldTransform.AppendScaleUniform3D( 0.015f );
+	m_model->m_skeleton->m_modelToWorldTransform.AppendScaleUniform3D( 0.015f );
 
-		m_model->m_mesh->SetTexture( "Data/Images/DarkSkin1.png" );
-		ExportModelDataToFile( m_model, "Data/TextFiles/AnimatedWoman.model" );
-	}
+	m_model->m_mesh->SetTexture( "Data/Images/DarkSkin1.png" );
 
 	m_model->SetAnimationByName( "Armature|Death" );
 	m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
