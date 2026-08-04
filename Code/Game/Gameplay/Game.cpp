@@ -71,9 +71,6 @@ void Game::Startup()
 	AddCommandsToDevConsole();
 	AddControlsToDevConsole();
 
-	InitializeStartTriangleVerts();
-	TransformVertexArrayXY3D( 3, m_startVerts, 1.f, 0.f, Vec2( SCREEN_CENTER_X, SCREEN_CENTER_Y ) );
-
 	Vec2 worldCenter( WORLD_SIZE_X * 0.5f, WORLD_SIZE_Y * 0.5f );
 
  	m_player = new Player( Vec3( 4.f, 4.f, 1.5f ), EulerAngles( 220.f, 0.f, 0.f ) );
@@ -173,13 +170,7 @@ void Game::UpdateStates()
 //-----------------------------------------------------------------------------------------------
 void Game::UpdateAttractMode( [[maybe_unused]] float deltaSeconds )
 {
-	m_time += deltaSeconds * 1.25f;
-	m_startAlpha = 127.5f * cosf( m_time * 2.0f ) + 127.5f;
-
-	for( int startIndex = 0; startIndex < 3; startIndex++ )
-	{
-		m_startVerts[ startIndex ].m_color = Rgba8( 0, 255, 0, (unsigned int)m_startAlpha );
-	}
+	
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -188,13 +179,6 @@ void Game::RenderAttractMode() const
 	g_engine->m_render->BeginCamera( *m_screenCamera );
 
 	//g_engine->m_render->ClearScreen( m_clearColor );
-
-	// Draw Start Button
-	g_engine->m_render->SetModelConstants();
-	g_engine->m_render->SetBlendMode( BlendMode::ALPHA );
-	g_engine->m_render->SetBlendStateIfChanged();
-	g_engine->m_render->BindTexture( nullptr );
-	g_engine->m_render->DrawVertexArray( 3, m_startVerts );
 
 	// Draw Text
 	std::vector<Vertex> textStarshipDropShadowVerts;
@@ -226,9 +210,6 @@ void Game::RenderAttractMode() const
 //-----------------------------------------------------------------------------------------------
 void Game::UpdateEntities( float deltaSeconds )
 {
-	m_time += deltaSeconds;
-	m_startAlpha = 127.5f * cosf( m_time * 2.0f ) + 127.5f;
-
 	m_player->Update( deltaSeconds );
 
 	// Model
@@ -547,19 +528,6 @@ void Game::UpdateControllerInput()
 	if( m_currentState == GAME_STATE_PLAY && controller.WasButtonJustPressed( XboxButtonID::SELECT ) )
 	{
 		m_nextState = GAME_STATE_ATTRACT;
-	}
-}
-
-//-----------------------------------------------------------------------------------------------
-void Game::InitializeStartTriangleVerts()
-{
-	m_startVerts[ 0 ].m_position = Vec3( -200.f, 200.f, 0.f );
-	m_startVerts[ 1 ].m_position = Vec3( -200.f, -200.f, 0.f );
-	m_startVerts[ 2 ].m_position = Vec3( 200.f, 0.f, 0.f );
-
-	for( int vertIndex = 0; vertIndex < 3; vertIndex++ )
-	{
-		m_startVerts[ vertIndex ].m_color = Rgba8( 0, 255, 0 );
 	}
 }
 

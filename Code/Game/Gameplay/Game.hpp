@@ -7,6 +7,14 @@
 
 
 //-----------------------------------------------------------------------------------------------
+enum class Mode
+{
+	VIEW_MODE,
+	POSE_MODE,
+	EDIT_MODE
+};
+
+//-----------------------------------------------------------------------------------------------
 class Game;
 class App;
 class Camera;
@@ -49,7 +57,6 @@ private:
 	void UpdateKeyboardInput();
 	void UpdateControllerInput();
 
-	void InitializeStartTriangleVerts();
 	void AddDebugObjects();
 	void DeleteGarbageEntities();
 
@@ -75,7 +82,8 @@ public:
 	Clock*		m_gameClock;
 
 	GameState	m_currentState = GAME_STATE_INVALID;
-	GameState	m_nextState = GAME_STATE_ATTRACT;
+	GameState	m_nextState = GAME_STATE_PLAY;
+	Mode		m_currentMode = Mode::VIEW_MODE;
 
 	int m_debugID = 0;
 	bool m_showGUI = true;
@@ -84,12 +92,6 @@ public:
 	bool m_drawWireframe = false;
 
 private:
-	Vertex m_startVerts[ 3 ];
-	float m_startAlpha = 255.f;
-	float m_time = 0.f;
-	Rgba8 m_clearColor = Rgba8( 0, 0, 0, 1 );
-	SoundPlaybackID m_music;
-
 	float m_jointRadius = 5.f;
 	float m_boneRadius = 1.f;
 };

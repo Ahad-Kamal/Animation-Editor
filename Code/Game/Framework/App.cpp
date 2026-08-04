@@ -175,8 +175,7 @@ void App::UpdateKeyboardInput()
 
 	if( g_game->m_currentState == GAME_STATE_PLAY && g_engine->m_input->WasKeyJustPressed( KEYCODE_ESC ) )
 	{
-		RestartGame();
-		g_game->m_nextState = GAME_STATE_ATTRACT;
+		m_isQuitting = true;
 	}
 
 	if( g_game->m_currentState == GAME_STATE_ATTRACT && g_engine->m_input->WasKeyJustPressed( KEYCODE_ESC ) )
