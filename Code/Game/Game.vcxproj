@@ -361,6 +361,7 @@
     <ClCompile Include="Gameplay\Entities\Prop.cpp" />
     <ClCompile Include="Gameplay\Entity.cpp" />
     <ClCompile Include="Gameplay\Game.cpp" />
+    <ClCompile Include="Gameplay\imgui_demo.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Framework\App.hpp" />

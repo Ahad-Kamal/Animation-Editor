@@ -373,6 +373,21 @@ void Game::UpdateDearImGui()
 		}
 	}
 
+	if( ImGui::CollapsingHeader( "Transform Settings", ImGuiTreeNodeFlags_DefaultOpen ) )
+	{
+		Mat44& meshMToWTransform = m_model->m_mesh->m_modelToWorldTransform;
+		Mat44& skelMToWTransform = m_model->m_skeleton->m_modelToWorldTransform;
+
+		Vec3 modelTranslation = meshMToWTransform.GetTranslation3D();
+		float vec3f[ 3 ] = { modelTranslation.x, modelTranslation.y, modelTranslation.z };
+		if( ImGui::InputFloat3( "Translation", vec3f ) )
+		{
+			Vec3 translation( vec3f[ 0 ], vec3f[ 1 ], vec3f[ 2 ] );
+			meshMToWTransform.SetTranslation3D( translation );
+			skelMToWTransform.SetTranslation3D( translation );
+		}
+	}
+
 	ImGui::PopStyleColor();
 	ImGui::PopStyleColor();
 	ImGui::PopStyleColor();
@@ -400,56 +415,56 @@ void Game::UpdateKeyboardInput()
 
 	InputSystem* input = g_engine->m_input;
 
-	if( input->WasKeyJustPressed( '0' ) )
-	{
-		g_engine->m_render->SetPerFrameConstants( 0, m_worldCamera->GetPosition() );
-		m_debugID = 0;
-	}
-	if( input->WasKeyJustPressed( '1' ) )
-	{
-		g_engine->m_render->SetPerFrameConstants( 1, m_worldCamera->GetPosition() );
-		m_debugID = 1;
-	}
-	if( input->WasKeyJustPressed( '2' ) )
-	{
-		g_engine->m_render->SetPerFrameConstants( 2, m_worldCamera->GetPosition() );
-		m_debugID = 2;
-	}
-	if( input->WasKeyJustPressed( '3' ) )
-	{
-		g_engine->m_render->SetPerFrameConstants( 3, m_worldCamera->GetPosition() );
-		m_debugID = 3;
-	}
-	if( input->WasKeyJustPressed( '4' ) )
-	{
-		g_engine->m_render->SetPerFrameConstants( 4, m_worldCamera->GetPosition() );
-		m_debugID = 4;
-	}
-	if( input->WasKeyJustPressed( '5' ) )
-	{
-		g_engine->m_render->SetPerFrameConstants( 5, m_worldCamera->GetPosition() );
-		m_debugID = 5;
-	}
-	if( input->WasKeyJustPressed( '6' ) )
-	{
-		g_engine->m_render->SetPerFrameConstants( 6, m_worldCamera->GetPosition() );
-		m_debugID = 6;
-	}
-	if( input->WasKeyJustPressed( '7' ) )
-	{
-		g_engine->m_render->SetPerFrameConstants( 7, m_worldCamera->GetPosition() );
-		m_debugID = 7;
-	}
-	if( input->WasKeyJustPressed( '8' ) )
-	{
-		g_engine->m_render->SetPerFrameConstants( 8, m_worldCamera->GetPosition() );
-		m_debugID = 8;
-	}
-	if( input->WasKeyJustPressed( '9' ) )
-	{
-		g_engine->m_render->SetPerFrameConstants( 9, m_worldCamera->GetPosition() );
-		m_debugID = 9;
-	}
+	//if( input->WasKeyJustPressed( '0' ) )
+	//{
+	//	g_engine->m_render->SetPerFrameConstants( 0, m_worldCamera->GetPosition() );
+	//	m_debugID = 0;
+	//}
+	//if( input->WasKeyJustPressed( '1' ) )
+	//{
+	//	g_engine->m_render->SetPerFrameConstants( 1, m_worldCamera->GetPosition() );
+	//	m_debugID = 1;
+	//}
+	//if( input->WasKeyJustPressed( '2' ) )
+	//{
+	//	g_engine->m_render->SetPerFrameConstants( 2, m_worldCamera->GetPosition() );
+	//	m_debugID = 2;
+	//}
+	//if( input->WasKeyJustPressed( '3' ) )
+	//{
+	//	g_engine->m_render->SetPerFrameConstants( 3, m_worldCamera->GetPosition() );
+	//	m_debugID = 3;
+	//}
+	//if( input->WasKeyJustPressed( '4' ) )
+	//{
+	//	g_engine->m_render->SetPerFrameConstants( 4, m_worldCamera->GetPosition() );
+	//	m_debugID = 4;
+	//}
+	//if( input->WasKeyJustPressed( '5' ) )
+	//{
+	//	g_engine->m_render->SetPerFrameConstants( 5, m_worldCamera->GetPosition() );
+	//	m_debugID = 5;
+	//}
+	//if( input->WasKeyJustPressed( '6' ) )
+	//{
+	//	g_engine->m_render->SetPerFrameConstants( 6, m_worldCamera->GetPosition() );
+	//	m_debugID = 6;
+	//}
+	//if( input->WasKeyJustPressed( '7' ) )
+	//{
+	//	g_engine->m_render->SetPerFrameConstants( 7, m_worldCamera->GetPosition() );
+	//	m_debugID = 7;
+	//}
+	//if( input->WasKeyJustPressed( '8' ) )
+	//{
+	//	g_engine->m_render->SetPerFrameConstants( 8, m_worldCamera->GetPosition() );
+	//	m_debugID = 8;
+	//}
+	//if( input->WasKeyJustPressed( '9' ) )
+	//{
+	//	g_engine->m_render->SetPerFrameConstants( 9, m_worldCamera->GetPosition() );
+	//	m_debugID = 9;
+	//}
 
 	if( input->WasKeyJustPressed( KEYCODE_F1 ) )
 	{

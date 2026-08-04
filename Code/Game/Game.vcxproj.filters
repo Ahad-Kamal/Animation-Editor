@@ -40,6 +40,9 @@
     <ClCompile Include="Gameplay\Entities\BillboardText.cpp">
       <Filter>Gameplay\Entities</Filter>
     </ClCompile>
+    <ClCompile Include="Gameplay\imgui_demo.cpp">
+      <Filter>Gameplay</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Framework\App.hpp">
