@@ -379,12 +379,57 @@ void Game::UpdateDearImGui()
 		Mat44& skelMToWTransform = m_model->m_skeleton->m_modelToWorldTransform;
 
 		Vec3 modelTranslation = meshMToWTransform.GetTranslation3D();
-		float vec3f[ 3 ] = { modelTranslation.x, modelTranslation.y, modelTranslation.z };
-		if( ImGui::InputFloat3( "Translation", vec3f ) )
+		float translationFloats[ 3 ] = { modelTranslation.x, modelTranslation.y, modelTranslation.z };
+		if( ImGui::InputFloat3( "Translation", translationFloats ) )
 		{
-			Vec3 translation( vec3f[ 0 ], vec3f[ 1 ], vec3f[ 2 ] );
-			meshMToWTransform.SetTranslation3D( translation );
-			skelMToWTransform.SetTranslation3D( translation );
+			if( ImGui::IsItemDeactivatedAfterEdit() )
+			{
+				Vec3 translation( translationFloats[ 0 ], translationFloats[ 1 ], translationFloats[ 2 ] );
+				meshMToWTransform.SetTranslation3D( translation );
+				skelMToWTransform.SetTranslation3D( translation );
+			}
+		}
+
+		EulerAngles angles = meshMToWTransform.GetEulerAngles();
+		float rotationFloats[ 3 ] = { angles.m_rollDegrees, angles.m_pitchDegrees, angles.m_yawDegrees };
+		if( ImGui::InputFloat3( "Rotation", rotationFloats ) )
+		{
+			if( ImGui::IsItemDeactivatedAfterEdit() )
+			{
+				Mat44 newMatrix;
+				EulerAngles newAngles = EulerAngles( rotationFloats[ 0 ], rotationFloats[ 1 ], rotationFloats[ 2 ] );
+				newMatrix.AppendRotation( newAngles );
+
+				Vec3 iBasis = newMatrix.GetIBasis3D();
+				Vec3 jBasis = newMatrix.GetJBasis3D();
+				Vec3 kBasis = newMatrix.GetKBasis3D();
+
+				float xScale = meshMToWTransform.GetIBasis3D().GetLength();
+				float yScale = meshMToWTransform.GetJBasis3D().GetLength();
+				float zScale = meshMToWTransform.GetKBasis3D().GetLength();
+
+				meshMToWTransform.SetIJK3D( iBasis, jBasis, kBasis );
+				meshMToWTransform.AppendScaleNonUniform3D( Vec3( xScale, yScale, zScale ) );
+
+				skelMToWTransform.SetIJK3D( iBasis, jBasis, kBasis );
+				skelMToWTransform.AppendScaleNonUniform3D( Vec3( xScale, yScale, zScale ) );
+			}
+		}
+
+		float xScale = meshMToWTransform.GetIBasis3D().GetLength();
+		float yScale = meshMToWTransform.GetJBasis3D().GetLength();
+		float zScale = meshMToWTransform.GetKBasis3D().GetLength();
+		float scaleFloats[ 3 ] = { xScale, yScale, zScale };
+		if( ImGui::InputFloat3( "Scale", scaleFloats ) )
+		{
+			if( ImGui::IsItemDeactivatedAfterEdit() )
+			{
+				meshMToWTransform.AppendScaleNonUniform3D( Vec3( 1.f / xScale, 1.f / yScale, 1.f / zScale ) );
+				meshMToWTransform.AppendScaleNonUniform3D( Vec3( scaleFloats[ 0 ], scaleFloats[ 1 ], scaleFloats[ 2 ] ) );
+
+				skelMToWTransform.AppendScaleNonUniform3D( Vec3( 1.f / xScale, 1.f / yScale, 1.f / zScale ) );
+				skelMToWTransform.AppendScaleNonUniform3D( Vec3( scaleFloats[ 0 ], scaleFloats[ 1 ], scaleFloats[ 2 ] ) );
+			}
 		}
 	}
 
