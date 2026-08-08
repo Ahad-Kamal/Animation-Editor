@@ -303,9 +303,14 @@ void Game::UpdateDearImGui()
 		{
 			delete m_model;
 			m_model = nullptr;
-
 			delete m_modelAnimTimer;
 			m_modelAnimTimer = nullptr;
+
+			std::string fbxModelPath = file[ 0 ];
+			m_model = g_engine->m_render->CreateOrGetModel( fbxModelPath.c_str() );
+			m_model->SetAnimationByIndex( 0 );
+			m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
+			m_modelAnimTimer->Start();
 		}
 	}
 
@@ -767,7 +772,6 @@ void Game::FbxTesting()
 	//m_model = g_engine->m_render->CreateOrGetModel( "Data/Models/UAL1_Standard.fbx" );
 	//m_model->m_mesh->m_modelToWorldTransform.AppendZRotation( 90.f );
 	//m_model->m_skeleton->m_modelToWorldTransform.AppendZRotation( 90.f );
-	//ExportModelDataToFile( m_model, "Data/TextFiles/UAL1_Standard.model" );
 	//m_model->SetAnimationByName( "Armature|Death01" );
 	//m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
 	//m_modelAnimTimer->Start();
