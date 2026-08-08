@@ -21,6 +21,8 @@
 #include "Engine/Renderer/BitmapFont.hpp"
 #include "ThirdParty/DearImGui/imgui.h"
 
+#include "Game/Framework/portable-file-dialogs.h"
+
 
 //-----------------------------------------------------------------------------------------------
 Game* g_game = nullptr;
@@ -218,7 +220,7 @@ void Game::UpdateEntities( float deltaSeconds )
 		m_modelAnimTimer->DecrementPeriodIfElapsed();
 		m_model->EvaluateAnimAtTime( m_modelAnimTimer->GetElaspedTime() );
 	}
-	if( m_model->m_currentAnimation )
+	if( m_model && m_model->m_currentAnimation )
 	{
 		m_model->m_skeleton->CreateJointsAndBones( m_jointRadius, m_boneRadius );
 	}
@@ -245,12 +247,12 @@ void Game::RenderEntities() const
 
 	m_grid->Render();
 
-	if( m_showBones && m_model->m_skeleton )
+	if( m_model && m_showBones && m_model->m_skeleton )
 	{
 		m_model->m_skeleton->Render();
 	}
 
-	if( m_model->m_mesh )
+	if( m_model && m_model->m_mesh )
 	{
 		Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/Skinning", VertexType::VERTEX_SKINNED );
 		Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/NoLightSkinning", VertexType::VERTEX_SKINNED );
@@ -293,6 +295,20 @@ void Game::UpdateDearImGui()
 
 	ImGui::Begin( "Settings", &m_showGUI );
 
+	if( ImGui::Button( "Open File" ) )
+	{
+		auto file = pfd::open_file( "Select a model", ".", { "Fbx Files (.fbx)", "*.fbx", "All Files", "*" } ).result();
+
+		if( !file.empty() )
+		{
+			delete m_model;
+			m_model = nullptr;
+
+			delete m_modelAnimTimer;
+			m_modelAnimTimer = nullptr;
+		}
+	}
+
 	if( ImGui::CollapsingHeader( "Light Options" ) )
 	{
 		ImGui::Text( "Sunlight Direction" );
@@ -329,8 +345,11 @@ void Game::UpdateDearImGui()
 
 	if( ImGui::CollapsingHeader( "Model Options", ImGuiTreeNodeFlags_DefaultOpen ) )
 	{
-		std::string modelNameString = "Model Name: " + m_model->GetModelName();
-		ImGui::Text( modelNameString.c_str() );
+		if( m_model )
+		{
+			std::string modelNameString = "Model Name: " + m_model->GetModelName();
+			ImGui::Text( modelNameString.c_str() );
+		}
 
 		if( ImGui::RadioButton( "Show Model", m_showModel ) )
 		{
@@ -348,87 +367,93 @@ void Game::UpdateDearImGui()
 
 	if( ImGui::CollapsingHeader( "Animation Options", ImGuiTreeNodeFlags_DefaultOpen ) )
 	{
-		ImGui::Text( "Switch Animation:" );
-		std::string animNameString = "Current Animation: " + m_model->GetCurrentAnimationName(); 
-		ImGui::Text( animNameString.c_str() );
+		if( m_model )
+		{
+			ImGui::Text( "Switch Animation:" );
+			std::string animNameString = "Current Animation: " + m_model->GetCurrentAnimationName(); 
+			ImGui::Text( animNameString.c_str() );
 
-		ImGui::SameLine();
-		if( ImGui::ArrowButton( "##left", ImGuiDir_Left ) ) 
-		{ 
-			m_model->SwitchAnimation( m_model->m_animationIndex - 1 );
+			ImGui::SameLine();
+			if( ImGui::ArrowButton( "##left", ImGuiDir_Left ) ) 
+			{ 
+				m_model->SwitchAnimation( m_model->m_animationIndex - 1 );
 
-			delete m_modelAnimTimer;
-			m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
-			m_modelAnimTimer->Start();
-		}
-		float spacing = ImGui::GetStyle().ItemInnerSpacing.x;
-		ImGui::SameLine( 0.0f, spacing );
-		if( ImGui::ArrowButton( "##right", ImGuiDir_Right ) ) 
-		{ 
-			m_model->SwitchAnimation( m_model->m_animationIndex + 1 );
+				delete m_modelAnimTimer;
+				m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
+				m_modelAnimTimer->Start();
+			}
+			float spacing = ImGui::GetStyle().ItemInnerSpacing.x;
+			ImGui::SameLine( 0.0f, spacing );
+			if( ImGui::ArrowButton( "##right", ImGuiDir_Right ) ) 
+			{ 
+				m_model->SwitchAnimation( m_model->m_animationIndex + 1 );
 
-			delete m_modelAnimTimer;
-			m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
-			m_modelAnimTimer->Start();
+				delete m_modelAnimTimer;
+				m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
+				m_modelAnimTimer->Start();
+			}
 		}
 	}
 
 	if( ImGui::CollapsingHeader( "Transform Settings", ImGuiTreeNodeFlags_DefaultOpen ) )
 	{
-		Mat44& meshMToWTransform = m_model->m_mesh->m_modelToWorldTransform;
-		Mat44& skelMToWTransform = m_model->m_skeleton->m_modelToWorldTransform;
-
-		Vec3 modelTranslation = meshMToWTransform.GetTranslation3D();
-		float translationFloats[ 3 ] = { modelTranslation.x, modelTranslation.y, modelTranslation.z };
-		if( ImGui::InputFloat3( "Translation", translationFloats ) )
+		if( m_model )
 		{
-			if( ImGui::IsItemDeactivatedAfterEdit() )
+			Mat44& meshMToWTransform = m_model->m_mesh->m_modelToWorldTransform;
+			Mat44& skelMToWTransform = m_model->m_skeleton->m_modelToWorldTransform;
+
+			Vec3 modelTranslation = meshMToWTransform.GetTranslation3D();
+			float translationFloats[ 3 ] = { modelTranslation.x, modelTranslation.y, modelTranslation.z };
+			if( ImGui::InputFloat3( "Translation", translationFloats ) )
 			{
-				Vec3 translation( translationFloats[ 0 ], translationFloats[ 1 ], translationFloats[ 2 ] );
-				meshMToWTransform.SetTranslation3D( translation );
-				skelMToWTransform.SetTranslation3D( translation );
+				if( ImGui::IsItemDeactivatedAfterEdit() )
+				{
+					Vec3 translation( translationFloats[ 0 ], translationFloats[ 1 ], translationFloats[ 2 ] );
+					meshMToWTransform.SetTranslation3D( translation );
+					skelMToWTransform.SetTranslation3D( translation );
+				}
 			}
-		}
 
-		EulerAngles angles = meshMToWTransform.GetEulerAngles();
-		float rotationFloats[ 3 ] = { angles.m_rollDegrees, angles.m_pitchDegrees, angles.m_yawDegrees };
-		if( ImGui::InputFloat3( "Rotation", rotationFloats ) )
-		{
-			if( ImGui::IsItemDeactivatedAfterEdit() )
+			EulerAngles angles = meshMToWTransform.GetEulerAngles();
+			float rotationFloats[ 3 ] = { angles.m_rollDegrees, angles.m_pitchDegrees, angles.m_yawDegrees };
+			if( ImGui::InputFloat3( "Rotation", rotationFloats ) )
 			{
-				Mat44 newMatrix;
-				EulerAngles newAngles = EulerAngles( rotationFloats[ 0 ], rotationFloats[ 1 ], rotationFloats[ 2 ] );
-				newMatrix.AppendRotation( newAngles );
+				if( ImGui::IsItemDeactivatedAfterEdit() )
+				{
+					Mat44 newMatrix;
+					EulerAngles newAngles = EulerAngles( rotationFloats[ 0 ], rotationFloats[ 1 ], rotationFloats[ 2 ] );
+					newMatrix.AppendRotation( newAngles );
 
-				Vec3 iBasis = newMatrix.GetIBasis3D();
-				Vec3 jBasis = newMatrix.GetJBasis3D();
-				Vec3 kBasis = newMatrix.GetKBasis3D();
+					Vec3 iBasis = newMatrix.GetIBasis3D();
+					Vec3 jBasis = newMatrix.GetJBasis3D();
+					Vec3 kBasis = newMatrix.GetKBasis3D();
 
-				float xScale = meshMToWTransform.GetIBasis3D().GetLength();
-				float yScale = meshMToWTransform.GetJBasis3D().GetLength();
-				float zScale = meshMToWTransform.GetKBasis3D().GetLength();
+					float xScale = meshMToWTransform.GetIBasis3D().GetLength();
+					float yScale = meshMToWTransform.GetJBasis3D().GetLength();
+					float zScale = meshMToWTransform.GetKBasis3D().GetLength();
 
-				meshMToWTransform.SetIJK3D( iBasis, jBasis, kBasis );
-				meshMToWTransform.AppendScaleNonUniform3D( Vec3( xScale, yScale, zScale ) );
+					meshMToWTransform.SetIJK3D( iBasis, jBasis, kBasis );
+					meshMToWTransform.AppendScaleNonUniform3D( Vec3( xScale, yScale, zScale ) );
 
-				skelMToWTransform.SetIJK3D( iBasis, jBasis, kBasis );
-				skelMToWTransform.AppendScaleNonUniform3D( Vec3( xScale, yScale, zScale ) );
+					skelMToWTransform.SetIJK3D( iBasis, jBasis, kBasis );
+					skelMToWTransform.AppendScaleNonUniform3D( Vec3( xScale, yScale, zScale ) );
+				}
 			}
-		}
 
-		float xScale = meshMToWTransform.GetIBasis3D().GetLength();
-		float yScale = meshMToWTransform.GetJBasis3D().GetLength();
-		float zScale = meshMToWTransform.GetKBasis3D().GetLength();
-		float scaleFloats[ 3 ] = { xScale, yScale, zScale };
-		if( ImGui::InputFloat3( "Scale", scaleFloats ) )
-		{
-			if( ImGui::IsItemDeactivatedAfterEdit() )
+			float xScale = meshMToWTransform.GetIBasis3D().GetLength();
+			float yScale = meshMToWTransform.GetJBasis3D().GetLength();
+			float zScale = meshMToWTransform.GetKBasis3D().GetLength();
+			float scaleFloats[ 3 ] = { xScale, yScale, zScale };
+			if( ImGui::InputFloat3( "Scale", scaleFloats ) )
 			{
-				meshMToWTransform.AppendScaleNonUniform3D( Vec3( 1.f / xScale, 1.f / yScale, 1.f / zScale ) );
-				meshMToWTransform.AppendScaleNonUniform3D( Vec3( scaleFloats[ 0 ], scaleFloats[ 1 ], scaleFloats[ 2 ] ) );
+				if( ImGui::IsItemDeactivatedAfterEdit() )
+				{
+					meshMToWTransform.AppendScaleNonUniform3D( Vec3( 1.f / xScale, 1.f / yScale, 1.f / zScale ) );
+					meshMToWTransform.AppendScaleNonUniform3D( Vec3( scaleFloats[ 0 ], scaleFloats[ 1 ], scaleFloats[ 2 ] ) );
 
-				skelMToWTransform.AppendScaleNonUniform3D( Vec3( 1.f / xScale, 1.f / yScale, 1.f / zScale ) );
-				skelMToWTransform.AppendScaleNonUniform3D( Vec3( scaleFloats[ 0 ], scaleFloats[ 1 ], scaleFloats[ 2 ] ) );
+					skelMToWTransform.AppendScaleNonUniform3D( Vec3( 1.f / xScale, 1.f / yScale, 1.f / zScale ) );
+					skelMToWTransform.AppendScaleNonUniform3D( Vec3( scaleFloats[ 0 ], scaleFloats[ 1 ], scaleFloats[ 2 ] ) );
+				}
 			}
 		}
 	}

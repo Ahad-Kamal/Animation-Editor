@@ -367,6 +367,7 @@
     <ClInclude Include="Framework\App.hpp" />
     <ClInclude Include="Framework\EngineBuildPreferences.hpp" />
     <ClInclude Include="Framework\GameCommon.hpp" />
+    <ClInclude Include="Framework\portable-file-dialogs.h" />
     <ClInclude Include="Gameplay\Entities\BillboardText.hpp" />
     <ClInclude Include="Gameplay\Entities\Player.hpp" />
     <ClInclude Include="Gameplay\Entities\Prop.hpp" />
