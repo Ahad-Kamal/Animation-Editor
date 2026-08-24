@@ -789,21 +789,21 @@ void Game::FbxTesting()
 	//m_model->m_skeleton->CreateJointsAndBones();
 
 	//----------------------------------------------------------------------------------------------- Elphelt
-	//m_model = g_engine->m_render->CreateOrGetModel( "Data/Models/ElpheltBody.fbx" );
-	//m_model->m_mesh->m_modelToWorldTransform.AppendScaleUniform3D( 0.02f );
-	//m_model->m_mesh->m_modelToWorldTransform.AppendZRotation( 90.f );
-	//
-	//Mat44 scaleMatrix;
-	//scaleMatrix.AppendScaleUniform3D( 0.01f );
-	//scaleMatrix.AppendYRotation( 90.f );
-	//m_model->m_skeleton->m_modelToWorldTransform = m_model->m_mesh->m_modelToWorldTransform;
-	//m_model->m_skeleton->m_modelToWorldTransform.Append( scaleMatrix );
-	//m_model->m_skeleton->CreateJointsAndBones();
-	////ExportModelDataToFile( m_model, "Data/TextFiles/ElpheltBody.model" );
-	//
-	//m_model->SetAnimationByName( "ready_body01" );
-	//m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
-	//m_modelAnimTimer->Start();
+	m_model = g_engine->m_render->CreateOrGetModel( "Data/Models/ElpheltBody.fbx" );
+	m_model->m_mesh->m_modelToWorldTransform.AppendScaleUniform3D( 0.02f );
+	m_model->m_mesh->m_modelToWorldTransform.AppendZRotation( 90.f );
+	
+	Mat44 scaleMatrix;
+	scaleMatrix.AppendScaleUniform3D( 0.01f );
+	scaleMatrix.AppendYRotation( 90.f );
+	m_model->m_skeleton->m_modelToWorldTransform = m_model->m_mesh->m_modelToWorldTransform;
+	m_model->m_skeleton->m_modelToWorldTransform.Append( scaleMatrix );
+	m_model->m_skeleton->CreateJointsAndBones();
+	//ExportModelDataToFile( m_model, "Data/TextFiles/ElpheltBody.model" );
+	
+	m_model->SetAnimationByName( "ready_body01" );
+	m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
+	m_modelAnimTimer->Start();
 
 	//----------------------------------------------------------------------------------------------- Animated Human
 	//std::string fbxModelPath = "Data/Models/AnimatedHuman.fbx";
@@ -836,21 +836,21 @@ void Game::FbxTesting()
 	//m_boneRadius = 0.01f;
 
 	//----------------------------------------------------------------------------------------------- Animated Woman
-	std::string fbxModelPath = "Data/Models/AnimatedWoman.fbx";
-	m_model = g_engine->m_render->CreateOrGetModel( fbxModelPath.c_str() );
-
-	m_model->m_mesh->m_modelToWorldTransform.AppendZRotation( 90.f );
-	m_model->m_mesh->m_modelToWorldTransform.AppendScaleUniform3D( 0.4f );
-
-	m_model->m_skeleton->m_modelToWorldTransform.AppendZRotation( 90.f );
-	m_model->m_skeleton->m_modelToWorldTransform.AppendScaleUniform3D( 0.4f );
-
-	m_model->m_mesh->m_modelToWorldTransform.AppendScaleUniform3D( 0.015f );
-	m_model->m_skeleton->m_modelToWorldTransform.AppendScaleUniform3D( 0.015f );
-
-	m_model->m_mesh->SetTexture( "Data/Images/DarkSkin1.png" );
-
-	m_model->SetAnimationByName( "Armature|Death" );
-	m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
-	m_modelAnimTimer->Start();
+	//std::string fbxModelPath = "Data/Models/AnimatedWoman.fbx";
+	//m_model = g_engine->m_render->CreateOrGetModel( fbxModelPath.c_str() );
+	//
+	//m_model->m_mesh->m_modelToWorldTransform.AppendZRotation( 90.f );
+	//m_model->m_mesh->m_modelToWorldTransform.AppendScaleUniform3D( 0.4f );
+	//
+	//m_model->m_skeleton->m_modelToWorldTransform.AppendZRotation( 90.f );
+	//m_model->m_skeleton->m_modelToWorldTransform.AppendScaleUniform3D( 0.4f );
+	//
+	//m_model->m_mesh->m_modelToWorldTransform.AppendScaleUniform3D( 0.015f );
+	//m_model->m_skeleton->m_modelToWorldTransform.AppendScaleUniform3D( 0.015f );
+	//
+	//m_model->m_mesh->SetTexture( "Data/Images/DarkSkin1.png" );
+	//
+	//m_model->SetAnimationByName( "Armature|Death" );
+	//m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
+	//m_modelAnimTimer->Start();
 }
