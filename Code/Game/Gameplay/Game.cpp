@@ -55,7 +55,7 @@ void Game::Startup()
 	m_worldCamera = new Camera();
 	m_screenCamera = new Camera();
 
-	m_worldCamera->SetPerspectiveView( 2.f, 60.f, 0.1f, 1000.f );
+	m_worldCamera->SetPerspectiveView( 2.f, 60.f, 0.1f, 5000.f );
 	m_worldCamera->SetCameraToRenderTransform( Mat44::DirectXCameraToRenderMatrix );
 
 	m_screenCamera->SetOrthoView( Vec2( 0.f, 0.f ), Vec2( SCREEN_SIZE_X, SCREEN_SIZE_Y ) );
@@ -75,7 +75,7 @@ void Game::Startup()
 
 	Vec2 worldCenter( WORLD_SIZE_X * 0.5f, WORLD_SIZE_Y * 0.5f );
 
- 	m_player = new Player( Vec3( 4.f, 4.f, 1.5f ), EulerAngles( 220.f, 0.f, 0.f ) );
+ 	m_player = new Player( Vec3( 400.f, 400.f, 450.f ), EulerAngles( 220.f, 20.f, 0.f ) );
 	m_worldCamera->SetPosition( m_player->m_position );
 	m_worldCamera->SetOrientation( m_player->m_orientation );
 
@@ -107,7 +107,7 @@ void Game::Update()
 	DeleteGarbageEntities();
 
 	m_screenCamera->SetOrthoView( Vec2( 0.f, 0.f ), Vec2( SCREEN_SIZE_X, SCREEN_SIZE_Y ) );
-	m_worldCamera->SetPerspectiveView( 2.f, 60.f, 0.1f, 100.f );
+	m_worldCamera->SetPerspectiveView( 2.f, 60.f, 0.1f, 5000.f );
 	g_engine->m_render->SetPerFrameConstants( m_debugID, m_worldCamera->GetPosition() );
 }
 
@@ -703,53 +703,53 @@ void Game::CreateCube( Prop* cube )
 void Game::CreateGrid()
 {
 	// X Lines
-	float yPos = -100.f;
+	float yPos = -10000.f;
 	for( int i = 0; i < 200; i++ )
 	{
 		if( yPos == 0.f )
 		{
-			AABB3 bounds = AABB3( -100.f, -0.1f, -0.1f, 100.f, 0.1f, 0.1f );
+			AABB3 bounds = AABB3( -10000.f, -1.f, -1.f, 10000.f, 1.f, 1.f );
 			AddVertsForCube( m_grid->m_vertexes, bounds, Rgba8::RED );
 		}
 		else if( fmodf( yPos, 5.f ) == 0.f )
 		{
-			AABB3 bounds = AABB3( -100.f, -0.05f, -0.05f, 100.f, 0.05f, 0.05f );
+			AABB3 bounds = AABB3( -10000.f, -0.5f, -0.5f, 10000.f, 0.5f, 0.5f );
 			bounds.Translate( Vec3( 0.f, yPos, 0.f ) );
 			AddVertsForCube( m_grid->m_vertexes, bounds, Rgba8( 150, 0, 0 ) );
 		}
 		else
 		{
-			AABB3 bounds = AABB3( -100.f, -0.025f, -0.025f, 100.f, 0.025f, 0.025f );
+			AABB3 bounds = AABB3( -10000.f, -0.25f, -0.25f, 10000.f, 0.25f, 0.25f );
 			bounds.Translate( Vec3( 0.f, yPos, 0.f ) );
 			AddVertsForCube( m_grid->m_vertexes, bounds, Rgba8::DARK_GREY );
 		}
 		
-		yPos += 1.f;
+		yPos += 100.f;
 	}
 
 	// Green Lines
-	float xPos = -100.f;
+	float xPos = -10000.f;
 	for( int j = 0; j < 200; j++ )
 	{
 		if( xPos == 0.f )
 		{
-			AABB3 bounds = AABB3( -0.1f, -100.f, -0.1f, 0.1f, 100.f, 0.1f );
+			AABB3 bounds = AABB3( -1.f, -10000.f, -1.f, 1.f, 10000.f, 1.f );
 			AddVertsForCube( m_grid->m_vertexes, bounds, Rgba8::GREEN );
 		}
 		else if( fmodf( xPos, 5.f ) == 0.f )
 		{
-			AABB3 bounds = AABB3(-0.05f, -100.f, -0.05f, 0.05f, 100.f, 0.05f );
+			AABB3 bounds = AABB3(-0.5f, -10000.f, -0.5f, 0.5f, 10000.f, 0.5f );
 			bounds.Translate( Vec3( xPos, 0.f, 0.f ) );
 			AddVertsForCube( m_grid->m_vertexes, bounds, Rgba8( 0, 150, 0 ) );
 		}
 		else
 		{
-			AABB3 bounds = AABB3( -0.025f, -100.f, -0.025f, 0.025f, 100.f, 0.025f );
+			AABB3 bounds = AABB3( -0.25f, -10000.f, -0.25f, 0.25f, 10000.f, 0.25f );
 			bounds.Translate( Vec3( xPos, 0.f, 0.f ) );
 			AddVertsForCube( m_grid->m_vertexes, bounds, Rgba8::DARK_GREY );
 		}
 
-		xPos += 1.f;
+		xPos += 100.f;
 	}
 
 	Mat44 translationMatrix;
@@ -789,21 +789,21 @@ void Game::FbxTesting()
 	//m_model->m_skeleton->CreateJointsAndBones();
 
 	//----------------------------------------------------------------------------------------------- Elphelt
-	m_model = g_engine->m_render->CreateOrGetModel( "Data/Models/ElpheltBody.fbx" );
-	m_model->m_mesh->m_modelToWorldTransform.AppendScaleUniform3D( 0.02f );
-	m_model->m_mesh->m_modelToWorldTransform.AppendZRotation( 90.f );
-	
-	Mat44 scaleMatrix;
-	scaleMatrix.AppendScaleUniform3D( 0.01f );
-	scaleMatrix.AppendYRotation( 90.f );
-	m_model->m_skeleton->m_modelToWorldTransform = m_model->m_mesh->m_modelToWorldTransform;
-	m_model->m_skeleton->m_modelToWorldTransform.Append( scaleMatrix );
-	m_model->m_skeleton->CreateJointsAndBones();
-	//ExportModelDataToFile( m_model, "Data/TextFiles/ElpheltBody.model" );
-	
-	m_model->SetAnimationByName( "ready_body01" );
-	m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
-	m_modelAnimTimer->Start();
+	//m_model = g_engine->m_render->CreateOrGetModel( "Data/Models/ElpheltBody.fbx" );
+	//m_model->m_mesh->m_modelToWorldTransform.AppendScaleUniform3D( 0.02f );
+	//m_model->m_mesh->m_modelToWorldTransform.AppendZRotation( 90.f );
+	//
+	//Mat44 scaleMatrix;
+	//scaleMatrix.AppendScaleUniform3D( 0.01f );
+	//scaleMatrix.AppendYRotation( 90.f );
+	//m_model->m_skeleton->m_modelToWorldTransform = m_model->m_mesh->m_modelToWorldTransform;
+	//m_model->m_skeleton->m_modelToWorldTransform.Append( scaleMatrix );
+	//m_model->m_skeleton->CreateJointsAndBones();
+	////ExportModelDataToFile( m_model, "Data/TextFiles/ElpheltBody.model" );
+	//
+	//m_model->SetAnimationByName( "ready_body01" );
+	//m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
+	//m_modelAnimTimer->Start();
 
 	//----------------------------------------------------------------------------------------------- Animated Human
 	//std::string fbxModelPath = "Data/Models/AnimatedHuman.fbx";
