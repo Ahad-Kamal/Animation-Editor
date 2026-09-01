@@ -57,11 +57,11 @@ private:
 	void UpdateKeyboardInput();
 	void UpdateControllerInput();
 
-	void AddDebugObjects();
-
 	void AddCommandsToDevConsole();
 	void AddControlsToDevConsole();
 
+	void CreateGUIStyle();
+	void AddDebugObjects();
 	void CreateGrid();
 
 	void FbxTesting();
