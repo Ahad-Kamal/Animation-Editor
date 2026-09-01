@@ -20,7 +20,6 @@
 #include "Engine/Renderer/Camera.hpp"
 #include "Engine/Renderer/BitmapFont.hpp"
 #include "ThirdParty/DearImGui/imgui.h"
-
 #include "Game/Framework/portable-file-dialogs.h"
 
 
@@ -136,16 +135,7 @@ void Game::Shutdown()
 	delete m_gameClock;
 	m_gameClock = nullptr;
 
-	/*g_engine->m_audio->StopSound( m_gameMusic );
-	g_engine->m_audio->StopSound( m_menuMusic );*/
-
 	g_engine->m_devConsole->ClearLog();
-}
-
-//-----------------------------------------------------------------------------------------------
-void Game::SetGameMusicSpeed( [[maybe_unused]] float speed )
-{
-	//g_engine->m_audio->SetSoundPlaybackSpeed( m_music, speed );
 }
 
 void Game::UpdateStates()
@@ -154,7 +144,7 @@ void Game::UpdateStates()
 	{
 		if( m_currentState != GAME_STATE_INVALID )
 		{
-			//g_engine->m_audio->StartSound( audio_testSound );
+
 		}
 		if( m_nextState == GAME_STATE_PLAY )
 		{
@@ -274,11 +264,6 @@ void Game::UpdateViewModeGUI()
 	//ImGui::ShowDemoWindow( &m_showGUI );
 
 	ImGui::SetNextWindowSize( ImVec2( 440.f, 820.f ), ImGuiCond_FirstUseEver );
-	//ImGui::PushStyleColor( ImGuiCol_TitleBgActive, ImVec4( 0.2f, 0.6f, 0.8f, 1.f ) );
-	//ImGui::PushStyleColor( ImGuiCol_Header, ImVec4( 0.2f, 0.6f, 0.8f, 1.f ) );
-	//ImGui::PushStyleColor( ImGuiCol_Button, ImVec4( 0.1f, 0.1f, 0.1f, 1.f ) );
-	//ImGui::PushStyleColor( ImGuiCol_FrameBg, ImVec4( 0.1f, 0.1f, 0.1f, 1.f ) );
-	//ImGui::PushStyleColor( ImGuiCol_WindowBg, ImVec4( 0.33f, 0.33f, 0.33f, 1.f ) );
 
 	ImGui::Begin( "Settings", &m_showGUI );
 
@@ -420,7 +405,6 @@ void Game::UpdateViewModeGUI()
 				}
 			}
 
-			//EulerAngles angles = meshMToWTransform.GetEulerAngles();
 			float rotationFloats[ 3 ] = { m_modelRotation.m_rollDegrees, m_modelRotation.m_pitchDegrees, m_modelRotation.m_yawDegrees };
 			if( ImGui::InputFloat3( "Rotation", rotationFloats ) )
 			{
@@ -468,11 +452,6 @@ void Game::UpdateViewModeGUI()
 		}
 	}
 
-	//ImGui::PopStyleColor();
-	//ImGui::PopStyleColor();
-	//ImGui::PopStyleColor();
-	//ImGui::PopStyleColor();
-	//ImGui::PopStyleColor();
 	ImGui::End();
 
 	/*if( m_showGUI )
@@ -495,57 +474,6 @@ void Game::UpdateKeyboardInput()
 
 	InputSystem* input = g_engine->m_input;
 
-	//if( input->WasKeyJustPressed( '0' ) )
-	//{
-	//	g_engine->m_render->SetPerFrameConstants( 0, m_worldCamera->GetPosition() );
-	//	m_debugID = 0;
-	//}
-	//if( input->WasKeyJustPressed( '1' ) )
-	//{
-	//	g_engine->m_render->SetPerFrameConstants( 1, m_worldCamera->GetPosition() );
-	//	m_debugID = 1;
-	//}
-	//if( input->WasKeyJustPressed( '2' ) )
-	//{
-	//	g_engine->m_render->SetPerFrameConstants( 2, m_worldCamera->GetPosition() );
-	//	m_debugID = 2;
-	//}
-	//if( input->WasKeyJustPressed( '3' ) )
-	//{
-	//	g_engine->m_render->SetPerFrameConstants( 3, m_worldCamera->GetPosition() );
-	//	m_debugID = 3;
-	//}
-	//if( input->WasKeyJustPressed( '4' ) )
-	//{
-	//	g_engine->m_render->SetPerFrameConstants( 4, m_worldCamera->GetPosition() );
-	//	m_debugID = 4;
-	//}
-	//if( input->WasKeyJustPressed( '5' ) )
-	//{
-	//	g_engine->m_render->SetPerFrameConstants( 5, m_worldCamera->GetPosition() );
-	//	m_debugID = 5;
-	//}
-	//if( input->WasKeyJustPressed( '6' ) )
-	//{
-	//	g_engine->m_render->SetPerFrameConstants( 6, m_worldCamera->GetPosition() );
-	//	m_debugID = 6;
-	//}
-	//if( input->WasKeyJustPressed( '7' ) )
-	//{
-	//	g_engine->m_render->SetPerFrameConstants( 7, m_worldCamera->GetPosition() );
-	//	m_debugID = 7;
-	//}
-	//if( input->WasKeyJustPressed( '8' ) )
-	//{
-	//	g_engine->m_render->SetPerFrameConstants( 8, m_worldCamera->GetPosition() );
-	//	m_debugID = 8;
-	//}
-	//if( input->WasKeyJustPressed( '9' ) )
-	//{
-	//	g_engine->m_render->SetPerFrameConstants( 9, m_worldCamera->GetPosition() );
-	//	m_debugID = 9;
-	//}
-
 	if( input->WasKeyJustPressed( KEYCODE_F1 ) )
 	{
 		m_showGUI = !m_showGUI;
@@ -560,49 +488,12 @@ void Game::UpdateKeyboardInput()
 		}*/
 	}
 
-	/*if( g_engine->m_input->WasKeyJustPressed( '1' ) )
-	{
-		Vec3 endPosition = m_player->m_position + ( m_player->GetModelToWorldTransform().GetIBasis3D() * 20.f );
-		DebugAddWorldCylinder( Vec3( m_player->m_position ), endPosition,
-			0.0625f, 10.f, Rgba8::YELLOW, Rgba8::YELLOW, DebugRenderMode::X_RAY );
-	}
-
-	if( g_engine->m_input->IsKeyDown( '2' ) )
-	{
-		DebugAddWorldSphere( Vec3( m_player->m_position.x, m_player->m_position.y, 0.f ), 0.5f, 60.f, Rgba8( 150, 75, 0 ), Rgba8( 150, 75, 0 ) );
-	}
-
-	if( g_engine->m_input->WasKeyJustPressed( '3' ) )
-	{
-		Mat44 playerMat = m_player->GetModelToWorldTransform();
-		playerMat.AppendTranslation2D( Vec2( 2.f, 0.f ) );
-		DebugAddWorldWireSphere( playerMat.GetTranslation3D(), 1.f, 5.f, Rgba8::GREEN, Rgba8::RED );
-	}
-
-	if( g_engine->m_input->WasKeyJustPressed( '4' ) )
-	{
-		DebugAddBasis( m_player->GetModelToWorldTransform(), 20.f, 1.f, 0.125f );
-	}
-
-	if( g_engine->m_input->WasKeyJustPressed( '5' ) )
-	{
-		Vec3 position = m_player->GetModelToWorldTransform().GetTranslation3D() + m_player->GetModelToWorldTransform().GetIBasis3D() * 10.f;
-		std::string text = Stringf("Position: %.2f, %.2f, %.2f", m_player->m_position.x, m_player->m_position.y, m_player->m_position.z );
-		DebugAddWorldBillboardText( text, position, 1.f, Vec2( 0.5f, 0.5f ), 5.f, Rgba8::WHITE, Rgba8::RED );
-	}
-
-	if( g_engine->m_input->WasKeyJustPressed( '6' ) )
-	{
-		DebugAddWorldWireCylinder( Vec3( m_player->m_position.x, m_player->m_position.y, m_player->m_position.z - 0.5f ), 
-			Vec3( m_player->m_position.x, m_player->m_position.y, m_player->m_position.z + 0.5f ), 0.5f, 10.f, Rgba8::WHITE, Rgba8::RED );
-	}
-
 	if( g_engine->m_input->WasKeyJustPressed( '7' ) )
 	{
 		AABB2 textBox = AABB2( 1.f, 770.f, 800.f, 785.f );
 		std::string text = Stringf( "Camera Orientation: %.2f, %.2f, %.2f", m_worldCamera->GetOrientation().m_rollDegrees, m_worldCamera->GetOrientation().m_pitchDegrees, m_worldCamera->GetOrientation().m_yawDegrees );
 		DebugAddScreenText( text, textBox, 15.f, Vec2( 0.f, 1.f ), 5.f );
-	}*/
+	}
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -690,14 +581,14 @@ void Game::CreateGUIStyle()
 	ImGuiStyle& style = ImGui::GetStyle();
 	ImVec4* colors = style.Colors;
 
-	// --- 1. Sizing and Spacing (Industrial & Square) ---
+	// --- 1. Sizing and Spacing ---
 	style.WindowPadding = ImVec2( 10.0f, 10.0f );
 	style.FramePadding = ImVec2( 6.0f, 4.0f );
 	style.ItemSpacing = ImVec2( 8.0f, 4.0f );
 	style.ScrollbarSize = 14.0f;
 	style.GrabMinSize = 12.0f;
 
-	// --- 2. Borders & Rounding (Gruvbox usually looks best with sharp or low rounding) ---
+	// --- 2. Borders & Rounding ---
 	style.WindowRounding = 2.0f;
 	style.FrameRounding = 2.0f;
 	style.PopupRounding = 2.0f;

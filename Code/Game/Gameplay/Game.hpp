@@ -43,8 +43,6 @@ public:
 	void Render() const;
 	void Shutdown();
 
-	void SetGameMusicSpeed( float speed );
-
 private:
 	void UpdateStates();
 	void UpdateAttractMode( float deltaSeconds );
