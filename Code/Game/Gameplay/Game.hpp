@@ -50,23 +50,20 @@ private:
 	void UpdateAttractMode( float deltaSeconds );
 	void RenderAttractMode() const;
 
-	void UpdateEntities( float deltaSeconds );
-	void RenderEntities() const;
-	void UpdateDearImGui();
+	void UpdateViewMode( float deltaSeconds );
+	void RenderViewMode() const;
+	void UpdateViewModeGUI();
 
 	void UpdateKeyboardInput();
 	void UpdateControllerInput();
 
 	void AddDebugObjects();
-	void DeleteGarbageEntities();
 
 	void AddCommandsToDevConsole();
 	void AddControlsToDevConsole();
 
-	void CreateCube( Prop* cube );
 	void CreateGrid();
 
-	void ObjTesting();
 	void FbxTesting();
 
 public:

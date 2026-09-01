@@ -80,7 +80,7 @@ void Game::Startup()
 	m_worldCamera->SetOrientation( m_player->m_orientation );
 
 	AddDebugObjects();
-	FbxTesting();
+	//FbxTesting();
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -97,17 +97,13 @@ void Game::Update()
 		UpdateAttractMode( deltaSeconds );
 		return;
 	}
-	if( m_showGUI )
+
+	if( m_currentMode == Mode::VIEW_MODE )
 	{
-		UpdateDearImGui();
+		if( m_showGUI )	{ UpdateViewModeGUI(); }
+		UpdateViewMode( deltaSeconds );
 	}
 
-	UpdateEntities( deltaSeconds );
-
-	DeleteGarbageEntities();
-
-	m_screenCamera->SetOrthoView( Vec2( 0.f, 0.f ), Vec2( SCREEN_SIZE_X, SCREEN_SIZE_Y ) );
-	m_worldCamera->SetPerspectiveView( 2.f, 60.f, 0.1f, 5000.f );
 	g_engine->m_render->SetPerFrameConstants( m_debugID, m_worldCamera->GetPosition() );
 }
 
@@ -120,7 +116,10 @@ void Game::Render() const
 		return;
 	}
 
-	RenderEntities();
+	if( m_currentMode == Mode::VIEW_MODE )
+	{
+		RenderViewMode();
+	}
 
 	if( g_engine->m_devConsole->IsOpen() )
 	{
@@ -180,8 +179,6 @@ void Game::RenderAttractMode() const
 {
 	g_engine->m_render->BeginCamera( *m_screenCamera );
 
-	//g_engine->m_render->ClearScreen( m_clearColor );
-
 	// Draw Text
 	std::vector<Vertex> textStarshipDropShadowVerts;
 	AddVertsForTextTriangles2D( textStarshipDropShadowVerts, "Attract", Vec2( 600.f, 700.f ), 40.f, Rgba8( 255, 0, 0 ) );
@@ -196,21 +193,10 @@ void Game::RenderAttractMode() const
 	g_engine->m_render->SetBlendStateIfChanged();
 	g_engine->m_render->BindTexture( nullptr );
 	g_engine->m_render->DrawVertexArray( (int)textGoldDropShadowVerts.size(), textGoldDropShadowVerts.data() );
-
-	//// Draw Textured AABB2
-	//std::vector<Vertex> textureVerts;
-	//AABB2 textureBox = AABB2( 20.f, 100.f, 532.f, 612.f );
-	//AddVertsForAABB2D( textureVerts, textureBox, Rgba8( 255, 255, 255 ) );
-	//
-	//Texture* testTexture = g_engine->m_render->CreateOrGetTextureFromFile( "Data/Images/Test_StbiFlippedAndOpenGL.png" );
-	//g_engine->m_render->BindTexture( testTexture );
-	//g_engine->m_render->DrawVertexArray( textureVerts );
-	//
-	//g_engine->m_render->BindTexture( nullptr );	
 }
 
 //-----------------------------------------------------------------------------------------------
-void Game::UpdateEntities( float deltaSeconds )
+void Game::UpdateViewMode( float deltaSeconds )
 {
 	m_player->Update( deltaSeconds );
 
@@ -239,7 +225,7 @@ void Game::UpdateEntities( float deltaSeconds )
 }
 
 //-----------------------------------------------------------------------------------------------
-void Game::RenderEntities() const
+void Game::RenderViewMode() const
 {
 	g_engine->m_render->BeginCamera( *m_worldCamera );
 
@@ -282,7 +268,7 @@ void Game::RenderEntities() const
 }
 
 //-----------------------------------------------------------------------------------------------
-void Game::UpdateDearImGui()
+void Game::UpdateViewModeGUI()
 {
 	//ImGui::ShowDemoWindow( &m_showGUI );
 
@@ -301,16 +287,30 @@ void Game::UpdateDearImGui()
 
 		if( !file.empty() )
 		{
-			delete m_model;
-			m_model = nullptr;
 			delete m_modelAnimTimer;
 			m_modelAnimTimer = nullptr;
+			delete m_model;
+			m_model = nullptr;
 
+			// Fix file path
 			std::string fbxModelPath = file[ 0 ];
+			std::string relativePath = "Data\\Models\\";
+			size_t txtPos = fbxModelPath.find( relativePath );
+			if( txtPos != std::string::npos )
+			{
+				// Shorten to relative path
+				fbxModelPath.erase( 0, txtPos );
+
+				// Fix slashes
+				std::replace( fbxModelPath.begin(), fbxModelPath.end(), '\\', '/' );
+			}
+			
 			m_model = g_engine->m_render->CreateOrGetModel( fbxModelPath.c_str() );
 			m_model->SetAnimationByIndex( 0 );
 			m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
 			m_modelAnimTimer->Start();
+
+
 		}
 	}
 
@@ -655,12 +655,6 @@ void Game::AddDebugObjects()
 }
 
 //-----------------------------------------------------------------------------------------------
-void Game::DeleteGarbageEntities()
-{
-
-}
-
-//-----------------------------------------------------------------------------------------------
 void Game::AddCommandsToDevConsole()
 {
 
@@ -680,23 +674,6 @@ void Game::AddControlsToDevConsole()
 	g_engine->m_devConsole->AddLine( DevConsole::INFO_MINOR, " Pause: P" );
 	g_engine->m_devConsole->AddLine( DevConsole::INFO_MINOR, " Step Frame: O" );
 	g_engine->m_devConsole->AddLine( DevConsole::INFO_MINOR, " Slow motion: T" );
-}
-
-//-----------------------------------------------------------------------------------------------
-void Game::CreateCube( Prop* cube )
-{
-	// -Y Magenta Face
-	AddVertsForQuad3D( cube->m_vertexes, Vec3( -0.5f, -0.5f, -0.5f ), Vec3( 0.5f, -0.5f, -0.5f ), Vec3( 0.5f, -0.5f, 0.5f ), Vec3( -0.5f, -0.5f, 0.5f ), Rgba8::MAGENTA );
-	// +Y Green Face
-	AddVertsForQuad3D( cube->m_vertexes, Vec3( 0.5f, 0.5f, -0.5f ), Vec3( -0.5f, 0.5f, -0.5f ), Vec3( -0.5f, 0.5f, 0.5f ), Vec3( 0.5f, 0.5f, 0.5f ), Rgba8::GREEN );
-	// +Z Blue Face
-	AddVertsForQuad3D( cube->m_vertexes, Vec3( -0.5f, 0.5f, 0.5f ), Vec3( -0.5f, -0.5f, 0.5f ), Vec3( 0.5f, -0.5f, 0.5f ), Vec3( 0.5f, 0.5f, 0.5f ), Rgba8::BLUE );
-	// -Z Yellow Face
-	AddVertsForQuad3D( cube->m_vertexes, Vec3( 0.5f, 0.5f, -0.5f ), Vec3( 0.5f, -0.5f, -0.5f ), Vec3( -0.5f, -0.5f, -0.5f ), Vec3( -0.5f, 0.5f, -0.5f ), Rgba8::YELLOW );
-	// +X Red Face
-	AddVertsForQuad3D( cube->m_vertexes, Vec3( 0.5f, -0.5f, -0.5f ), Vec3( 0.5f, 0.5f, -0.5f ), Vec3( 0.5f, 0.5f, 0.5f ), Vec3( 0.5f, -0.5f, 0.5f ), Rgba8::RED );
-	// -X Cyan Face
-	AddVertsForQuad3D( cube->m_vertexes, Vec3( -0.5f, 0.5f, -0.5f ), Vec3( -0.5f, -0.5f, -0.5f ), Vec3( -0.5f, -0.5f, 0.5f ), Vec3( -0.5f, 0.5f, 0.5f ), Rgba8::CYAN );
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -755,14 +732,6 @@ void Game::CreateGrid()
 	Mat44 translationMatrix;
 	translationMatrix.AppendTranslation3D( Vec3( 0.f, 0.f, -0.1f ) );
 	TransformVertexArray3D( m_grid->m_vertexes, translationMatrix );
-}
-
-//-----------------------------------------------------------------------------------------------
-void Game::ObjTesting()
-{
-	VertexList verts;
-	IndexList indexes;
-	//LoadObjFromFile( verts, indexes, "Data/Models/teapot.obj" );
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -836,9 +805,9 @@ void Game::FbxTesting()
 	//m_boneRadius = 0.01f;
 
 	//----------------------------------------------------------------------------------------------- Animated Woman
-	//std::string fbxModelPath = "Data/Models/AnimatedWoman.fbx";
-	//m_model = g_engine->m_render->CreateOrGetModel( fbxModelPath.c_str() );
-	//
+	std::string fbxModelPath = "Data/Models/AnimatedWoman.fbx";
+	m_model = g_engine->m_render->CreateOrGetModel( fbxModelPath.c_str() );
+	
 	//m_model->m_mesh->m_modelToWorldTransform.AppendZRotation( 90.f );
 	//m_model->m_mesh->m_modelToWorldTransform.AppendScaleUniform3D( 0.4f );
 	//
@@ -847,10 +816,10 @@ void Game::FbxTesting()
 	//
 	//m_model->m_mesh->m_modelToWorldTransform.AppendScaleUniform3D( 0.015f );
 	//m_model->m_skeleton->m_modelToWorldTransform.AppendScaleUniform3D( 0.015f );
-	//
-	//m_model->m_mesh->SetTexture( "Data/Images/DarkSkin1.png" );
-	//
-	//m_model->SetAnimationByName( "Armature|Death" );
-	//m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
-	//m_modelAnimTimer->Start();
+	
+	m_model->m_mesh->SetTexture( "Data/Images/DarkSkin1.png" );
+	
+	m_model->SetAnimationByName( "Armature|Death" );
+	m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
+	m_modelAnimTimer->Start();
 }
