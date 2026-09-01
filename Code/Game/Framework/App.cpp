@@ -106,26 +106,6 @@ void App::Update()
 	}
 	UpdateKeyboardInput();
 
-	if( m_isPaused )
-	{
-		g_game->SetGameMusicSpeed( 0.f );
-	}
-
-	if( m_isSlowMo )
-	{
-		g_game->SetGameMusicSpeed( 0.8f );
-	}
-
-	if( m_isFastMo )
-	{
-		g_game->SetGameMusicSpeed( 1.2f );
-	}
-
-	if( !m_isPaused && !m_isSlowMo && !m_isFastMo )
-	{
-		g_game->SetGameMusicSpeed( 1.f );
-	}
-
 	g_game->Update();
 }
 

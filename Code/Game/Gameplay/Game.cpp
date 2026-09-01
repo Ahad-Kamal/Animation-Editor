@@ -197,6 +197,11 @@ void Game::UpdateViewMode( float deltaSeconds )
 		m_modelAnimTimer->DecrementPeriodIfElapsed();
 		m_model->EvaluateAnimAtTime( m_modelAnimTimer->GetElaspedTime() );
 	}
+	else if( m_model )
+	{
+		m_model->m_skeleton->SetToBindPose();
+	}
+
 	if( m_model && m_model->m_currentAnimation )
 	{
 		m_model->m_skeleton->CreateJointsAndBones( m_jointRadius, m_boneRadius );
@@ -292,11 +297,9 @@ void Game::UpdateViewModeGUI()
 			}
 			
 			m_model = g_engine->m_render->CreateOrGetModel( fbxModelPath.c_str() );
-			m_model->SetAnimationByIndex( 0 );
-			m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
-			m_modelAnimTimer->Start();
-
-
+			//m_model->SetAnimationByIndex( 0 );
+			//m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
+			//m_modelAnimTimer->Start();
 		}
 	}
 
@@ -660,18 +663,18 @@ void Game::CreateGrid()
 	{
 		if( yPos == 0.f )
 		{
-			AABB3 bounds = AABB3( -10000.f, -1.f, -1.f, 10000.f, 1.f, 1.f );
+			AABB3 bounds = AABB3( -10000.f, -1.f, -2.f, 10000.f, 1.f, 0.f );
 			AddVertsForCube( m_grid->m_vertexes, bounds, Rgba8::RED );
 		}
 		else if( fmodf( yPos, 5.f ) == 0.f )
 		{
-			AABB3 bounds = AABB3( -10000.f, -0.5f, -0.5f, 10000.f, 0.5f, 0.5f );
+			AABB3 bounds = AABB3( -10000.f, -0.5f, -1.f, 10000.f, 0.5f, 0.f );
 			bounds.Translate( Vec3( 0.f, yPos, 0.f ) );
 			AddVertsForCube( m_grid->m_vertexes, bounds, Rgba8( 150, 0, 0 ) );
 		}
 		else
 		{
-			AABB3 bounds = AABB3( -10000.f, -0.25f, -0.25f, 10000.f, 0.25f, 0.25f );
+			AABB3 bounds = AABB3( -10000.f, -0.25f, -0.5f, 10000.f, 0.25f, 0.f );
 			bounds.Translate( Vec3( 0.f, yPos, 0.f ) );
 			AddVertsForCube( m_grid->m_vertexes, bounds, Rgba8::DARK_GREY );
 		}
@@ -685,18 +688,18 @@ void Game::CreateGrid()
 	{
 		if( xPos == 0.f )
 		{
-			AABB3 bounds = AABB3( -1.f, -10000.f, -1.f, 1.f, 10000.f, 1.f );
+			AABB3 bounds = AABB3( -1.f, -10000.f, -2.f, 1.f, 10000.f, 0.f );
 			AddVertsForCube( m_grid->m_vertexes, bounds, Rgba8::GREEN );
 		}
 		else if( fmodf( xPos, 5.f ) == 0.f )
 		{
-			AABB3 bounds = AABB3(-0.5f, -10000.f, -0.5f, 0.5f, 10000.f, 0.5f );
+			AABB3 bounds = AABB3(-0.5f, -10000.f, -1.f, 0.5f, 10000.f, 0.f );
 			bounds.Translate( Vec3( xPos, 0.f, 0.f ) );
 			AddVertsForCube( m_grid->m_vertexes, bounds, Rgba8( 0, 150, 0 ) );
 		}
 		else
 		{
-			AABB3 bounds = AABB3( -0.25f, -10000.f, -0.25f, 0.25f, 10000.f, 0.25f );
+			AABB3 bounds = AABB3( -0.25f, -10000.f, -0.5f, 0.25f, 10000.f, 0.f );
 			bounds.Translate( Vec3( xPos, 0.f, 0.f ) );
 			AddVertsForCube( m_grid->m_vertexes, bounds, Rgba8::DARK_GREY );
 		}
