@@ -72,6 +72,7 @@ public:
 
 	Model*		m_model = nullptr;
 	Timer*		m_modelAnimTimer = nullptr;
+	EulerAngles m_modelRotation;
 
 	Camera*		m_worldCamera;
 	Camera*		m_screenCamera;

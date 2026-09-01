@@ -419,14 +419,18 @@ void Game::UpdateViewModeGUI()
 				}
 			}
 
-			EulerAngles angles = meshMToWTransform.GetEulerAngles();
-			float rotationFloats[ 3 ] = { angles.m_rollDegrees, angles.m_pitchDegrees, angles.m_yawDegrees };
+			//EulerAngles angles = meshMToWTransform.GetEulerAngles();
+			float rotationFloats[ 3 ] = { m_modelRotation.m_rollDegrees, m_modelRotation.m_pitchDegrees, m_modelRotation.m_yawDegrees };
 			if( ImGui::InputFloat3( "Rotation", rotationFloats ) )
 			{
 				if( ImGui::IsItemDeactivatedAfterEdit() )
 				{
+					m_modelRotation.m_rollDegrees = rotationFloats[ 0 ];
+					m_modelRotation.m_pitchDegrees = rotationFloats[ 1 ];
+					m_modelRotation.m_yawDegrees = rotationFloats[ 2 ];
+
 					Mat44 newMatrix;
-					EulerAngles newAngles = EulerAngles( rotationFloats[ 0 ], rotationFloats[ 1 ], rotationFloats[ 2 ] );
+					EulerAngles newAngles = EulerAngles( m_modelRotation.m_yawDegrees, m_modelRotation.m_pitchDegrees, m_modelRotation.m_rollDegrees );
 					newMatrix.AppendRotation( newAngles );
 
 					Vec3 iBasis = newMatrix.GetIBasis3D();
