@@ -52,6 +52,10 @@ private:
 	void RenderViewMode() const;
 	void UpdateViewModeGUI();
 
+	void UpdatePoseMode( float deltaSeconds );
+	void RenderPoseMode() const;
+	void UpdatePoseModeGUI();
+
 	void UpdateKeyboardInput();
 	void UpdateControllerInput();
 

@@ -103,6 +103,11 @@ void Game::Update()
 		if( m_showGUI )	{ UpdateViewModeGUI(); }
 		UpdateViewMode( deltaSeconds );
 	}
+	else if( m_currentMode == Mode::POSE_MODE )
+	{
+		if( m_showGUI ) { UpdatePoseModeGUI(); }
+		UpdatePoseMode( deltaSeconds );
+	}
 
 	g_engine->m_render->SetPerFrameConstants( m_debugID, m_worldCamera->GetPosition() );
 }
@@ -119,6 +124,10 @@ void Game::Render() const
 	if( m_currentMode == Mode::VIEW_MODE )
 	{
 		RenderViewMode();
+	}
+	else if( m_currentMode == Mode::POSE_MODE )
+	{
+		RenderPoseMode();
 	}
 
 	if( g_engine->m_devConsole->IsOpen() )
@@ -272,6 +281,8 @@ void Game::UpdateViewModeGUI()
 
 	ImGui::Begin( "Settings", &m_showGUI );
 
+	ImGui::Text( "View Mode" );
+
 	if( ImGui::Button( "Open File" ) )
 	{
 		auto file = pfd::open_file( "Select a model", ".", { "Fbx Files (.fbx)", "*.fbx", "All Files", "*" } ).result();
@@ -301,6 +312,11 @@ void Game::UpdateViewModeGUI()
 			//m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
 			//m_modelAnimTimer->Start();
 		}
+	}
+
+	if( ImGui::Button( "Pose Mode" ) )
+	{
+		m_currentMode = Mode::POSE_MODE;
 	}
 
 	if( ImGui::CollapsingHeader( "Light Options" ) )
@@ -465,6 +481,74 @@ void Game::UpdateViewModeGUI()
 	{
 		g_engine->m_input->SetCursorMode( CursorMode::FPS );
 	}*/
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::UpdatePoseMode( [[maybe_unused]] float deltaSeconds )
+{
+
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::RenderPoseMode() const
+{
+	g_engine->m_render->BindTexture( nullptr );
+
+	m_grid->Render();
+
+	// UI
+	AABB2 positionBox = AABB2( 1.f, 784.f, 800.f, 799.f );
+	std::string positionText = Stringf( "Position: %.2f, %.2f, %.2f", m_player->m_position.x, m_player->m_position.y, m_player->m_position.z );
+	DebugAddScreenText( positionText, positionBox, 15.f, Vec2( 0.f, 1.f ), 0.f );
+
+	AABB2 timeBox = AABB2( 800.f, 784.f, 1599.f, 799.f );
+	float totalSeconds = static_cast<float>( Clock::GetSystemClock().GetTotalSeconds() );
+	float framesPerSecond = static_cast<float>( Clock::GetSystemClock().GetFrameCount() ) / totalSeconds;
+	float timeScale = static_cast<float>( Clock::GetSystemClock().GetTimeScale() );
+	std::string timeText = Stringf( "Time: %.2f FPS: %.1f Scale: %.2f", totalSeconds, framesPerSecond, timeScale );
+	DebugAddScreenText( timeText, timeBox, 15.f, Vec2( 1.f, 0.f ), 0.f );
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::UpdatePoseModeGUI()
+{
+	ImGui::SetNextWindowSize( ImVec2( 440.f, 820.f ), ImGuiCond_FirstUseEver );
+
+	ImGui::Begin( "Settings", &m_showGUI );
+
+	ImGui::Text( "Pose Mode" );
+
+	if( ImGui::Button( "View Mode" ) )
+	{
+		m_currentMode = Mode::VIEW_MODE;
+	}
+
+	if( ImGui::CollapsingHeader( "Light Options" ) )
+	{
+		ImGui::Text( "Sunlight Direction" );
+		if( ImGui::SliderFloat( "Sun X Direction", &g_sunDirection.x, -20.f, 20.f ) )
+		{
+			SetLightConstants( g_sunDirection, g_sunColor, g_lights );
+		}
+		if( ImGui::SliderFloat( "Sun Y Direction", &g_sunDirection.y, -20.f, 20.f ) )
+		{
+			SetLightConstants( g_sunDirection, g_sunColor, g_lights );
+		}
+		if( ImGui::SliderFloat( "Sun Z Direction", &g_sunDirection.z, -20.f, 20.f ) )
+		{
+			SetLightConstants( g_sunDirection, g_sunColor, g_lights );
+		}
+
+		ImGui::Text( "Sunlight Color" );
+		float sunColor[ 4 ] = { g_sunColor.x, g_sunColor.y, g_sunColor.z, g_sunColor.w };
+		if( ImGui::ColorPicker4( "Sun Color", sunColor ) )
+		{
+			g_sunColor = Vec4( sunColor[ 0 ], sunColor[ 1 ], sunColor[ 2 ], sunColor[ 3 ] );
+			SetLightConstants( g_sunDirection, g_sunColor, g_lights );
+		}
+	}
+
+	ImGui::End();
 }
 
 //-----------------------------------------------------------------------------------------------
