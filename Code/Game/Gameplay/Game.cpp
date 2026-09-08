@@ -130,6 +130,8 @@ void Game::Render() const
 		RenderPoseMode();
 	}
 
+	m_player->Render();
+
 	if( g_engine->m_devConsole->IsOpen() )
 	{
 		g_engine->m_render->BeginCamera( *m_screenCamera );

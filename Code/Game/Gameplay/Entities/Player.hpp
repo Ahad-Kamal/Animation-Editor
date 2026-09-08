@@ -1,6 +1,7 @@
 #pragma once
 #include "Game/Gameplay/Entity.hpp"
 #include "Engine/Core/EventSystem.hpp"
+#include "Engine/Core/VertexUtils.hpp"
 
 
 //-----------------------------------------------------------------------------------------------
@@ -25,4 +26,6 @@ public:
 
 private:
 	Vec3 m_pivotPoint;
+	VertexList m_debugVertices;
+	IndexList m_debugIndices;
 };
