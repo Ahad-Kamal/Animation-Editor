@@ -97,7 +97,13 @@ void Player::CameraControlsKeyboard( float deltaSeconds )
 		RotateCameraAroundPivot( m_pivotPoint );
 		return;
 	}
-	else if( !input->IsKeyDown( KEYCODE_LEFT_MOUSE ) )
+	if( input->IsKeyDown( KEYCODE_MIDDLE_MOUSE ) )
+	{
+		input->SetCursorMode( CursorMode::FPS );
+		PanCamera();
+		return;
+	}
+	if( !input->IsKeyDown( KEYCODE_LEFT_MOUSE ) )
 	{
 		m_velocity = Vec3();
 		input->SetCursorMode( CursorMode::POINTER );
@@ -310,6 +316,27 @@ Vec3 Player::GetPivotPoint()
 }
 
 //-----------------------------------------------------------------------------------------------
+void Player::PanCamera()
+{
+	InputSystem* input = g_engine->m_input;
+	Mat44 cameraMatrix = m_orientation.GetAsMatrix_IFwd_JLeft_KUp();
+	Vec3 cameraJBasis = cameraMatrix.GetJBasis3D();
+	Vec3 cameraKBasis = cameraMatrix.GetKBasis3D();
+
+	// Pan Left Right
+	if( input->m_cursorState.m_cursorMode == CursorMode::FPS )
+	{
+		m_position += cameraJBasis * static_cast<float>( input->m_cursorState.m_cursorClientDelta.x ) * 0.075f;
+	}
+
+	// Pan Up Down
+	if( input->m_cursorState.m_cursorMode == CursorMode::FPS )
+	{
+		m_position += cameraKBasis * static_cast<float>( input->m_cursorState.m_cursorClientDelta.y ) * 0.075f;
+	}
+}
+
+//-----------------------------------------------------------------------------------------------
 bool Player::Event_MouseScrolled( EventArgs& args )
 {
 	if( g_game->m_currentState != GAME_STATE_PLAY )
@@ -326,7 +353,7 @@ bool Player::Event_MouseScrolled( EventArgs& args )
 	}
 
 	int scrollValue = args.GetValue( "ScrollValue", 0 );
-	scrollValue *= 7.5f;
+	scrollValue *= 7;
 
 	Player* player = g_game->m_player;
 	Vec3 forwardVector = player->m_orientation.GetForwardDir_IFwd_JLeft_KUp();

@@ -21,6 +21,7 @@ public:
 	void CameraControlsController( float deltaSeconds );
 	void RotateCameraAroundPivot( Vec3 const& pivotPoint = Vec3() );
 	Vec3 GetPivotPoint();
+	void PanCamera();
 
 	static bool Event_MouseScrolled( EventArgs& args );
 
