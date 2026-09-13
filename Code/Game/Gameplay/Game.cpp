@@ -75,7 +75,7 @@ void Game::Startup()
 
 	Vec2 worldCenter( WORLD_SIZE_X * 0.5f, WORLD_SIZE_Y * 0.5f );
 
- 	m_player = new Player( Vec3( 400.f, 400.f, 450.f ), EulerAngles( 220.f, 20.f, 0.f ) );
+ 	m_player = new Player( Vec3( 50.f, 50.f, 100.f ), EulerAngles( 220.f, 20.f, 0.f ) );
 	m_worldCamera->SetPosition( m_player->m_position );
 	m_worldCamera->SetOrientation( m_player->m_orientation );
 

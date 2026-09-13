@@ -78,12 +78,6 @@ void Player::CameraControlsKeyboard( float deltaSeconds )
 {
 	InputSystem* input = g_engine->m_input;
 
-	// Note: Come back to this later if I want the camera to be able to rotate around an arbitrary pivot instead of the origin
-	/*if( input->WasKeyJustPressed( KEYCODE_MIDDLE_MOUSE ) )
-	{
-		m_pivotPoint = GetPivotPoint();
-	}*/
-
 	ImGuiIO& io = ImGui::GetIO();
 	io.MouseDown[ 0 ] = input->IsKeyDown( KEYCODE_LEFT_MOUSE );
 
@@ -91,11 +85,16 @@ void Player::CameraControlsKeyboard( float deltaSeconds )
 	{
 		return;
 	}
-	else if( input->IsKeyDown( KEYCODE_RIGHT_MOUSE ) )
+	if( input->IsKeyDown( KEYCODE_RIGHT_MOUSE ) )
 	{
+		// Note: Come back to this later if I want the camera to be able to rotate around an arbitrary pivot instead of the origin
+		if( input->WasKeyJustPressed( KEYCODE_RIGHT_MOUSE ) )
+		{
+			m_pivotPoint = GetPivotPoint();
+		}
 		m_velocity = Vec3();
 		input->SetCursorMode( CursorMode::FPS );
-		RotateCameraAroundCenter();
+		RotateCameraAroundPivot( m_pivotPoint );
 		return;
 	}
 	else if( !input->IsKeyDown( KEYCODE_LEFT_MOUSE ) )
@@ -260,7 +259,7 @@ void Player::CameraControlsController( float deltaSeconds )
 }
 
 //-----------------------------------------------------------------------------------------------
-void Player::RotateCameraAroundCenter( Vec3 const& pivotPoint /*= Vec3()*/ )
+void Player::RotateCameraAroundPivot( Vec3 const& pivotPoint /*= Vec3()*/ )
 {
 	InputSystem* input = g_engine->m_input;
 	Mat44 transformMatrix;
@@ -280,13 +279,12 @@ void Player::RotateCameraAroundCenter( Vec3 const& pivotPoint /*= Vec3()*/ )
 		m_orientation.m_pitchDegrees = GetClamped( m_orientation.m_pitchDegrees, -85.f, 85.f );
 	}
 
-	// Translate to pivot
-	m_position = pivotPoint;
+
 	// Apply rotation
 	transformMatrix.AppendZRotation( rotation.m_yawDegrees );
-	// Translate back
-	transformMatrix.AppendTranslation3D( translationFromPivot );
-	m_position = transformMatrix.TransformPosition3D( m_position );
+	translationFromPivot = transformMatrix.TransformVectorQuantity3D( translationFromPivot );
+	// Translate position
+	m_position = m_pivotPoint + translationFromPivot;
 
 	Mat44 lookAtMatrix = Mat44::MakeLookAtTransform( m_position, pivotPoint );
 	m_orientation.m_yawDegrees = lookAtMatrix.GetEulerAngles().m_yawDegrees;
@@ -305,6 +303,7 @@ Vec3 Player::GetPivotPoint()
 	}
 
 	float distToPivot = height / kValue;
+	distToPivot = GetClampedMax( distToPivot, 10.f );
 	Vec3 pivotPoint = ( fwdNormal * fabsf( distToPivot ) ) + m_position;
 
 	return pivotPoint;
@@ -327,6 +326,7 @@ bool Player::Event_MouseScrolled( EventArgs& args )
 	}
 
 	int scrollValue = args.GetValue( "ScrollValue", 0 );
+	scrollValue *= 7.5f;
 
 	Player* player = g_game->m_player;
 	Vec3 forwardVector = player->m_orientation.GetForwardDir_IFwd_JLeft_KUp();

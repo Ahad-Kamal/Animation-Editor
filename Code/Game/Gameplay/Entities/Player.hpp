@@ -19,7 +19,7 @@ public:
 
 	void CameraControlsKeyboard( float deltaSeconds );
 	void CameraControlsController( float deltaSeconds );
-	void RotateCameraAroundCenter( Vec3 const& pivotPoint = Vec3() );
+	void RotateCameraAroundPivot( Vec3 const& pivotPoint = Vec3() );
 	Vec3 GetPivotPoint();
 
 	static bool Event_MouseScrolled( EventArgs& args );
