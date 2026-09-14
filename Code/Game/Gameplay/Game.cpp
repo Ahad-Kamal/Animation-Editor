@@ -75,7 +75,7 @@ void Game::Startup()
 
 	Vec2 worldCenter( WORLD_SIZE_X * 0.5f, WORLD_SIZE_Y * 0.5f );
 
- 	m_player = new Player( Vec3( 50.f, 50.f, 100.f ), EulerAngles( 220.f, 20.f, 0.f ) );
+ 	m_player = new Player( Vec3( 400.f, 400.f, 450.f ), EulerAngles( 220.f, 20.f, 0.f ) );
 	m_worldCamera->SetPosition( m_player->m_position );
 	m_worldCamera->SetOrientation( m_player->m_orientation );
 
@@ -488,16 +488,6 @@ void Game::UpdateViewModeGUI()
 //-----------------------------------------------------------------------------------------------
 void Game::UpdatePoseMode( [[maybe_unused]] float deltaSeconds )
 {
-
-}
-
-//-----------------------------------------------------------------------------------------------
-void Game::RenderPoseMode() const
-{
-	g_engine->m_render->BindTexture( nullptr );
-
-	m_grid->Render();
-
 	// UI
 	AABB2 positionBox = AABB2( 1.f, 784.f, 800.f, 799.f );
 	std::string positionText = Stringf( "Position: %.2f, %.2f, %.2f", m_player->m_position.x, m_player->m_position.y, m_player->m_position.z );
@@ -509,6 +499,44 @@ void Game::RenderPoseMode() const
 	float timeScale = static_cast<float>( Clock::GetSystemClock().GetTimeScale() );
 	std::string timeText = Stringf( "Time: %.2f FPS: %.1f Scale: %.2f", totalSeconds, framesPerSecond, timeScale );
 	DebugAddScreenText( timeText, timeBox, 15.f, Vec2( 1.f, 0.f ), 0.f );
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::RenderPoseMode() const
+{
+	g_engine->m_render->BindTexture( nullptr );
+
+	m_grid->Render();
+
+	if( m_model && m_showBones && m_model->m_skeleton )
+	{
+		m_model->m_skeleton->Render();
+	}
+
+	if( m_model && m_model->m_mesh )
+	{
+		Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/Skinning", VertexType::VERTEX_SKINNED );
+		Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/NoLightSkinning", VertexType::VERTEX_SKINNED );
+		//Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
+		//Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
+
+		std::vector<Mat44> skinningMatrices = GetSkinningMatrices( m_model->m_skeleton );
+		SetBoneConstants( skinningMatrices );
+
+		g_engine->m_render->BindShader( skinningShader );
+		if( m_showModel )
+		{
+			m_model->m_mesh->Render();
+		}
+
+		g_engine->m_render->BindShader( wireframeSkinShader );
+		if( m_drawWireframe )
+		{
+			m_model->m_mesh->RenderWireframe();
+		}
+
+		g_engine->m_render->BindDefaultShader();
+	}
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -547,6 +575,18 @@ void Game::UpdatePoseModeGUI()
 		{
 			g_sunColor = Vec4( sunColor[ 0 ], sunColor[ 1 ], sunColor[ 2 ], sunColor[ 3 ] );
 			SetLightConstants( g_sunDirection, g_sunColor, g_lights );
+		}
+	}
+
+	if( ImGui::CollapsingHeader( "Skeleton Hierarchy" ) )
+	{
+		if( m_model && m_model->m_skeleton )
+		{
+			Bone* rootBone = m_model->m_skeleton->GetRootBone();
+			if( rootBone )
+			{
+				AddBoneNodeGUI( rootBone );
+			}
 		}
 	}
 
@@ -738,6 +778,27 @@ void Game::CreateGUIStyle()
 	colors[ ImGuiCol_NavWindowingHighlight ] = ImVec4( 1.00f, 1.00f, 1.00f, 0.70f );
 	colors[ ImGuiCol_NavWindowingDimBg ] = ImVec4( 0.80f, 0.80f, 0.80f, 0.20f );
 	colors[ ImGuiCol_ModalWindowDimBg ] = ImVec4( 0.80f, 0.80f, 0.80f, 0.35f );
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::AddBoneNodeGUI( Bone* boneNode )
+{
+	ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_None;
+	if( boneNode->m_childBones.empty() )
+	{
+		flags |= ImGuiTreeNodeFlags_Leaf;
+	}
+
+	bool isOpen = ImGui::TreeNodeEx( boneNode->m_name.c_str(), flags );
+	if( isOpen )
+	{
+		for( Bone* childBone : boneNode->m_childBones )
+		{
+			AddBoneNodeGUI( childBone );
+		}
+
+		ImGui::TreePop();
+	}
 }
 
 //-----------------------------------------------------------------------------------------------

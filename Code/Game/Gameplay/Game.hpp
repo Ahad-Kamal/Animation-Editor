@@ -26,6 +26,7 @@ class BitmapFont;
 class BillboardText;
 class Model;
 class Timer;
+class Bone;
 
 //-----------------------------------------------------------------------------------------------
 extern Game* g_game;
@@ -54,7 +55,7 @@ private:
 
 	void UpdatePoseMode( float deltaSeconds );
 	void RenderPoseMode() const;
-	void UpdatePoseModeGUI();
+	void UpdatePoseModeGUI();	
 
 	void UpdateKeyboardInput();
 	void UpdateControllerInput();
@@ -63,6 +64,8 @@ private:
 	void AddControlsToDevConsole();
 
 	void CreateGUIStyle();
+	void AddBoneNodeGUI( Bone* boneNode );
+
 	void AddDebugObjects();
 	void CreateGrid();
 

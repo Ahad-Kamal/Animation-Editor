@@ -115,7 +115,7 @@ void Player::CameraControlsKeyboard( float deltaSeconds )
 	}
 
 	Vec3 forwardVector = m_orientation.GetForwardDir_IFwd_JLeft_KUp();
-	float speedFactor = 10.f;
+	float speedFactor = 20.f;
 	if( input->IsKeyDown( KEYCODE_SHIFT ) )
 	{
 		speedFactor *= 20.f;
