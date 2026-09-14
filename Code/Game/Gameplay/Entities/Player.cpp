@@ -326,13 +326,13 @@ void Player::PanCamera()
 	// Pan Left Right
 	if( input->m_cursorState.m_cursorMode == CursorMode::FPS )
 	{
-		m_position += cameraJBasis * static_cast<float>( input->m_cursorState.m_cursorClientDelta.x ) * 0.075f;
+		m_position += cameraJBasis * static_cast<float>( input->m_cursorState.m_cursorClientDelta.x ) * 0.15f;
 	}
 
 	// Pan Up Down
 	if( input->m_cursorState.m_cursorMode == CursorMode::FPS )
 	{
-		m_position += cameraKBasis * static_cast<float>( input->m_cursorState.m_cursorClientDelta.y ) * 0.075f;
+		m_position += cameraKBasis * static_cast<float>( input->m_cursorState.m_cursorClientDelta.y ) * 0.15f;
 	}
 }
 
