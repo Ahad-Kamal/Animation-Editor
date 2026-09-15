@@ -240,11 +240,6 @@ void Game::RenderViewMode() const
 
 	m_grid->Render();
 
-	if( m_model && m_showBones && m_model->m_skeleton )
-	{
-		m_model->m_skeleton->Render();
-	}
-
 	if( m_model && m_model->m_mesh )
 	{
 		Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/Skinning", VertexType::VERTEX_SKINNED );
@@ -270,6 +265,13 @@ void Game::RenderViewMode() const
 		g_engine->m_render->BindDefaultShader();
 	}
 
+	if( m_model && m_showBones && m_model->m_skeleton )
+	{
+		Shader* blinnPhongShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
+		g_engine->m_render->BindShader( blinnPhongShader );
+		m_model->m_skeleton->Render();
+		g_engine->m_render->BindDefaultShader();
+	}
 
 	g_engine->m_render->EndCamera( *m_worldCamera );
 }
@@ -508,11 +510,6 @@ void Game::RenderPoseMode() const
 
 	m_grid->Render();
 
-	if( m_model && m_showBones && m_model->m_skeleton )
-	{
-		m_model->m_skeleton->Render();
-	}
-
 	if( m_model && m_model->m_mesh )
 	{
 		Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/Skinning", VertexType::VERTEX_SKINNED );
@@ -535,6 +532,16 @@ void Game::RenderPoseMode() const
 			m_model->m_mesh->RenderWireframe();
 		}
 
+		g_engine->m_render->BindDefaultShader();
+	}
+
+	if( m_model && m_showBones && m_model->m_skeleton )
+	{
+		Shader* blinnPhongShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
+		g_engine->m_render->BindShader( blinnPhongShader );
+		g_engine->m_render->ChangeDepthMode( DepthMode::READ_ONLY_ALWAYS );
+		m_model->m_skeleton->Render();
+		g_engine->m_render->ChangeDepthMode( DepthMode::READ_WRITE_LESS_EQUAL );
 		g_engine->m_render->BindDefaultShader();
 	}
 }

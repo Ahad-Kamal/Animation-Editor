@@ -96,5 +96,5 @@ public:
 
 private:
 	float m_jointRadius = 5.f;
-	float m_boneRadius = 1.f;
+	float m_boneRadius = 5.f;
 };
