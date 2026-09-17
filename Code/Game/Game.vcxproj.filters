@@ -83,5 +83,8 @@
     <FxCompile Include="..\..\Run\Data\Shaders\NoLightSkinning.hlsl">
       <Filter>Shaders</Filter>
     </FxCompile>
+    <FxCompile Include="..\..\Run\Data\Shaders\VertexGeo.hlsl">
+      <Filter>Shaders</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>
