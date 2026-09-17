@@ -9,7 +9,6 @@
 #include "Engine/Core/Clock.hpp"
 #include "Engine/Core/StringUtils.hpp"
 #include "Engine/Core/ObjUtils.hpp"
-#include "Engine/Core/FbxUtills.hpp"
 #include "Engine/Core/Timer.hpp"
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Math/AABB2.hpp"
@@ -19,6 +18,7 @@
 #include "Engine/Renderer/SimpleTriangleFont.hpp"
 #include "Engine/Renderer/Camera.hpp"
 #include "Engine/Renderer/BitmapFont.hpp"
+#include "Engine/3DAnimation/FbxUtills.hpp"
 #include "ThirdParty/DearImGui/imgui.h"
 #include "Game/Framework/portable-file-dialogs.h"
 

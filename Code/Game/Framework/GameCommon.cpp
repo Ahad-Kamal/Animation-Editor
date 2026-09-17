@@ -4,8 +4,8 @@
 #include "Engine/Core/Vertex.hpp"
 #include "Engine/Core/StringUtils.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
-#include "Engine/Core/FbxUtills.hpp"
 #include "Engine/Renderer/ConstantBuffer.hpp"
+#include "Engine/3DAnimation/FbxUtills.hpp"
 #include <iostream>
 #include <fstream>
 
