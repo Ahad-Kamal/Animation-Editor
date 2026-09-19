@@ -18,6 +18,7 @@
 #include "Engine/3DAnimation/FbxUtills.hpp"
 #include "Engine/3DAnimation/Mesh.hpp"
 #include "Engine/3DAnimation/Skeleton.hpp"
+#include "Engine/3DAnimation/Model.hpp"
 #include "ThirdParty/DearImGui/imgui.h"
 #include "Game/Framework/portable-file-dialogs.h"
 
