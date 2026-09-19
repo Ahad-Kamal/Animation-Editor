@@ -19,6 +19,7 @@
 #include "Engine/Renderer/Camera.hpp"
 #include "Engine/Renderer/BitmapFont.hpp"
 #include "Engine/3DAnimation/FbxUtills.hpp"
+#include "Engine/3DAnimation/Mesh.hpp"
 #include "ThirdParty/DearImGui/imgui.h"
 #include "Game/Framework/portable-file-dialogs.h"
 
