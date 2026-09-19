@@ -146,6 +146,7 @@ PixelInput VertexMain( VertexInput input )
 		else
 		{
 			float fourthWeight = 1.f - ( jointWeights.x + jointWeights.y + jointWeights.z );
+			skinnedPosition += mul( c_skinningMatrices[ jointIndices.w ], modelPosition ) * fourthWeight;
 			skinnedTangent += mul( c_skinningMatrices[ jointIndices.w ], modelTangent ) * fourthWeight;
 			skinnedBitangent += mul( c_skinningMatrices[ jointIndices.w ], modelBitangent ) * fourthWeight;
 			skinnedNormal += mul( c_skinningMatrices[ jointIndices.w ], modelNormal ) * fourthWeight;
