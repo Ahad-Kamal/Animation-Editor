@@ -40,6 +40,7 @@ Game::~Game()
 	delete m_model;
 	m_model = nullptr;
 
+	DeleteWindowCBO();
 	DeleteBoneCBO();
 	DeleteLightCBO();
 }
@@ -62,6 +63,8 @@ void Game::Startup()
 	CreateLightCBO();
 	SetLightConstants( g_sunDirection, g_sunColor, g_lights );
 	CreateBoneCBO();
+	CreateWindowCBO();
+	SetWindowConstants();
 
 	g_bitmapFont = g_engine->m_render->CreateOrGetBitmapFont( "Data/Images/SquirrelFixedFont" );
 	g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
@@ -243,7 +246,7 @@ void Game::RenderViewMode() const
 	if( m_model && m_model->m_mesh )
 	{
 		Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/Skinning", VertexType::VERTEX_SKINNED );
-		Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/VertexGeo", VertexType::VERTEX_SKINNED );
+		Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/VertexGeo", VertexType::VERTEX_SKINNED, true );
 		//Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
 		//Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
 

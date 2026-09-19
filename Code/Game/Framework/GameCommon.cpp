@@ -22,6 +22,9 @@ Vec3 g_sunDirection = Vec3( -1.f, -1.f, -1.f );
 std::vector<Light> g_lights;
 
 //-----------------------------------------------------------------------------------------------
+ConstantBuffer* g_windowCBO = nullptr;
+
+//-----------------------------------------------------------------------------------------------
 void SetLightConstants( Vec3 const& sunDirection, Vec4 const& sunColor, std::vector<Light> const& lights )
 {
 	LightConstants lightConstants;
@@ -89,7 +92,25 @@ void DeleteBoneCBO()
 }
 
 //-----------------------------------------------------------------------------------------------
-void CreateSounds()
+void SetWindowConstants()
 {
+	IntVec2 windowDimensions = g_engine->m_window->GetClientDimensions();
+	s_windowConstants.c_windowWidth = static_cast<float>( windowDimensions.x );
+	s_windowConstants.c_windowHeight = static_cast<float>( windowDimensions.y );
 
+	g_engine->m_render->CopyCPUToGPU( &s_windowConstants, sizeof( WindowConstants ), g_windowCBO );
+	g_engine->m_render->BindConstantBuffer( k_windowConstantSlot, g_windowCBO );
+}
+
+//-----------------------------------------------------------------------------------------------
+void CreateWindowCBO()
+{
+	g_windowCBO = g_engine->m_render->CreateConstantBuffer( sizeof( WindowConstants ) );
+}
+
+//-----------------------------------------------------------------------------------------------
+void DeleteWindowCBO()
+{
+	delete g_windowCBO;
+	g_windowCBO = nullptr;
 }

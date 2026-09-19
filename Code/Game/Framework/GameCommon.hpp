@@ -1,5 +1,6 @@
 #pragma once
 #include "Engine/Audio/AudioSystem.hpp"
+#include "Engine/Math/Vec2.hpp"
 #include "Engine/Math/Vec4.hpp"
 #include "Engine/Math/Mat44.hpp"
 #include <vector>
@@ -52,9 +53,23 @@ static const int k_boneConstantSlot = 9;
 extern ConstantBuffer* g_boneCBO;
 
 //-----------------------------------------------------------------------------------------------
+struct WindowConstants
+{
+	float c_windowWidth;
+	float c_windowHeight;
+	Vec2 WINDOW_EMPTY_PADDING;
+};
+static WindowConstants s_windowConstants;
+static const int k_windowConstantSlot = 10;
+extern ConstantBuffer* g_windowCBO;
+
+//-----------------------------------------------------------------------------------------------
 void SetBoneConstants( std::vector<Mat44> const& skinningMatrixes );
 void CreateBoneCBO();
 void DeleteBoneCBO();
+void SetWindowConstants();
+void CreateWindowCBO();
+void DeleteWindowCBO();
 
 //-----------------------------------------------------------------------------------------------
 enum GameState
@@ -90,6 +105,3 @@ extern SoundID audio_testSound;
 void SetLightConstants( Vec3 const& sunDirection, Vec4 const& sunColor, std::vector<Light> const& lights );
 void CreateLightCBO();
 void DeleteLightCBO();
-
-//-----------------------------------------------------------------------------------------------
-void CreateSounds();
