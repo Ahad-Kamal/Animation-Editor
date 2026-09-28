@@ -469,6 +469,13 @@ void Game::UpdateViewModeGUI()
 		}
 	}
 
+	if( m_selectedBone )
+	{
+		ImGui::Text( "" );
+		std::string boneString = "Selected Bone: " + m_selectedBone->m_name;
+		ImGui::Text( boneString.c_str() );
+	}
+
 	ImGui::End();
 
 	/*if( m_showGUI )
@@ -630,6 +637,51 @@ SkinnedVertex* Game::GetSelectedVertex()
 }
 
 //-----------------------------------------------------------------------------------------------
+Bone* Game::GetSelectedBone()
+{
+	if( !m_model || !m_model->m_skeleton )
+	{
+		return nullptr;
+	}
+
+	int index = -1;
+	float smallestDist = FLT_MAX;
+
+	BoneList& bones = m_model->m_skeleton->m_boneList; 
+	Vec2 mousePos = g_engine->m_window->GetNormalizedMouseUV();
+
+	for( unsigned int boneIndex = 0; boneIndex < bones.size(); boneIndex++ )
+	{
+		Mat44 worldToCamera = m_worldCamera->GetWorldToCameraTransform();
+		Mat44 cameraToRender = m_worldCamera->GetCameraToRenderTransform();
+		Mat44 renderToClip = m_worldCamera->GetRenderToClipTransform();
+
+		Vec4 camPos = worldToCamera.TransformHomogeneous3D( bones[ boneIndex ]->m_globalTransform.GetTranslation4D() );
+		Vec4 renderPos = cameraToRender.TransformHomogeneous3D( camPos );
+		Vec4 clipPos = renderToClip.TransformHomogeneous3D( renderPos );
+		Vec2 screenPos;
+		screenPos.x = clipPos.x / clipPos.w;
+		screenPos.y = clipPos.y / clipPos.w;
+		screenPos.x = ( screenPos.x + 1.f ) * 0.5f;
+		screenPos.y = ( screenPos.y + 1.f ) * 0.5f;
+
+		float distFromMouse = GetDistanceSquared2D( mousePos, screenPos );
+		if( distFromMouse < smallestDist )
+		{
+			smallestDist = distFromMouse;
+			index = boneIndex;
+		}
+	}
+
+	if( index == -1 )
+	{
+		return nullptr;
+	}
+
+	return bones[ index ];
+}
+
+//-----------------------------------------------------------------------------------------------
 void Game::UpdateInput()
 {
 	if( m_currentState != GAME_STATE_PLAY )
@@ -641,7 +693,8 @@ void Game::UpdateInput()
 
 	if( input->m_cursorState.m_cursorMode == CursorMode::POINTER && input->WasKeyJustPressed( KEYCODE_LEFT_MOUSE ) )
 	{
-		m_selectedVertex = GetSelectedVertex();
+		//m_selectedVertex = GetSelectedVertex();
+		m_selectedBone = GetSelectedBone();
 	}
 
 	if( input->WasKeyJustPressed( KEYCODE_F1 ) )
