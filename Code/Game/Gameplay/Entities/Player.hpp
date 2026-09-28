@@ -17,8 +17,7 @@ public:
 	void Update( float deltaSeconds ) override;
 	void Render() const override;
 
-	void CameraControlsKeyboard( float deltaSeconds );
-	void CameraControlsController( float deltaSeconds );
+	void CameraControls( float deltaSeconds );
 	void RotateCameraAroundPivot( Vec3 const& pivotPoint = Vec3() );
 	Vec3 GetPivotPoint();
 	void PanCamera();

@@ -27,6 +27,7 @@ class BillboardText;
 class Model;
 class Timer;
 class Bone;
+struct SkinnedVertex;
 
 //-----------------------------------------------------------------------------------------------
 extern Game* g_game;
@@ -55,10 +56,11 @@ private:
 
 	void UpdatePoseMode( float deltaSeconds );
 	void RenderPoseMode() const;
-	void UpdatePoseModeGUI();	
+	void UpdatePoseModeGUI();
 
-	void UpdateKeyboardInput();
-	void UpdateControllerInput();
+	SkinnedVertex* GetSelectedVertex();
+
+	void UpdateInput();
 
 	void AddCommandsToDevConsole();
 	void AddControlsToDevConsole();
@@ -66,6 +68,7 @@ private:
 	void CreateGUIStyle();
 	void AddBoneNodeGUI( Bone* boneNode );
 
+	void RenderDebugInfo() const;
 	void AddDebugObjects();
 	void CreateGrid();
 
@@ -78,6 +81,8 @@ public:
 	Model*		m_model = nullptr;
 	Timer*		m_modelAnimTimer = nullptr;
 	EulerAngles m_modelRotation;
+
+	SkinnedVertex* m_selectedVertex = nullptr;
 
 	Camera*		m_worldCamera;
 	Camera*		m_screenCamera;
@@ -92,7 +97,7 @@ public:
 	bool m_showGUI = true;
 	bool m_showModel = true;
 	bool m_showBones = false;
-	bool m_drawWireframe = false;
+	bool m_drawWireframe = true;
 
 private:
 	float m_jointRadius = 5.f;

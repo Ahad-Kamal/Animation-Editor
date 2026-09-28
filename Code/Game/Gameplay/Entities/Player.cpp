@@ -34,8 +34,7 @@ void Player::Update( [[maybe_unused]] float deltaSeconds )
 
 	if( g_game->m_currentState == GAME_STATE_PLAY )
 	{
-		CameraControlsKeyboard( systemDeltaSeconds );
-		CameraControlsController( systemDeltaSeconds );
+		CameraControls( systemDeltaSeconds );
 	}
 
 	g_game->m_worldCamera->SetPosition( m_position );
@@ -74,7 +73,7 @@ void Player::Render() const
 }
 
 //-----------------------------------------------------------------------------------------------
-void Player::CameraControlsKeyboard( float deltaSeconds )
+void Player::CameraControls( float deltaSeconds )
 {
 	InputSystem* input = g_engine->m_input;
 
@@ -109,17 +108,22 @@ void Player::CameraControlsKeyboard( float deltaSeconds )
 		input->SetCursorMode( CursorMode::POINTER );
 		return;
 	}
-	else
+	if( !( input->IsKeyDown( KEYCODE_LEFT_MOUSE ) && input->IsKeyDown( KEYCODE_SHIFT ) ) )
 	{
-		input->SetCursorMode( CursorMode::FPS );
+		m_velocity = Vec3();
+		input->SetCursorMode( CursorMode::POINTER );
+		return;
+		//input->SetCursorMode( CursorMode::FPS );
 	}
 
+	input->SetCursorMode( CursorMode::FPS );
+
 	Vec3 forwardVector = m_orientation.GetForwardDir_IFwd_JLeft_KUp();
-	float speedFactor = 20.f;
-	if( input->IsKeyDown( KEYCODE_SHIFT ) )
+	float speedFactor = 100.f;
+	/*if( input->IsKeyDown( KEYCODE_SHIFT ) )
 	{
 		speedFactor *= 20.f;
-	}
+	}*/
 
 	m_velocity = Vec3();
 
@@ -175,88 +179,6 @@ void Player::CameraControlsKeyboard( float deltaSeconds )
 
 	// Reset
 	if( input->WasKeyJustPressed( 'H' ) )
-	{
-		m_position = Vec3();
-		m_velocity = Vec3();
-		m_orientation = EulerAngles();
-	}
-}
-
-//-----------------------------------------------------------------------------------------------
-void Player::CameraControlsController( float deltaSeconds )
-{
-	XboxController const& controller = g_engine->m_input->m_controllers[ 0 ];
-	Vec3 forwardVector = m_orientation.GetForwardDir_IFwd_JLeft_KUp();
-	float speedFactor = 5.f;
-
-	if( controller.GetButton( XboxButtonID::A ).m_isPressed )
-	{
-		speedFactor *= 10.f;
-	}
-
-	// Yaw
-	if( g_engine->m_input->m_cursorState.m_cursorMode == CursorMode::FPS )
-	{
-		m_orientation.m_yawDegrees -= controller.GetRightStick().GetPosition().x * 0.125f;
-	}
-
-	// Pitch
-	if( g_engine->m_input->m_cursorState.m_cursorMode == CursorMode::FPS )
-	{
-		m_orientation.m_pitchDegrees -= controller.GetRightStick().GetPosition().y * 0.125f;
-		m_orientation.m_pitchDegrees = GetClamped( m_orientation.m_pitchDegrees, -85.f, 85.f );
-	}
-
-	// Roll
-	if( controller.GetLeftTrigger() )
-	{
-		m_orientation.m_rollDegrees += 90.f * deltaSeconds;
-		m_orientation.m_rollDegrees = GetClamped( m_orientation.m_rollDegrees, -45.f, 45.f );
-	}
-	if( controller.GetRightTrigger() )
-	{
-		m_orientation.m_rollDegrees -= 90.f * deltaSeconds;
-		m_orientation.m_rollDegrees = GetClamped( m_orientation.m_rollDegrees, -45.f, 45.f );
-	}
-
-	// Up and Down
-	if( controller.GetButton( XboxButtonID::RIGHT_BUMPER ).m_isPressed )
-	{
-		m_velocity.z += deltaSeconds * speedFactor;
-	}
-	if( controller.GetButton( XboxButtonID::LEFT_BUMPER ).m_isPressed )
-	{
-		m_velocity.z -= deltaSeconds * speedFactor;
-	}
-
-	// Left and Right
-	if( controller.GetLeftStick().GetPosition().x > 0.5f )
-	{
-		m_velocity.x += forwardVector.GetRotated90DegreesAboutZ().x * deltaSeconds * speedFactor;
-		m_velocity.y += forwardVector.GetRotated90DegreesAboutZ().y * deltaSeconds * speedFactor;
-
-	}
-	if( controller.GetLeftStick().GetPosition().x < -0.5f )
-	{
-		m_velocity.x -= forwardVector.GetRotated90DegreesAboutZ().x * deltaSeconds * speedFactor;
-		m_velocity.y -= forwardVector.GetRotated90DegreesAboutZ().y * deltaSeconds * speedFactor;
-	}
-
-	// Forward and Back
-	if( controller.GetLeftStick().GetPosition().y > 0.5f )
-	{
-		m_velocity.x += forwardVector.x * deltaSeconds * speedFactor;
-		m_velocity.y += forwardVector.y * deltaSeconds * speedFactor;
-		m_velocity.z += forwardVector.z * deltaSeconds * speedFactor;
-	}
-	if( controller.GetLeftStick().GetPosition().y < -0.5f ) 
-	{
-		m_velocity.x -= forwardVector.x * deltaSeconds * speedFactor;
-		m_velocity.y -= forwardVector.y * deltaSeconds * speedFactor;
-		m_velocity.z -= forwardVector.z * deltaSeconds * speedFactor;
-	}
-
-	if( controller.GetButton( XboxButtonID::START ).m_isPressed && ! controller.GetButton( XboxButtonID::START ).m_wasPressedLastFrame )
 	{
 		m_position = Vec3();
 		m_velocity = Vec3();

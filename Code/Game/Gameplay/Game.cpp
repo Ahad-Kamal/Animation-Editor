@@ -92,8 +92,7 @@ void Game::Update()
 	float deltaSeconds = static_cast<float>( m_gameClock->GetDeltaSeconds() );
 
 	UpdateStates();
-	UpdateKeyboardInput();
-	UpdateControllerInput();
+	UpdateInput();
 
 	if( m_currentState == GAME_STATE_ATTRACT )
 	{
@@ -134,6 +133,7 @@ void Game::Render() const
 	}
 
 	m_player->Render();
+	RenderDebugInfo();
 
 	if( g_engine->m_devConsole->IsOpen() )
 	{
@@ -211,7 +211,7 @@ void Game::UpdateViewMode( float deltaSeconds )
 		m_modelAnimTimer->DecrementPeriodIfElapsed();
 		m_model->EvaluateAnimAtTime( m_modelAnimTimer->GetElaspedTime() );
 	}
-	else if( m_model )
+	else if( m_model && m_model->m_skeleton )
 	{
 		m_model->m_skeleton->SetToBindPose();
 	}
@@ -220,18 +220,6 @@ void Game::UpdateViewMode( float deltaSeconds )
 	{
 		m_model->m_skeleton->CreateJointsAndBones( m_jointRadius, m_boneRadius );
 	}
-
-	// UI
-	AABB2 positionBox = AABB2( 1.f, 784.f, 800.f, 799.f );
-	std::string positionText = Stringf( "Position: %.2f, %.2f, %.2f", m_player->m_position.x, m_player->m_position.y, m_player->m_position.z );
-	DebugAddScreenText( positionText, positionBox, 15.f, Vec2( 0.f, 1.f ), 0.f );
-
-	AABB2 timeBox = AABB2( 800.f, 784.f, 1599.f, 799.f );
-	float totalSeconds = static_cast<float>( Clock::GetSystemClock().GetTotalSeconds() );
-	float framesPerSecond = static_cast<float>( Clock::GetSystemClock().GetFrameCount() ) / totalSeconds;
-	float timeScale = static_cast<float>( Clock::GetSystemClock().GetTimeScale() );
-	std::string timeText = Stringf( "Time: %.2f FPS: %.1f Scale: %.2f", totalSeconds, framesPerSecond, timeScale );
-	DebugAddScreenText( timeText, timeBox, 15.f, Vec2( 1.f, 0.f ), 0.f );
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -247,11 +235,14 @@ void Game::RenderViewMode() const
 	{
 		Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/Skinning", VertexType::VERTEX_SKINNED );
 		Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/VertexGeo", VertexType::VERTEX_SKINNED, true );
-		//Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
-		//Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
+		//Shader* meshOnlyShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
+		//Shader* wireMeshOnlyShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
 
-		std::vector<Mat44> skinningMatrices = GetSkinningMatrices( m_model->m_skeleton );
-		SetBoneConstants( skinningMatrices );
+		if( m_model->m_skeleton )
+		{
+			std::vector<Mat44> skinningMatrices = GetSkinningMatrices( m_model->m_skeleton );
+			SetBoneConstants( skinningMatrices );
+		}
 
 		g_engine->m_render->BindShader( skinningShader );
 		if( m_showModel )
@@ -493,17 +484,7 @@ void Game::UpdateViewModeGUI()
 //-----------------------------------------------------------------------------------------------
 void Game::UpdatePoseMode( [[maybe_unused]] float deltaSeconds )
 {
-	// UI
-	AABB2 positionBox = AABB2( 1.f, 784.f, 800.f, 799.f );
-	std::string positionText = Stringf( "Position: %.2f, %.2f, %.2f", m_player->m_position.x, m_player->m_position.y, m_player->m_position.z );
-	DebugAddScreenText( positionText, positionBox, 15.f, Vec2( 0.f, 1.f ), 0.f );
-
-	AABB2 timeBox = AABB2( 800.f, 784.f, 1599.f, 799.f );
-	float totalSeconds = static_cast<float>( Clock::GetSystemClock().GetTotalSeconds() );
-	float framesPerSecond = static_cast<float>( Clock::GetSystemClock().GetFrameCount() ) / totalSeconds;
-	float timeScale = static_cast<float>( Clock::GetSystemClock().GetTimeScale() );
-	std::string timeText = Stringf( "Time: %.2f FPS: %.1f Scale: %.2f", totalSeconds, framesPerSecond, timeScale );
-	DebugAddScreenText( timeText, timeBox, 15.f, Vec2( 1.f, 0.f ), 0.f );
+	
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -604,7 +585,52 @@ void Game::UpdatePoseModeGUI()
 }
 
 //-----------------------------------------------------------------------------------------------
-void Game::UpdateKeyboardInput()
+SkinnedVertex* Game::GetSelectedVertex()
+{
+	if( !m_model || !m_model->m_mesh )
+	{
+		return nullptr;
+	}
+
+	int index = -1;
+	float smallestDist = FLT_MAX;
+
+	SkinVertexList& verts = m_model->m_mesh->m_vertices;
+	Vec2 mousePos = g_engine->m_window->GetNormalizedMouseUV();
+
+	for( unsigned int vertIndex = 0; vertIndex < verts.size(); vertIndex++ )
+	{
+		Mat44 worldToCamera = m_worldCamera->GetWorldToCameraTransform();
+		Mat44 cameraToRender = m_worldCamera->GetCameraToRenderTransform();
+		Mat44 renderToClip = m_worldCamera->GetRenderToClipTransform();
+
+		Vec4 camPos = worldToCamera.TransformHomogeneous3D( verts[ vertIndex ].m_position );
+		Vec4 renderPos = cameraToRender.TransformHomogeneous3D( camPos );
+		Vec4 clipPos = renderToClip.TransformHomogeneous3D( renderPos );
+		Vec2 screenPos;
+		screenPos.x = clipPos.x / clipPos.w;
+		screenPos.y = clipPos.y / clipPos.w;
+		screenPos.x = ( screenPos.x + 1.f ) * 0.5f;
+		screenPos.y = ( screenPos.y + 1.f ) * 0.5f;
+
+		float distFromMouse = GetDistanceSquared2D( mousePos, screenPos );
+		if( distFromMouse < smallestDist )
+		{
+			smallestDist = distFromMouse;
+			index = vertIndex;
+		}
+	}
+
+	if( index == -1 )
+	{
+		return nullptr;
+	}
+
+	return &verts[ index ];
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::UpdateInput()
 {
 	if( m_currentState != GAME_STATE_PLAY )
 	{
@@ -613,18 +639,14 @@ void Game::UpdateKeyboardInput()
 
 	InputSystem* input = g_engine->m_input;
 
+	if( input->m_cursorState.m_cursorMode == CursorMode::POINTER && input->WasKeyJustPressed( KEYCODE_LEFT_MOUSE ) )
+	{
+		m_selectedVertex = GetSelectedVertex();
+	}
+
 	if( input->WasKeyJustPressed( KEYCODE_F1 ) )
 	{
 		m_showGUI = !m_showGUI;
-
-		/*if( m_showGUI )
-		{
-			input->SetCursorMode( CursorMode::POINTER );
-		}
-		else
-		{
-			input->SetCursorMode( CursorMode::FPS );
-		}*/
 	}
 
 	if( g_engine->m_input->WasKeyJustPressed( '7' ) )
@@ -632,27 +654,6 @@ void Game::UpdateKeyboardInput()
 		AABB2 textBox = AABB2( 1.f, 770.f, 800.f, 785.f );
 		std::string text = Stringf( "Camera Orientation: %.2f, %.2f, %.2f", m_worldCamera->GetOrientation().m_rollDegrees, m_worldCamera->GetOrientation().m_pitchDegrees, m_worldCamera->GetOrientation().m_yawDegrees );
 		DebugAddScreenText( text, textBox, 15.f, Vec2( 0.f, 1.f ), 5.f );
-	}
-}
-
-//-----------------------------------------------------------------------------------------------
-void Game::UpdateControllerInput()
-{
-	XboxController const& controller = g_engine->m_input->m_controllers[ 0 ];
-
-	if( m_currentState == GAME_STATE_ATTRACT && ( controller.WasButtonJustPressed( XboxButtonID::START ) || controller.WasButtonJustPressed( XboxButtonID::A ) ) )
-	{
-		m_nextState = GAME_STATE_PLAY;
-	}
-
-	if( m_currentState == GAME_STATE_ATTRACT && controller.WasButtonJustPressed( XboxButtonID::SELECT ) )
-	{
-		g_app->m_isQuitting = true;
-	}
-
-	if( m_currentState == GAME_STATE_PLAY && controller.WasButtonJustPressed( XboxButtonID::SELECT ) )
-	{
-		m_nextState = GAME_STATE_ATTRACT;
 	}
 }
 
@@ -808,6 +809,47 @@ void Game::AddBoneNodeGUI( Bone* boneNode )
 		}
 
 		ImGui::TreePop();
+	}
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::RenderDebugInfo() const
+{
+	// UI
+	AABB2 positionBox = AABB2( 1.f, 784.f, 800.f, 799.f );
+	std::string positionText = Stringf( "Position: %.2f, %.2f, %.2f", m_player->m_position.x, m_player->m_position.y, m_player->m_position.z );
+	DebugAddScreenText( positionText, positionBox, 15.f, Vec2( 0.f, 1.f ), 0.f );
+
+	AABB2 timeBox = AABB2( 800.f, 784.f, 1599.f, 799.f );
+	float totalSeconds = static_cast<float>( Clock::GetSystemClock().GetTotalSeconds() );
+	float framesPerSecond = static_cast<float>( Clock::GetSystemClock().GetFrameCount() ) / totalSeconds;
+	float timeScale = static_cast<float>( Clock::GetSystemClock().GetTimeScale() );
+	std::string timeText = Stringf( "Time: %.2f FPS: %.1f Scale: %.2f", totalSeconds, framesPerSecond, timeScale );
+	DebugAddScreenText( timeText, timeBox, 15.f, Vec2( 1.f, 0.f ), 0.f );
+
+	Vec2 mousePos = g_engine->m_window->GetNormalizedMouseUV();
+	AABB2 mouseBox = AABB2( 1.f, 764.f, 800.f, 779.f );
+	std::string mousePosText = Stringf( "Mouse Position: U = %.2f, V = %.2f", mousePos.x, mousePos.y );
+	DebugAddScreenText( mousePosText, mouseBox, 15.f, Vec2( 0.f, 1.f ), 0.f );
+
+	if( m_selectedVertex )
+	{
+		Mat44 worldToCamera = m_worldCamera->GetWorldToCameraTransform();
+		Mat44 cameraToRender = m_worldCamera->GetCameraToRenderTransform();
+		Mat44 renderToClip = m_worldCamera->GetRenderToClipTransform();
+
+		Vec4 camPos = worldToCamera.TransformHomogeneous3D( m_selectedVertex->m_position );
+		Vec4 renderPos = cameraToRender.TransformHomogeneous3D( camPos );
+		Vec4 clipPos = renderToClip.TransformHomogeneous3D( renderPos );
+		Vec2 screenPos;
+		screenPos.x = clipPos.x / clipPos.w;
+		screenPos.y = clipPos.y / clipPos.w;
+		screenPos.x = ( screenPos.x + 1.f ) * 0.5f;
+		screenPos.y = ( screenPos.y + 1.f ) * 0.5f;
+
+		AABB2 vertBox = AABB2( 800.f, 764.f, 1600.f, 779.f );
+		std::string vertText = Stringf( "Mouse Position: U = %.2f, V = %.2f", screenPos.x, screenPos.y );
+		DebugAddScreenText( vertText, vertBox, 15.f, Vec2( 1.f, 0.f ), 0.f );
 	}
 }
 
