@@ -477,6 +477,30 @@ void Game::UpdateViewModeGUI()
 		ImGui::Text( boneString.c_str() );
 	}
 
+	//----------------------------------------------------------------------------------------------- MOVE TO POSE MODE
+	if( ImGui::CollapsingHeader( "Selection Settings", ImGuiTreeNodeFlags_DefaultOpen ) )
+	{
+		if( ImGui::RadioButton( "Select Verts", m_selectVerts ) )
+		{
+			m_selectVerts = !m_selectVerts;
+
+			if( m_selectVerts )
+			{
+				m_selectBones = !m_selectVerts;
+			}
+		}
+		if( ImGui::RadioButton( "Select Bones", m_selectBones ) )
+		{
+			m_selectBones = !m_selectBones;
+
+			if( m_selectBones )
+			{
+				m_selectVerts = !m_selectBones;
+			}
+		}
+	}
+	//-----------------------------------------------------------------------------------------------
+
 	ImGui::End();
 
 	/*if( m_showGUI )
@@ -851,86 +875,67 @@ void Game::UpdateInput()
 		io.MouseDown[ 0 ] = input->IsKeyDown( KEYCODE_LEFT_MOUSE );
 		if( !( ImGui::IsWindowHovered( ImGuiHoveredFlags_AnyWindow ) || io.WantCaptureMouse ) )
 		{
-			//----------------------------------------------------------------------------------------------- Vertex Selection
-			std::vector<int> vertIndices = GetSelectedVertsIndices();
-
-			// If vertIndices is empty, then we did not select a vertex
-			if( vertIndices.empty() )
+			if( m_selectVerts )
 			{
-				// If there are vertices currently selected, deselect them
-				if( !m_selectedVertIndicies.empty() )
+				//----------------------------------------------------------------------------------------------- Vertex Selection
+				std::vector<int> vertIndices = GetSelectedVertsIndices();
+
+				// If vertIndices is empty, then we did not select a vertex
+				if( vertIndices.empty() )
 				{
-					for( unsigned int i = 0; i < m_selectedVertIndicies.size(); i++ )
+					// If there are vertices currently selected, deselect them
+					if( !m_selectedVertIndicies.empty() )
 					{
-						m_model->m_mesh->m_wireframeVerts[ i ].m_color = Rgba8::CYAN;
+						for( unsigned int i = 0; i < m_selectedVertIndicies.size(); i++ )
+						{
+							m_model->m_mesh->m_wireframeVerts[ i ].m_color = Rgba8::CYAN;
+						}
+						m_selectedVertIndicies.clear();
+						m_selectedVerticies.clear();
 					}
-					m_selectedVertIndicies.clear();
-					m_selectedVerticies.clear();
+				}
+				// Select new vertices
+				else
+				{
+					if( !m_selectedVertIndicies.empty() )
+					{
+						for( unsigned int i = 0; i < m_selectedVertIndicies.size(); i++ )
+						{
+							int index = m_selectedVertIndicies[ i ];
+							m_model->m_mesh->m_wireframeVerts[ index ].m_color = Rgba8::CYAN;
+						}
+						m_selectedVertIndicies.clear();
+						m_selectedVerticies.clear();
+					}
+
+					for( unsigned int i = 0; i < vertIndices.size(); i++ )
+					{
+						int index = vertIndices[ i ];
+						m_model->m_mesh->m_wireframeVerts[ index ].m_color = Rgba8::ORANGE;
+						m_selectedVertIndicies.push_back( index );
+						m_selectedVerticies.push_back( &m_model->m_mesh->m_vertices[ index ] );
+					}
 				}
 			}
-			// Select new vertices
-			else
-			{
-				if( !m_selectedVertIndicies.empty() )
-				{
-					for( unsigned int i = 0; i < m_selectedVertIndicies.size(); i++ )
-					{
-						int index = m_selectedVertIndicies[ i ];
-						m_model->m_mesh->m_wireframeVerts[ index ].m_color = Rgba8::CYAN;
-					}
-					m_selectedVertIndicies.clear();
-					m_selectedVerticies.clear();
-				}
-
-				for( unsigned int i = 0; i < vertIndices.size(); i++ )
-				{
-					int index = vertIndices[ i ];
-					m_model->m_mesh->m_wireframeVerts[ index ].m_color = Rgba8::ORANGE;
-					m_selectedVertIndicies.push_back( index );
-					m_selectedVerticies.push_back( &m_model->m_mesh->m_vertices[ index ] );
-				}				
-			}
-
-			//int vertIndex = GetSelectedVertexIndex();
-			//if( vertIndices )
-			//{
-			//	// If there is a vertex currently selected, deselect it
-			//	if( m_selectedVertIndicies != -1 )
-			//	{
-			//		m_model->m_mesh->m_wireframeVerts[ m_selectedVertIndicies ].m_color = Rgba8::CYAN;
-			//		m_selectedVertIndicies = -1;
-			//		m_selectedVerticies = nullptr;
-			//	}
-			//}
-			//// Select a new vertex
-			//else
-			//{
-			//	if( m_selectedVertIndicies != -1 )
-			//	{
-			//		m_model->m_mesh->m_wireframeVerts[ m_selectedVertIndicies ].m_color = Rgba8::CYAN;
-			//	}
-
-			//	m_model->m_mesh->m_wireframeVerts[ vertIndex ].m_color = Rgba8::ORANGE;
-
-			//	m_selectedVerticies = &m_model->m_mesh->m_vertices[ vertIndex ];
-			//	m_selectedVertIndicies = vertIndex;
-			//}
 
 			//----------------------------------------------------------------------------------------------- Bone Selection
-			/*int boneIndex = GetSelectedBoneIndex();
-			if( boneIndex == -1 )
+			if( m_selectBones )
 			{
-				if( m_selectedBoneIndex != -1 )
+				int boneIndex = GetSelectedBoneIndex();
+				if( boneIndex == -1 )
 				{
-					m_selectedBoneIndex = -1;
-					m_selectedBone = nullptr;
+					if( m_selectedBoneIndex != -1 )
+					{
+						m_selectedBoneIndex = -1;
+						m_selectedBone = nullptr;
+					}
+				}
+				else
+				{
+					m_selectedBone = m_model->m_skeleton->m_boneList[ boneIndex ];
+					m_selectedBoneIndex = boneIndex;
 				}
 			}
-			else
-			{
-				m_selectedBone = m_model->m_skeleton->m_boneList[ boneIndex ];
-				m_selectedBoneIndex = boneIndex;
-			}*/
 		}
 	}
 

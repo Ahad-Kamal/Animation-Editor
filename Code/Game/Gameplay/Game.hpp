@@ -106,6 +106,8 @@ public:
 	bool m_showModel = true;
 	bool m_showBones = false;
 	bool m_drawWireframe = true;
+	bool m_selectVerts = false;
+	bool m_selectBones = true;
 
 private:
 	float m_jointRadius = 5.f;
