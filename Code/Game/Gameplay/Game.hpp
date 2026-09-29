@@ -59,7 +59,10 @@ private:
 	void UpdatePoseModeGUI();
 
 	SkinnedVertex* GetSelectedVertex();
+	int GetSelectedVertexIndex();
+
 	Bone* GetSelectedBone();
+	int GetSelectedBoneIndex();
 
 	void UpdateInput();
 
@@ -84,7 +87,9 @@ public:
 	EulerAngles m_modelRotation;
 
 	SkinnedVertex* m_selectedVertex = nullptr;
+	int			m_selectedVertIndex = -1;
 	Bone*		m_selectedBone = nullptr;
+	int			m_selectedBoneIndex = -1;
 
 	Camera*		m_worldCamera;
 	Camera*		m_screenCamera;

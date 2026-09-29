@@ -170,7 +170,7 @@ GeometryInput VertexMain( VertexInput input )
 void GeometryMain( point GeometryInput input[ 1 ], inout TriangleStream<PixelInput> gsOutput )
 {
     float4 clipPosition = input[ 0 ].clipPosition;
-    float pixelSize = 5.f;
+    float pixelSize = 8.f;
     float halfSizeX = ( pixelSize / c_windowWidth ) * clipPosition.w;
     float halfSizeY = ( pixelSize / c_windowHeight ) * clipPosition.w;
     
