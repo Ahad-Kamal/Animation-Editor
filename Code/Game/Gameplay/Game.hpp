@@ -60,6 +60,7 @@ private:
 
 	SkinnedVertex* GetSelectedVertex();
 	int GetSelectedVertexIndex();
+	std::vector<int> GetSelectedVertsIndices();
 
 	Bone* GetSelectedBone();
 	int GetSelectedBoneIndex();
@@ -86,8 +87,8 @@ public:
 	Timer*		m_modelAnimTimer = nullptr;
 	EulerAngles m_modelRotation;
 
-	SkinnedVertex* m_selectedVertex = nullptr;
-	int			m_selectedVertIndex = -1;
+	std::vector<SkinnedVertex*>	m_selectedVerticies;
+	std::vector<int>			m_selectedVertIndicies;
 	Bone*		m_selectedBone = nullptr;
 	int			m_selectedBoneIndex = -1;
 

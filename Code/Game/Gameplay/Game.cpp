@@ -78,8 +78,8 @@ void Game::Startup()
 
 	Vec2 worldCenter( WORLD_SIZE_X * 0.5f, WORLD_SIZE_Y * 0.5f );
 
- 	m_player = new Player( Vec3( 400.f, 400.f, 450.f ), EulerAngles( 220.f, 20.f, 0.f ) );
-	//m_player = new Player( Vec3( 50.f, 150.f, 50.f ), EulerAngles( 220.f, 20.f, 0.f ) );
+ 	//m_player = new Player( Vec3( 400.f, 400.f, 450.f ), EulerAngles( 220.f, 20.f, 0.f ) );
+	m_player = new Player( Vec3( 50.f, 150.f, 50.f ), EulerAngles( 220.f, 20.f, 0.f ) );
 	m_worldCamera->SetPosition( m_player->m_position );
 	m_worldCamera->SetOrientation( m_player->m_orientation );
 
@@ -678,6 +678,79 @@ int Game::GetSelectedVertexIndex()
 }
 
 //-----------------------------------------------------------------------------------------------
+std::vector<int> Game::GetSelectedVertsIndices()
+{
+	std::vector<int> selectedVerts;
+
+	if( !m_model || !m_model->m_mesh )
+	{
+		return selectedVerts;
+	}
+
+	int index = -1;
+	float smallestDist = FLT_MAX;
+
+	SkinVertexList& verts = m_model->m_mesh->m_vertices;
+	Vec2 mousePos = g_engine->m_window->GetNormalizedMouseUV();
+
+	// Get the vertex closest to the mouse position
+	for( unsigned int vertIndex = 0; vertIndex < verts.size(); vertIndex++ )
+	{
+		Mat44 worldToCamera = m_worldCamera->GetWorldToCameraTransform();
+		Mat44 cameraToRender = m_worldCamera->GetCameraToRenderTransform();
+		Mat44 renderToClip = m_worldCamera->GetRenderToClipTransform();
+
+		Vec4 camPos = worldToCamera.TransformHomogeneous3D( verts[ vertIndex ].m_position );
+		Vec4 renderPos = cameraToRender.TransformHomogeneous3D( camPos );
+		Vec4 clipPos = renderToClip.TransformHomogeneous3D( renderPos );
+		Vec2 screenPos;
+		screenPos.x = clipPos.x / clipPos.w;
+		screenPos.y = clipPos.y / clipPos.w;
+		screenPos.x = ( screenPos.x + 1.f ) * 0.5f;
+		screenPos.y = ( screenPos.y + 1.f ) * 0.5f;
+
+		float distFromMouse = GetDistanceSquared2D( mousePos, screenPos );
+		if( distFromMouse < smallestDist )
+		{
+			smallestDist = distFromMouse;
+			index = vertIndex;
+		}
+	}
+
+	if( index == -1 )
+	{
+		return selectedVerts;
+	}
+
+	Vec3 position = verts[ index ].m_position;
+	unsigned char jointIndices[ 4 ] = { verts[ index ].m_jointIndices[ 0 ], verts[ index ].m_jointIndices[ 1 ],
+										verts[ index ].m_jointIndices[ 2 ], verts[ index ].m_jointIndices[ 3 ]};
+	float jointWeights[ 3 ] = { verts[ index ].m_jointWeights[ 0 ], verts[ index ].m_jointWeights[ 1 ],
+								  verts[ index ].m_jointWeights[ 2 ] };
+
+	// Get any other vertices that share this position. NOTE: This might be a bad idea but lets see.
+	for( unsigned int vertIndex = 0; vertIndex < verts.size(); vertIndex++ )
+	{
+		SkinnedVertex* vertex = &verts[ vertIndex ];
+
+		bool positionsMatch = ( position == vertex->m_position );
+
+		bool jointIndicesMatch = ( jointIndices[ 0 ] == vertex->m_jointIndices[ 0 ] ) && ( jointIndices[ 1 ] == vertex->m_jointIndices[ 1 ] ) &&
+								 ( jointIndices[ 2 ] == vertex->m_jointIndices[ 2 ] ) && ( jointIndices[ 3 ] == vertex->m_jointIndices[ 3 ] );
+
+		bool jointWeightsMatch = ( jointWeights[ 0 ] == vertex->m_jointWeights[ 0 ] ) && ( jointWeights[ 1 ] == vertex->m_jointWeights[ 1 ] ) &&
+								 ( jointWeights[ 2 ] == vertex->m_jointWeights[ 2 ] );
+
+		if( positionsMatch && jointIndicesMatch && jointWeightsMatch )
+		{
+			selectedVerts.push_back( vertIndex );
+		}
+	}
+
+	return selectedVerts;
+}
+
+//-----------------------------------------------------------------------------------------------
 Bone* Game::GetSelectedBone()
 {
 	if( !m_model || !m_model->m_skeleton )
@@ -778,35 +851,73 @@ void Game::UpdateInput()
 		io.MouseDown[ 0 ] = input->IsKeyDown( KEYCODE_LEFT_MOUSE );
 		if( !( ImGui::IsWindowHovered( ImGuiHoveredFlags_AnyWindow ) || io.WantCaptureMouse ) )
 		{
-			//int vertIndex = GetSelectedVertexIndex();			
+			//----------------------------------------------------------------------------------------------- Vertex Selection
+			std::vector<int> vertIndices = GetSelectedVertsIndices();
 
-			//// If vertIndex == -1, then we did not select a vertex
-			//if( vertIndex == -1 )
+			// If vertIndices is empty, then we did not select a vertex
+			if( vertIndices.empty() )
+			{
+				// If there are vertices currently selected, deselect them
+				if( !m_selectedVertIndicies.empty() )
+				{
+					for( unsigned int i = 0; i < m_selectedVertIndicies.size(); i++ )
+					{
+						m_model->m_mesh->m_wireframeVerts[ i ].m_color = Rgba8::CYAN;
+					}
+					m_selectedVertIndicies.clear();
+					m_selectedVerticies.clear();
+				}
+			}
+			// Select new vertices
+			else
+			{
+				if( !m_selectedVertIndicies.empty() )
+				{
+					for( unsigned int i = 0; i < m_selectedVertIndicies.size(); i++ )
+					{
+						int index = m_selectedVertIndicies[ i ];
+						m_model->m_mesh->m_wireframeVerts[ index ].m_color = Rgba8::CYAN;
+					}
+					m_selectedVertIndicies.clear();
+					m_selectedVerticies.clear();
+				}
+
+				for( unsigned int i = 0; i < vertIndices.size(); i++ )
+				{
+					int index = vertIndices[ i ];
+					m_model->m_mesh->m_wireframeVerts[ index ].m_color = Rgba8::ORANGE;
+					m_selectedVertIndicies.push_back( index );
+					m_selectedVerticies.push_back( &m_model->m_mesh->m_vertices[ index ] );
+				}				
+			}
+
+			//int vertIndex = GetSelectedVertexIndex();
+			//if( vertIndices )
 			//{
 			//	// If there is a vertex currently selected, deselect it
-			//	if( m_selectedVertIndex != -1 )
+			//	if( m_selectedVertIndicies != -1 )
 			//	{
-			//		m_model->m_mesh->m_wireframeVerts[ m_selectedVertIndex ].m_color = Rgba8::CYAN;
-			//		m_selectedVertIndex = -1;
-			//		m_selectedVertex = nullptr;
+			//		m_model->m_mesh->m_wireframeVerts[ m_selectedVertIndicies ].m_color = Rgba8::CYAN;
+			//		m_selectedVertIndicies = -1;
+			//		m_selectedVerticies = nullptr;
 			//	}
 			//}
 			//// Select a new vertex
 			//else
 			//{
-			//	if( m_selectedVertIndex != -1 )
+			//	if( m_selectedVertIndicies != -1 )
 			//	{
-			//		m_model->m_mesh->m_wireframeVerts[ m_selectedVertIndex ].m_color = Rgba8::CYAN;
+			//		m_model->m_mesh->m_wireframeVerts[ m_selectedVertIndicies ].m_color = Rgba8::CYAN;
 			//	}
 
 			//	m_model->m_mesh->m_wireframeVerts[ vertIndex ].m_color = Rgba8::ORANGE;
 
-			//	m_selectedVertex = &m_model->m_mesh->m_vertices[ vertIndex ];
-			//	m_selectedVertIndex = vertIndex;
+			//	m_selectedVerticies = &m_model->m_mesh->m_vertices[ vertIndex ];
+			//	m_selectedVertIndicies = vertIndex;
 			//}
 
-
-			int boneIndex = GetSelectedBoneIndex();
+			//----------------------------------------------------------------------------------------------- Bone Selection
+			/*int boneIndex = GetSelectedBoneIndex();
 			if( boneIndex == -1 )
 			{
 				if( m_selectedBoneIndex != -1 )
@@ -819,7 +930,7 @@ void Game::UpdateInput()
 			{
 				m_selectedBone = m_model->m_skeleton->m_boneList[ boneIndex ];
 				m_selectedBoneIndex = boneIndex;
-			}
+			}*/
 		}
 	}
 
@@ -1011,13 +1122,13 @@ void Game::RenderDebugInfo() const
 	std::string mousePosText = Stringf( "Mouse Position: U = %.2f, V = %.2f", mousePos.x, mousePos.y );
 	DebugAddScreenText( mousePosText, mouseBox, 15.f, Vec2( 0.f, 1.f ), 0.f );
 
-	if( m_selectedVertex )
+	if( !m_selectedVerticies.empty() )
 	{
 		Mat44 worldToCamera = m_worldCamera->GetWorldToCameraTransform();
 		Mat44 cameraToRender = m_worldCamera->GetCameraToRenderTransform();
 		Mat44 renderToClip = m_worldCamera->GetRenderToClipTransform();
 
-		Vec4 camPos = worldToCamera.TransformHomogeneous3D( m_selectedVertex->m_position );
+		Vec4 camPos = worldToCamera.TransformHomogeneous3D( m_selectedVerticies[ 0 ]->m_position);
 		Vec4 renderPos = cameraToRender.TransformHomogeneous3D( camPos );
 		Vec4 clipPos = renderToClip.TransformHomogeneous3D( renderPos );
 		Vec2 screenPos;
