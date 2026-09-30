@@ -78,8 +78,8 @@ void Game::Startup()
 
 	Vec2 worldCenter( WORLD_SIZE_X * 0.5f, WORLD_SIZE_Y * 0.5f );
 
- 	//m_player = new Player( Vec3( 400.f, 400.f, 450.f ), EulerAngles( 220.f, 20.f, 0.f ) );
-	m_player = new Player( Vec3( 50.f, 150.f, 50.f ), EulerAngles( 220.f, 20.f, 0.f ) );
+ 	m_player = new Player( Vec3( 400.f, 400.f, 450.f ), EulerAngles( 220.f, 20.f, 0.f ) );
+	//m_player = new Player( Vec3( 100.f, 200.f, 75.f ), EulerAngles( 220.f, 20.f, 0.f ) );
 	m_worldCamera->SetPosition( m_player->m_position );
 	m_worldCamera->SetOrientation( m_player->m_orientation );
 
@@ -214,7 +214,9 @@ void Game::UpdateViewMode( float deltaSeconds )
 	}
 	else if( m_model && m_model->m_skeleton )
 	{
-		m_model->m_skeleton->SetToBindPose();
+		//m_model->m_skeleton->SetToBindPose();
+		m_model->m_skeleton->EvaluateBones();
+		m_model->m_skeleton->CreateJointsAndBones( m_jointRadius, m_boneRadius, m_selectedBoneIndex );
 	}
 
 	if( m_model && m_model->m_currentAnimation )
@@ -252,7 +254,7 @@ void Game::RenderViewMode() const
 		}
 
 		g_engine->m_render->BindShader( wireframeSkinShader );
-		if( m_drawWireframe )
+		if( m_showWireframe )
 		{
 			m_model->m_mesh->RenderWireframe();
 		}
@@ -276,8 +278,10 @@ void Game::UpdateViewModeGUI()
 {
 	//ImGui::ShowDemoWindow( &m_showGUI );
 
-	ImGui::SetNextWindowSize( ImVec2( 440.f, 820.f ), ImGuiCond_FirstUseEver );
+	ImGui::SetNextWindowSize( ImVec2( 440.f, 1050.f ), ImGuiCond_FirstUseEver );
 
+	ImGuiIO& io = ImGui::GetIO();
+	io.FontGlobalScale = 1.2f;
 	ImGui::Begin( "Settings", &m_showGUI );
 
 	ImGui::Text( "View Mode" );
@@ -310,6 +314,11 @@ void Game::UpdateViewModeGUI()
 			//m_model->SetAnimationByIndex( 0 );
 			//m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
 			//m_modelAnimTimer->Start();
+			if( m_model && m_model->m_skeleton )
+			{
+				m_model->m_skeleton->SetToBindPose();
+				//m_model->m_skeleton->CreateJointsAndBones( m_jointRadius, m_boneRadius, m_selectedBoneIndex );
+			}
 		}
 	}
 
@@ -368,9 +377,9 @@ void Game::UpdateViewModeGUI()
 		{
 			m_showBones = !m_showBones;
 		}
-		if( ImGui::RadioButton( "Draw Wireframe", m_drawWireframe ) )
+		if( ImGui::RadioButton( "Draw Wireframe", m_showWireframe ) )
 		{
-			m_drawWireframe = !m_drawWireframe;
+			m_showWireframe = !m_showWireframe;
 		}
 	}
 
@@ -470,13 +479,6 @@ void Game::UpdateViewModeGUI()
 		}
 	}
 
-	if( m_selectedBone )
-	{
-		ImGui::Text( "" );
-		std::string boneString = "Selected Bone: " + m_selectedBone->m_name;
-		ImGui::Text( boneString.c_str() );
-	}
-
 	//----------------------------------------------------------------------------------------------- MOVE TO POSE MODE
 	if( ImGui::CollapsingHeader( "Selection Settings", ImGuiTreeNodeFlags_DefaultOpen ) )
 	{
@@ -498,19 +500,48 @@ void Game::UpdateViewModeGUI()
 				m_selectVerts = !m_selectBones;
 			}
 		}
+
+		if( m_selectedBone )
+		{
+			ImGui::Text( "" );
+			std::string boneString = "Selected Bone: " + m_selectedBone->m_name;
+			ImGui::Text( boneString.c_str() );
+
+			EulerAngles localRotation = m_selectedBone->m_localTransform.GetEulerAngles();
+			float rotationFloats[ 3 ] = { localRotation.m_rollDegrees, localRotation.m_pitchDegrees, localRotation.m_yawDegrees };
+			if( ImGui::InputFloat3( "Bone Rotation", rotationFloats ) )
+			{
+				if( ImGui::IsItemDeactivatedAfterEdit() )
+				{
+					localRotation.m_rollDegrees = rotationFloats[ 0 ];
+					localRotation.m_pitchDegrees = rotationFloats[ 1 ];
+					localRotation.m_yawDegrees = rotationFloats[ 2 ];
+
+					Mat44 newMatrix;
+					//EulerAngles newAngles = EulerAngles( m_modelRotation.m_yawDegrees, m_modelRotation.m_pitchDegrees, m_modelRotation.m_rollDegrees );
+					Quaternion newLocalQuat = localRotation.GetAsQuaternion_IFwd_JLeft_KUp();
+					newMatrix.AppendRotation( newLocalQuat );
+
+					Vec3 iBasis = newMatrix.GetIBasis3D();
+					Vec3 jBasis = newMatrix.GetJBasis3D();
+					Vec3 kBasis = newMatrix.GetKBasis3D();
+
+					float xScale = m_selectedBone->m_localTransform.GetIBasis3D().GetLength();
+					float yScale = m_selectedBone->m_localTransform.GetJBasis3D().GetLength();
+					float zScale = m_selectedBone->m_localTransform.GetKBasis3D().GetLength();
+					Vec3 translation = m_selectedBone->m_localTransform.GetTranslation3D();
+
+					newMatrix.SetIJKT3D( iBasis, jBasis, kBasis, translation );
+					newMatrix.AppendScaleNonUniform3D( Vec3( xScale, yScale, zScale ) );
+
+					m_selectedBone->m_localTransform = newMatrix;
+				}
+			}
+		}
 	}
 	//-----------------------------------------------------------------------------------------------
 
 	ImGui::End();
-
-	/*if( m_showGUI )
-	{
-		g_engine->m_input->SetCursorMode( CursorMode::POINTER );
-	}
-	else
-	{
-		g_engine->m_input->SetCursorMode( CursorMode::FPS );
-	}*/
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -543,7 +574,7 @@ void Game::RenderPoseMode() const
 		}
 
 		g_engine->m_render->BindShader( wireframeSkinShader );
-		if( m_drawWireframe )
+		if( m_showWireframe )
 		{
 			m_model->m_mesh->RenderWireframe();
 		}
@@ -875,7 +906,7 @@ void Game::UpdateInput()
 		io.MouseDown[ 0 ] = input->IsKeyDown( KEYCODE_LEFT_MOUSE );
 		if( !( ImGui::IsWindowHovered( ImGuiHoveredFlags_AnyWindow ) || io.WantCaptureMouse ) )
 		{
-			if( m_selectVerts )
+			if( m_selectVerts && m_showWireframe )
 			{
 				//----------------------------------------------------------------------------------------------- Vertex Selection
 				std::vector<int> vertIndices = GetSelectedVertsIndices();
@@ -919,7 +950,7 @@ void Game::UpdateInput()
 			}
 
 			//----------------------------------------------------------------------------------------------- Bone Selection
-			if( m_selectBones )
+			if( m_selectBones && m_showBones )
 			{
 				int boneIndex = GetSelectedBoneIndex();
 				if( boneIndex == -1 )

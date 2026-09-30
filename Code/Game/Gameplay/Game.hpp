@@ -105,7 +105,7 @@ public:
 	bool m_showGUI = true;
 	bool m_showModel = true;
 	bool m_showBones = false;
-	bool m_drawWireframe = true;
+	bool m_showWireframe = true;
 	bool m_selectVerts = false;
 	bool m_selectBones = true;
 
