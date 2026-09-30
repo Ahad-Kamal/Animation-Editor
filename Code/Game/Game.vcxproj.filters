@@ -14,6 +14,9 @@
     <Filter Include="Shaders">
       <UniqueIdentifier>{88338344-48d3-4ece-911c-9ac697a2228d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Modes">
+      <UniqueIdentifier>{17860d54-aaae-462c-98a6-393cab305ded}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Framework\App.cpp">
@@ -43,6 +46,15 @@
     <ClCompile Include="Gameplay\imgui_demo.cpp">
       <Filter>Gameplay</Filter>
     </ClCompile>
+    <ClCompile Include="Modes\AnimMode.cpp">
+      <Filter>Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="Modes\PoseMode.cpp">
+      <Filter>Modes</Filter>
+    </ClCompile>
+    <ClCompile Include="Modes\ViewMode.cpp">
+      <Filter>Modes</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Framework\App.hpp">
@@ -71,6 +83,15 @@
     </ClInclude>
     <ClInclude Include="Framework\portable-file-dialogs.h">
       <Filter>Framework</Filter>
+    </ClInclude>
+    <ClInclude Include="Modes\AnimMode.hpp">
+      <Filter>Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="Modes\PoseMode.hpp">
+      <Filter>Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="Modes\ViewMode.hpp">
+      <Filter>Modes</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
