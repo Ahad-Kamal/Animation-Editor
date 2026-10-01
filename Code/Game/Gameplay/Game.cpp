@@ -477,7 +477,8 @@ int Game::GetSelectedBoneIndex()
 		Mat44 cameraToRender = m_worldCamera->GetCameraToRenderTransform();
 		Mat44 renderToClip = m_worldCamera->GetRenderToClipTransform();
 
-		Vec4 camPos = worldToCamera.TransformHomogeneous3D( bones[ boneIndex ]->m_globalTransform.GetTranslation4D() );
+		Vec4 worldPos = modelToWorld.TransformHomogeneous3D( bones[ boneIndex ]->m_globalTransform.GetTranslation4D() );
+		Vec4 camPos = worldToCamera.TransformHomogeneous3D( worldPos );
 		Vec4 renderPos = cameraToRender.TransformHomogeneous3D( camPos );
 		Vec4 clipPos = renderToClip.TransformHomogeneous3D( renderPos );
 		Vec2 screenPos;
