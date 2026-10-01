@@ -63,15 +63,16 @@ private:
 	void RenderPoseMode() const;
 	void UpdatePoseModeGUI();
 
-	SkinnedVertex* GetSelectedVertex();
-	int GetSelectedVertexIndex();
+	//SkinnedVertex* GetSelectedVertex();
+	//int GetSelectedVertexIndex();
 	std::vector<int> GetSelectedVertsIndices();
 
-	Bone* GetSelectedBone();
+	//Bone* GetSelectedBone();
 	int GetSelectedBoneIndex();
 
 	void LoadModel();
 	void UpdateInput();
+	void MakeSelection();
 
 	void AddCommandsToDevConsole();
 	void AddControlsToDevConsole();
