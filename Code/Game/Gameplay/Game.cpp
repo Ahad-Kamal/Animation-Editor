@@ -112,6 +112,7 @@ void Game::Update()
 		UpdatePoseMode( deltaSeconds );
 	}
 
+	m_player->Update( deltaSeconds );
 	g_engine->m_render->SetPerFrameConstants( m_debugID, m_worldCamera->GetPosition() );
 }
 
@@ -204,25 +205,7 @@ void Game::RenderAttractMode() const
 //-----------------------------------------------------------------------------------------------
 void Game::UpdateViewMode( float deltaSeconds )
 {
-	m_player->Update( deltaSeconds );
-
-	// Model
-	if( m_modelAnimTimer )
-	{
-		m_modelAnimTimer->DecrementPeriodIfElapsed();
-		m_model->EvaluateAnimAtTime( m_modelAnimTimer->GetElaspedTime() );
-	}
-	else if( m_model && m_model->m_skeleton )
-	{
-		//m_model->m_skeleton->SetToBindPose();
-		m_model->m_skeleton->EvaluateBones();
-		m_model->m_skeleton->CreateJointsAndBones( m_jointRadius, m_boneRadius, m_selectedBoneIndex );
-	}
-
-	if( m_model && m_model->m_currentAnimation )
-	{
-		m_model->m_skeleton->CreateJointsAndBones( m_jointRadius, m_boneRadius, m_selectedBoneIndex );
-	}
+	m_viewMode.Update( deltaSeconds );
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -234,41 +217,7 @@ void Game::RenderViewMode() const
 
 	m_grid->Render();
 
-	if( m_model && m_model->m_mesh )
-	{
-		Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/Skinning", VertexType::VERTEX_SKINNED );
-		Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/VertexGeo", VertexType::VERTEX_SKINNED, true );
-		//Shader* meshOnlyShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
-		//Shader* wireMeshOnlyShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
-
-		if( m_model->m_skeleton )
-		{
-			std::vector<Mat44> skinningMatrices = GetSkinningMatrices( m_model->m_skeleton );
-			SetBoneConstants( skinningMatrices );
-		}
-
-		g_engine->m_render->BindShader( skinningShader );
-		if( m_showModel )
-		{
-			m_model->m_mesh->Render();
-		}
-
-		g_engine->m_render->BindShader( wireframeSkinShader );
-		if( m_showWireframe )
-		{
-			m_model->m_mesh->RenderWireframe();
-		}
-
-		g_engine->m_render->BindDefaultShader();
-	}
-
-	if( m_model && m_showBones && m_model->m_skeleton )
-	{
-		Shader* blinnPhongShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
-		g_engine->m_render->BindShader( blinnPhongShader );
-		m_model->m_skeleton->Render();
-		g_engine->m_render->BindDefaultShader();
-	}
+	m_viewMode.Render();
 
 	g_engine->m_render->EndCamera( *m_worldCamera );
 }
@@ -277,277 +226,13 @@ void Game::RenderViewMode() const
 void Game::UpdateViewModeGUI()
 {
 	//ImGui::ShowDemoWindow( &m_showGUI );
-
-	ImGui::SetNextWindowSize( ImVec2( 440.f, 1050.f ), ImGuiCond_FirstUseEver );
-
-	ImGuiIO& io = ImGui::GetIO();
-	io.FontGlobalScale = 1.2f;
-	ImGui::Begin( "Settings", &m_showGUI );
-
-	ImGui::Text( "View Mode" );
-
-	if( ImGui::Button( "Open File" ) )
-	{
-		auto file = pfd::open_file( "Select a model", ".", { "Fbx Files (.fbx)", "*.fbx", "All Files", "*" } ).result();
-
-		if( !file.empty() )
-		{
-			delete m_modelAnimTimer;
-			m_modelAnimTimer = nullptr;
-			delete m_model;
-			m_model = nullptr;
-
-			// Fix file path
-			std::string fbxModelPath = file[ 0 ];
-			std::string relativePath = "Data\\Models\\";
-			size_t txtPos = fbxModelPath.find( relativePath );
-			if( txtPos != std::string::npos )
-			{
-				// Shorten to relative path
-				fbxModelPath.erase( 0, txtPos );
-
-				// Fix slashes
-				std::replace( fbxModelPath.begin(), fbxModelPath.end(), '\\', '/' );
-			}
-			
-			m_model = g_engine->m_render->CreateOrGetModel( fbxModelPath.c_str() );
-			//m_model->SetAnimationByIndex( 0 );
-			//m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
-			//m_modelAnimTimer->Start();
-			if( m_model && m_model->m_skeleton )
-			{
-				m_model->m_skeleton->SetToBindPose();
-				//m_model->m_skeleton->CreateJointsAndBones( m_jointRadius, m_boneRadius, m_selectedBoneIndex );
-			}
-		}
-	}
-
-	if( ImGui::Button( "Pose Mode" ) )
-	{
-		m_currentMode = Mode::POSE_MODE;
-	}
-
-	if( ImGui::CollapsingHeader( "Light Options" ) )
-	{
-		ImGui::Text( "Sunlight Direction" );
-		if( ImGui::SliderFloat( "Sun X Direction", &g_sunDirection.x, -20.f, 20.f ) )
-		{
-			SetLightConstants( g_sunDirection, g_sunColor, g_lights );
-		}
-		if( ImGui::SliderFloat( "Sun Y Direction", &g_sunDirection.y, -20.f, 20.f ) )
-		{
-			SetLightConstants( g_sunDirection, g_sunColor, g_lights );
-		}
-		if( ImGui::SliderFloat( "Sun Z Direction", &g_sunDirection.z, -20.f, 20.f ) )
-		{
-			SetLightConstants( g_sunDirection, g_sunColor, g_lights );
-		}
-
-		ImGui::Text( "Sunlight Color" );
-		float sunColor[ 4 ] = { g_sunColor.x, g_sunColor.y, g_sunColor.z, g_sunColor.w };
-		if( ImGui::ColorPicker4( "Sun Color", sunColor ) )
-		{
-			g_sunColor = Vec4( sunColor[ 0 ], sunColor[ 1 ], sunColor[ 2 ], sunColor[ 3 ] );
-			SetLightConstants( g_sunDirection, g_sunColor, g_lights );
-		}
-	}
-
-	if( ImGui::CollapsingHeader( "Shader Options" ) )
-	{
-		ImGui::Text( "Debug Shader options" );
-		if( ImGui::SliderInt( "Debug int", &m_debugID, 0, 13 ) )
-		{
-			g_engine->m_render->SetPerFrameConstants( m_debugID, m_worldCamera->GetPosition() );
-		}
-	}
-
-	if( ImGui::CollapsingHeader( "Model Options", ImGuiTreeNodeFlags_DefaultOpen ) )
-	{
-		if( m_model )
-		{
-			std::string modelNameString = "Model Name: " + m_model->GetModelName();
-			ImGui::Text( modelNameString.c_str() );
-		}
-
-		if( ImGui::RadioButton( "Show Model", m_showModel ) )
-		{
-			m_showModel = !m_showModel;
-		}
-		if( ImGui::RadioButton( "Show Bones", m_showBones ) )
-		{
-			m_showBones = !m_showBones;
-		}
-		if( ImGui::RadioButton( "Draw Wireframe", m_showWireframe ) )
-		{
-			m_showWireframe = !m_showWireframe;
-		}
-	}
-
-	if( ImGui::CollapsingHeader( "Animation Options", ImGuiTreeNodeFlags_DefaultOpen ) )
-	{
-		if( m_model )
-		{
-			ImGui::Text( "Switch Animation:" );
-			std::string animNameString = "Current Animation: " + m_model->GetCurrentAnimationName(); 
-			ImGui::Text( animNameString.c_str() );
-
-			ImGui::SameLine();
-			if( ImGui::ArrowButton( "##left", ImGuiDir_Left ) ) 
-			{ 
-				m_model->SwitchAnimation( m_model->m_animationIndex - 1 );
-
-				delete m_modelAnimTimer;
-				m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
-				m_modelAnimTimer->Start();
-			}
-			float spacing = ImGui::GetStyle().ItemInnerSpacing.x;
-			ImGui::SameLine( 0.0f, spacing );
-			if( ImGui::ArrowButton( "##right", ImGuiDir_Right ) ) 
-			{ 
-				m_model->SwitchAnimation( m_model->m_animationIndex + 1 );
-
-				delete m_modelAnimTimer;
-				m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
-				m_modelAnimTimer->Start();
-			}
-		}
-	}
-
-	if( ImGui::CollapsingHeader( "Transform Settings", ImGuiTreeNodeFlags_DefaultOpen ) )
-	{
-		if( m_model )
-		{
-			Mat44& meshMToWTransform = m_model->m_mesh->m_modelToWorldTransform;
-			Mat44& skelMToWTransform = m_model->m_skeleton->m_modelToWorldTransform;
-
-			Vec3 modelTranslation = meshMToWTransform.GetTranslation3D();
-			float translationFloats[ 3 ] = { modelTranslation.x, modelTranslation.y, modelTranslation.z };
-			if( ImGui::InputFloat3( "Translation", translationFloats ) )
-			{
-				if( ImGui::IsItemDeactivatedAfterEdit() )
-				{
-					Vec3 translation( translationFloats[ 0 ], translationFloats[ 1 ], translationFloats[ 2 ] );
-					meshMToWTransform.SetTranslation3D( translation );
-					skelMToWTransform.SetTranslation3D( translation );
-				}
-			}
-
-			float rotationFloats[ 3 ] = { m_modelRotation.m_rollDegrees, m_modelRotation.m_pitchDegrees, m_modelRotation.m_yawDegrees };
-			if( ImGui::InputFloat3( "Rotation", rotationFloats ) )
-			{
-				if( ImGui::IsItemDeactivatedAfterEdit() )
-				{
-					m_modelRotation.m_rollDegrees = rotationFloats[ 0 ];
-					m_modelRotation.m_pitchDegrees = rotationFloats[ 1 ];
-					m_modelRotation.m_yawDegrees = rotationFloats[ 2 ];
-
-					Mat44 newMatrix;
-					EulerAngles newAngles = EulerAngles( m_modelRotation.m_yawDegrees, m_modelRotation.m_pitchDegrees, m_modelRotation.m_rollDegrees );
-					newMatrix.AppendRotation( newAngles );
-
-					Vec3 iBasis = newMatrix.GetIBasis3D();
-					Vec3 jBasis = newMatrix.GetJBasis3D();
-					Vec3 kBasis = newMatrix.GetKBasis3D();
-
-					float xScale = meshMToWTransform.GetIBasis3D().GetLength();
-					float yScale = meshMToWTransform.GetJBasis3D().GetLength();
-					float zScale = meshMToWTransform.GetKBasis3D().GetLength();
-
-					meshMToWTransform.SetIJK3D( iBasis, jBasis, kBasis );
-					meshMToWTransform.AppendScaleNonUniform3D( Vec3( xScale, yScale, zScale ) );
-
-					skelMToWTransform.SetIJK3D( iBasis, jBasis, kBasis );
-					skelMToWTransform.AppendScaleNonUniform3D( Vec3( xScale, yScale, zScale ) );
-				}
-			}
-
-			float xScale = meshMToWTransform.GetIBasis3D().GetLength();
-			float yScale = meshMToWTransform.GetJBasis3D().GetLength();
-			float zScale = meshMToWTransform.GetKBasis3D().GetLength();
-			float scaleFloats[ 3 ] = { xScale, yScale, zScale };
-			if( ImGui::InputFloat3( "Scale", scaleFloats ) )
-			{
-				if( ImGui::IsItemDeactivatedAfterEdit() )
-				{
-					meshMToWTransform.AppendScaleNonUniform3D( Vec3( 1.f / xScale, 1.f / yScale, 1.f / zScale ) );
-					meshMToWTransform.AppendScaleNonUniform3D( Vec3( scaleFloats[ 0 ], scaleFloats[ 1 ], scaleFloats[ 2 ] ) );
-
-					skelMToWTransform.AppendScaleNonUniform3D( Vec3( 1.f / xScale, 1.f / yScale, 1.f / zScale ) );
-					skelMToWTransform.AppendScaleNonUniform3D( Vec3( scaleFloats[ 0 ], scaleFloats[ 1 ], scaleFloats[ 2 ] ) );
-				}
-			}
-		}
-	}
-
-	//----------------------------------------------------------------------------------------------- MOVE TO POSE MODE
-	if( ImGui::CollapsingHeader( "Selection Settings", ImGuiTreeNodeFlags_DefaultOpen ) )
-	{
-		if( ImGui::RadioButton( "Select Verts", m_selectVerts ) )
-		{
-			m_selectVerts = !m_selectVerts;
-
-			if( m_selectVerts )
-			{
-				m_selectBones = !m_selectVerts;
-			}
-		}
-		if( ImGui::RadioButton( "Select Bones", m_selectBones ) )
-		{
-			m_selectBones = !m_selectBones;
-
-			if( m_selectBones )
-			{
-				m_selectVerts = !m_selectBones;
-			}
-		}
-
-		if( m_selectedBone )
-		{
-			ImGui::Text( "" );
-			std::string boneString = "Selected Bone: " + m_selectedBone->m_name;
-			ImGui::Text( boneString.c_str() );
-
-			EulerAngles localRotation = m_selectedBone->m_localTransform.GetEulerAngles();
-			float rotationFloats[ 3 ] = { localRotation.m_rollDegrees, localRotation.m_pitchDegrees, localRotation.m_yawDegrees };
-			if( ImGui::InputFloat3( "Bone Rotation", rotationFloats ) )
-			{
-				if( ImGui::IsItemDeactivatedAfterEdit() )
-				{
-					localRotation.m_rollDegrees = rotationFloats[ 0 ];
-					localRotation.m_pitchDegrees = rotationFloats[ 1 ];
-					localRotation.m_yawDegrees = rotationFloats[ 2 ];
-
-					Mat44 newMatrix;
-					//EulerAngles newAngles = EulerAngles( m_modelRotation.m_yawDegrees, m_modelRotation.m_pitchDegrees, m_modelRotation.m_rollDegrees );
-					Quaternion newLocalQuat = localRotation.GetAsQuaternion_IFwd_JLeft_KUp();
-					newMatrix.AppendRotation( newLocalQuat );
-
-					Vec3 iBasis = newMatrix.GetIBasis3D();
-					Vec3 jBasis = newMatrix.GetJBasis3D();
-					Vec3 kBasis = newMatrix.GetKBasis3D();
-
-					float xScale = m_selectedBone->m_localTransform.GetIBasis3D().GetLength();
-					float yScale = m_selectedBone->m_localTransform.GetJBasis3D().GetLength();
-					float zScale = m_selectedBone->m_localTransform.GetKBasis3D().GetLength();
-					Vec3 translation = m_selectedBone->m_localTransform.GetTranslation3D();
-
-					newMatrix.SetIJKT3D( iBasis, jBasis, kBasis, translation );
-					newMatrix.AppendScaleNonUniform3D( Vec3( xScale, yScale, zScale ) );
-
-					m_selectedBone->m_localTransform = newMatrix;
-				}
-			}
-		}
-	}
-	//-----------------------------------------------------------------------------------------------
-
-	ImGui::End();
+	m_viewMode.UpdateGUI();
 }
 
 //-----------------------------------------------------------------------------------------------
-void Game::UpdatePoseMode( [[maybe_unused]] float deltaSeconds )
+void Game::UpdatePoseMode( float deltaSeconds )
 {
-	
+	m_poseMode.Update( deltaSeconds );
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -557,94 +242,13 @@ void Game::RenderPoseMode() const
 
 	m_grid->Render();
 
-	if( m_model && m_model->m_mesh )
-	{
-		Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/Skinning", VertexType::VERTEX_SKINNED );
-		Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/NoLightSkinning", VertexType::VERTEX_SKINNED );
-		//Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
-		//Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
-
-		std::vector<Mat44> skinningMatrices = GetSkinningMatrices( m_model->m_skeleton );
-		SetBoneConstants( skinningMatrices );
-
-		g_engine->m_render->BindShader( skinningShader );
-		if( m_showModel )
-		{
-			m_model->m_mesh->Render();
-		}
-
-		g_engine->m_render->BindShader( wireframeSkinShader );
-		if( m_showWireframe )
-		{
-			m_model->m_mesh->RenderWireframe();
-		}
-
-		g_engine->m_render->BindDefaultShader();
-	}
-
-	if( m_model && m_showBones && m_model->m_skeleton )
-	{
-		Shader* blinnPhongShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
-		g_engine->m_render->BindShader( blinnPhongShader );
-		g_engine->m_render->ChangeDepthMode( DepthMode::READ_ONLY_ALWAYS );
-		m_model->m_skeleton->Render();
-		g_engine->m_render->ChangeDepthMode( DepthMode::READ_WRITE_LESS_EQUAL );
-		g_engine->m_render->BindDefaultShader();
-	}
+	m_poseMode.Render();
 }
 
 //-----------------------------------------------------------------------------------------------
 void Game::UpdatePoseModeGUI()
 {
-	ImGui::SetNextWindowSize( ImVec2( 440.f, 820.f ), ImGuiCond_FirstUseEver );
-
-	ImGui::Begin( "Settings", &m_showGUI );
-
-	ImGui::Text( "Pose Mode" );
-
-	if( ImGui::Button( "View Mode" ) )
-	{
-		m_currentMode = Mode::VIEW_MODE;
-	}
-
-	if( ImGui::CollapsingHeader( "Light Options" ) )
-	{
-		ImGui::Text( "Sunlight Direction" );
-		if( ImGui::SliderFloat( "Sun X Direction", &g_sunDirection.x, -20.f, 20.f ) )
-		{
-			SetLightConstants( g_sunDirection, g_sunColor, g_lights );
-		}
-		if( ImGui::SliderFloat( "Sun Y Direction", &g_sunDirection.y, -20.f, 20.f ) )
-		{
-			SetLightConstants( g_sunDirection, g_sunColor, g_lights );
-		}
-		if( ImGui::SliderFloat( "Sun Z Direction", &g_sunDirection.z, -20.f, 20.f ) )
-		{
-			SetLightConstants( g_sunDirection, g_sunColor, g_lights );
-		}
-
-		ImGui::Text( "Sunlight Color" );
-		float sunColor[ 4 ] = { g_sunColor.x, g_sunColor.y, g_sunColor.z, g_sunColor.w };
-		if( ImGui::ColorPicker4( "Sun Color", sunColor ) )
-		{
-			g_sunColor = Vec4( sunColor[ 0 ], sunColor[ 1 ], sunColor[ 2 ], sunColor[ 3 ] );
-			SetLightConstants( g_sunDirection, g_sunColor, g_lights );
-		}
-	}
-
-	if( ImGui::CollapsingHeader( "Skeleton Hierarchy" ) )
-	{
-		if( m_model && m_model->m_skeleton )
-		{
-			Bone* rootBone = m_model->m_skeleton->GetRootBone();
-			if( rootBone )
-			{
-				AddBoneNodeGUI( rootBone );
-			}
-		}
-	}
-
-	ImGui::End();
+	m_poseMode.UpdateGUI();
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -888,6 +492,43 @@ int Game::GetSelectedBoneIndex()
 	}
 
 	return index;
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::LoadModel()
+{
+	auto file = pfd::open_file( "Select a model", ".", { "Fbx Files (.fbx)", "*.fbx", "All Files", "*" } ).result();
+
+	if( !file.empty() )
+	{
+		delete m_modelAnimTimer;
+		m_modelAnimTimer = nullptr;
+		delete m_model;
+		m_model = nullptr;
+
+		// Fix file path
+		std::string fbxModelPath = file[ 0 ];
+		std::string relativePath = "Data\\Models\\";
+		size_t txtPos = fbxModelPath.find( relativePath );
+		if( txtPos != std::string::npos )
+		{
+			// Shorten to relative path
+			fbxModelPath.erase( 0, txtPos );
+
+			// Fix slashes
+			std::replace( fbxModelPath.begin(), fbxModelPath.end(), '\\', '/' );
+		}
+
+		m_model = g_engine->m_render->CreateOrGetModel( fbxModelPath.c_str() );
+		//m_model->SetAnimationByIndex( 0 );
+		//m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
+		//m_modelAnimTimer->Start();
+		if( m_model && m_model->m_skeleton )
+		{
+			m_model->m_skeleton->SetToBindPose();
+			//m_model->m_skeleton->CreateJointsAndBones( m_jointRadius, m_boneRadius, m_selectedBoneIndex );
+		}
+	}
 }
 
 //-----------------------------------------------------------------------------------------------

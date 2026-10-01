@@ -1,5 +1,7 @@
 #pragma once
 #include "Game/Framework/GameCommon.hpp"
+#include "Game/Modes/ViewMode.hpp"
+#include "Game/Modes/PoseMode.hpp"
 #include "Engine/Math/RandomNumberGenerator.hpp"
 #include "Engine/Math/EulerAngles.hpp"
 #include "Engine/Core/Vertex.hpp"
@@ -37,6 +39,9 @@ extern BitmapFont* g_bitmapFont;
 //-----------------------------------------------------------------------------------------------
 class Game
 {
+	friend ViewMode;
+	friend PoseMode;
+
 public:
 	Game();
 	~Game();
@@ -65,6 +70,7 @@ private:
 	Bone* GetSelectedBone();
 	int GetSelectedBoneIndex();
 
+	void LoadModel();
 	void UpdateInput();
 
 	void AddCommandsToDevConsole();
@@ -80,6 +86,9 @@ private:
 	void FbxTesting();
 
 public:
+	ViewMode	m_viewMode;
+	PoseMode	m_poseMode;
+
 	Player*		m_player = nullptr;
 	Prop*		m_grid = nullptr;
 
