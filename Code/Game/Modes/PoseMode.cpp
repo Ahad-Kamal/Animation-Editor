@@ -71,6 +71,91 @@ void PoseMode::UpdateGUI()
 		g_game->m_currentMode = Mode::VIEW_MODE;
 	}
 
+	if( ImGui::CollapsingHeader( "Model Options", ImGuiTreeNodeFlags_DefaultOpen ) )
+	{
+		if( model )
+		{
+			std::string modelNameString = "Model Name: " + model->GetModelName();
+			ImGui::Text( modelNameString.c_str() );
+		}
+
+		if( ImGui::RadioButton( "Show Model", g_game->m_showModel ) )
+		{
+			g_game->m_showModel = !g_game->m_showModel;
+		}
+		if( ImGui::RadioButton( "Show Bones", g_game->m_showBones ) )
+		{
+			g_game->m_showBones = !g_game->m_showBones;
+		}
+		if( ImGui::RadioButton( "Draw Wireframe", g_game->m_showWireframe ) )
+		{
+			g_game->m_showWireframe = !g_game->m_showWireframe;
+		}
+	}
+
+	//----------------------------------------------------------------------------------------------- MOVE TO POSE MODE
+	if( ImGui::CollapsingHeader( "Selection Settings", ImGuiTreeNodeFlags_DefaultOpen ) )
+	{
+		if( ImGui::RadioButton( "Select Verts", g_game->m_selectVerts ) )
+		{
+			g_game->m_selectVerts = !g_game->m_selectVerts;
+
+			if( g_game->m_selectVerts )
+			{
+				g_game->m_selectBones = !g_game->m_selectVerts;
+			}
+		}
+		if( ImGui::RadioButton( "Select Bones", g_game->m_selectBones ) )
+		{
+			g_game->m_selectBones = !g_game->m_selectBones;
+
+			if( g_game->m_selectBones )
+			{
+				g_game->m_selectVerts = !g_game->m_selectBones;
+			}
+		}
+
+		Bone* selectedBone = g_game->m_selectedBone;
+		if( selectedBone )
+		{
+			ImGui::Text( "" );
+			std::string boneString = "Selected Bone: " + selectedBone->m_name;
+			ImGui::Text( boneString.c_str() );
+
+			EulerAngles localRotation = selectedBone->m_localTransform.GetEulerAngles();
+			float rotationFloats[ 3 ] = { localRotation.m_rollDegrees, localRotation.m_pitchDegrees, localRotation.m_yawDegrees };
+			if( ImGui::InputFloat3( "Bone Rotation", rotationFloats ) )
+			{
+				if( ImGui::IsItemDeactivatedAfterEdit() )
+				{
+					localRotation.m_rollDegrees = rotationFloats[ 0 ];
+					localRotation.m_pitchDegrees = rotationFloats[ 1 ];
+					localRotation.m_yawDegrees = rotationFloats[ 2 ];
+
+					Mat44 newMatrix;
+					//EulerAngles newAngles = EulerAngles( m_modelRotation.m_yawDegrees, m_modelRotation.m_pitchDegrees, m_modelRotation.m_rollDegrees );
+					Quaternion newLocalQuat = localRotation.GetAsQuaternion_IFwd_JLeft_KUp();
+					newMatrix.AppendRotation( newLocalQuat );
+
+					Vec3 iBasis = newMatrix.GetIBasis3D();
+					Vec3 jBasis = newMatrix.GetJBasis3D();
+					Vec3 kBasis = newMatrix.GetKBasis3D();
+
+					float xScale = selectedBone->m_localTransform.GetIBasis3D().GetLength();
+					float yScale = selectedBone->m_localTransform.GetJBasis3D().GetLength();
+					float zScale = selectedBone->m_localTransform.GetKBasis3D().GetLength();
+					Vec3 translation = selectedBone->m_localTransform.GetTranslation3D();
+
+					newMatrix.SetIJKT3D( iBasis, jBasis, kBasis, translation );
+					newMatrix.AppendScaleNonUniform3D( Vec3( xScale, yScale, zScale ) );
+
+					selectedBone->m_localTransform = newMatrix;
+				}
+			}
+		}
+	}
+	//-----------------------------------------------------------------------------------------------
+
 	if( ImGui::CollapsingHeader( "Skeleton Hierarchy" ) )
 	{
 		if( model && model->m_skeleton )
