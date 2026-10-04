@@ -531,6 +531,7 @@ void Game::LoadModel()
 		{
 			m_model->m_skeleton->SetToBindPose();
 			//m_model->m_skeleton->CreateJointsAndBones( m_jointRadius, m_boneRadius, m_selectedBoneIndex );
+			m_model->m_skeleton->SetAllIKTargetsToJoint();
 		}
 	}
 }
@@ -624,11 +625,13 @@ void Game::MakeSelection()
 				if( m_selectedBoneIndex != -1 )
 				{
 					m_selectedBoneIndex = -1;
+					//m_selectedBone->m_ikTarget->m_isActive = false;
 					m_selectedBone = nullptr;
 				}
 			}
 			else
 			{
+				//m_selectedBone->m_ikTarget->m_isActive = false;
 				m_selectedBone = m_model->m_skeleton->m_boneList[ boneIndex ];
 				m_selectedBoneIndex = boneIndex;
 			}

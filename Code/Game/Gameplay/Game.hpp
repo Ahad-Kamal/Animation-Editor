@@ -114,8 +114,8 @@ public:
 	int m_debugID = 0;
 	bool m_showGUI = true;
 	bool m_showModel = true;
-	bool m_showBones = false;
-	bool m_showWireframe = true;
+	bool m_showBones = true;
+	bool m_showWireframe = false;
 	bool m_selectVerts = false;
 	bool m_selectBones = true;
 

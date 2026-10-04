@@ -14,7 +14,7 @@ void PoseMode::Update( [[maybe_unused]] float deltaSeconds )
 	{
 		//m_model->m_skeleton->SetToBindPose();
 		model->m_skeleton->EvaluateBones();
-		model->m_skeleton->CreateJointsAndBones( g_game->m_jointRadius, g_game->m_boneRadius, g_game->m_selectedBoneIndex );
+		model->m_skeleton->CreateJointsAndBones( g_game->m_jointRadius, g_game->m_boneRadius, g_game->m_selectedBoneIndex, m_showIK );
 	}
 }
 
@@ -93,7 +93,6 @@ void PoseMode::UpdateGUI()
 		}
 	}
 
-	//----------------------------------------------------------------------------------------------- MOVE TO POSE MODE
 	if( ImGui::CollapsingHeader( "Selection Settings", ImGuiTreeNodeFlags_DefaultOpen ) )
 	{
 		if( ImGui::RadioButton( "Select Verts", g_game->m_selectVerts ) )
@@ -115,6 +114,7 @@ void PoseMode::UpdateGUI()
 			}
 		}
 
+		Skeleton* skeleton = model->m_skeleton;
 		Bone* selectedBone = g_game->m_selectedBone;
 		if( selectedBone )
 		{
@@ -124,7 +124,10 @@ void PoseMode::UpdateGUI()
 
 			EulerAngles localRotation = selectedBone->m_localTransform.GetEulerAngles();
 			float rotationFloats[ 3 ] = { localRotation.m_rollDegrees, localRotation.m_pitchDegrees, localRotation.m_yawDegrees };
-			if( ImGui::InputFloat3( "Bone Rotation", rotationFloats ) )
+
+			ImGui::Text( "Bone Rotation:" );
+			ImGui::SameLine();
+			if( ImGui::InputFloat3( "##BoneRotation", rotationFloats ) )
 			{
 				if( ImGui::IsItemDeactivatedAfterEdit() )
 				{
@@ -152,9 +155,37 @@ void PoseMode::UpdateGUI()
 					selectedBone->m_localTransform = newMatrix;
 				}
 			}
+
+			if( ImGui::RadioButton( "Show IK Target", m_showIK ) )
+			{
+				m_showIK = !m_showIK;
+			}
+
+			if( ImGui::InputInt( "Chain Length", &selectedBone->m_ikTarget->m_chainLength ) )
+			{
+				
+			}
+
+			if( m_showIK )
+			{
+				Vec3* ikTargetPos = &selectedBone->m_ikTarget->m_position;
+				float ikTargetFloats[ 3 ] = { ikTargetPos->x, ikTargetPos->y, ikTargetPos->z };
+				if( ImGui::InputFloat3( "##Target", ikTargetFloats ) )
+				{
+					if( ImGui::IsItemDeactivatedAfterEdit() )
+					{
+						Vec3 newTargetPos = Vec3( ikTargetFloats[ 0 ], ikTargetFloats[ 1 ], ikTargetFloats[ 2 ] );
+						*ikTargetPos = newTargetPos;
+					}
+				}
+
+				if( ImGui::Button( "Solve" ) )
+				{
+					selectedBone->m_ikTarget->Solve( skeleton );
+				}
+			}
 		}
 	}
-	//-----------------------------------------------------------------------------------------------
 
 	if( ImGui::CollapsingHeader( "Skeleton Hierarchy" ) )
 	{
