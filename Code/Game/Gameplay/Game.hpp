@@ -32,6 +32,20 @@ class Bone;
 struct SkinnedVertex;
 
 //-----------------------------------------------------------------------------------------------
+struct Pose
+{
+public:
+	Pose() = default;
+	Pose( Keyframe keyframe, std::string name )
+		: m_keyframe( keyframe )
+		, m_poseName( name ) {}
+
+public:
+	Keyframe m_keyframe;
+	std::string m_poseName;
+};
+
+//-----------------------------------------------------------------------------------------------
 extern Game* g_game;
 extern RandomNumberGenerator* g_rng;
 extern BitmapFont* g_bitmapFont;
@@ -87,6 +101,7 @@ private:
 	void FbxTesting();
 
 public:
+	
 	ViewMode	m_viewMode;
 	PoseMode	m_poseMode;
 
@@ -101,6 +116,8 @@ public:
 	std::vector<int>			m_selectedVertIndicies;
 	Bone*		m_selectedBone = nullptr;
 	int			m_selectedBoneIndex = -1;
+
+	std::vector<Pose> m_savedPoses; 
 
 	Camera*		m_worldCamera;
 	Camera*		m_screenCamera;

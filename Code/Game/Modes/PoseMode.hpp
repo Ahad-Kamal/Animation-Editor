@@ -1,4 +1,5 @@
 #pragma once
+#include "Engine/3DAnimation/Animation.hpp"
 
 
 //-----------------------------------------------------------------------------------------------
@@ -11,6 +12,8 @@ public:
 	void Update( float deltaSeconds );
 	void Render() const;
 	void UpdateGUI();
+
+	void SavePose( std::string poseName );
 
 public:
 	bool m_showIK = true;

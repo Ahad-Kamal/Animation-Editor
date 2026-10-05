@@ -66,11 +66,14 @@ void PoseMode::UpdateGUI()
 	ImGui::Begin( "Settings", &g_game->m_showGUI );
 	ImGui::Text( "Pose Mode" );
 
+	//---------------------------------------
 	if( ImGui::Button( "View Mode" ) )
 	{
 		g_game->m_currentMode = Mode::VIEW_MODE;
 	}
+	ImGui::Text( "" );
 
+	//---------------------------------------
 	if( ImGui::CollapsingHeader( "Model Options", ImGuiTreeNodeFlags_DefaultOpen ) )
 	{
 		if( model )
@@ -79,22 +82,27 @@ void PoseMode::UpdateGUI()
 			ImGui::Text( modelNameString.c_str() );
 		}
 
+		//---------------------------------------
 		if( ImGui::RadioButton( "Show Model", g_game->m_showModel ) )
 		{
 			g_game->m_showModel = !g_game->m_showModel;
 		}
+		//---------------------------------------
 		if( ImGui::RadioButton( "Show Bones", g_game->m_showBones ) )
 		{
 			g_game->m_showBones = !g_game->m_showBones;
 		}
+		//---------------------------------------
 		if( ImGui::RadioButton( "Draw Wireframe", g_game->m_showWireframe ) )
 		{
 			g_game->m_showWireframe = !g_game->m_showWireframe;
 		}
 	}
 
+	//---------------------------------------
 	if( ImGui::CollapsingHeader( "Selection Settings", ImGuiTreeNodeFlags_DefaultOpen ) )
 	{
+		//---------------------------------------
 		if( ImGui::RadioButton( "Select Verts", g_game->m_selectVerts ) )
 		{
 			g_game->m_selectVerts = !g_game->m_selectVerts;
@@ -104,6 +112,7 @@ void PoseMode::UpdateGUI()
 				g_game->m_selectBones = !g_game->m_selectVerts;
 			}
 		}
+		//---------------------------------------
 		if( ImGui::RadioButton( "Select Bones", g_game->m_selectBones ) )
 		{
 			g_game->m_selectBones = !g_game->m_selectBones;
@@ -114,7 +123,12 @@ void PoseMode::UpdateGUI()
 			}
 		}
 
-		Skeleton* skeleton = model->m_skeleton;
+		Skeleton* skeleton = nullptr;
+		if( model )
+		{
+			skeleton = model->m_skeleton;
+		}
+
 		Bone* selectedBone = g_game->m_selectedBone;
 		if( selectedBone )
 		{
@@ -127,8 +141,10 @@ void PoseMode::UpdateGUI()
 
 			ImGui::Text( "Bone Rotation:" );
 			ImGui::SameLine();
+			//---------------------------------------
 			if( ImGui::InputFloat3( "##BoneRotation", rotationFloats ) )
 			{
+				//---------------------------------------
 				if( ImGui::IsItemDeactivatedAfterEdit() )
 				{
 					localRotation.m_rollDegrees = rotationFloats[ 0 ];
@@ -136,7 +152,6 @@ void PoseMode::UpdateGUI()
 					localRotation.m_yawDegrees = rotationFloats[ 2 ];
 
 					Mat44 newMatrix;
-					//EulerAngles newAngles = EulerAngles( m_modelRotation.m_yawDegrees, m_modelRotation.m_pitchDegrees, m_modelRotation.m_rollDegrees );
 					Quaternion newLocalQuat = localRotation.GetAsQuaternion_IFwd_JLeft_KUp();
 					newMatrix.AppendRotation( newLocalQuat );
 
@@ -156,11 +171,13 @@ void PoseMode::UpdateGUI()
 				}
 			}
 
+			//---------------------------------------
 			if( ImGui::RadioButton( "Show IK Target", m_showIK ) )
 			{
 				m_showIK = !m_showIK;
 			}
 
+			//---------------------------------------
 			if( ImGui::InputInt( "Chain Length", &selectedBone->m_ikTarget->m_chainLength ) )
 			{
 				
@@ -170,8 +187,10 @@ void PoseMode::UpdateGUI()
 			{
 				Vec3* ikTargetPos = &selectedBone->m_ikTarget->m_position;
 				float ikTargetFloats[ 3 ] = { ikTargetPos->x, ikTargetPos->y, ikTargetPos->z };
+				//---------------------------------------
 				if( ImGui::InputFloat3( "##Target", ikTargetFloats ) )
 				{
+					//---------------------------------------
 					if( ImGui::IsItemDeactivatedAfterEdit() )
 					{
 						Vec3 newTargetPos = Vec3( ikTargetFloats[ 0 ], ikTargetFloats[ 1 ], ikTargetFloats[ 2 ] );
@@ -179,6 +198,7 @@ void PoseMode::UpdateGUI()
 					}
 				}
 
+				//---------------------------------------
 				if( ImGui::Button( "Solve" ) )
 				{
 					selectedBone->m_ikTarget->Solve( skeleton );
@@ -187,6 +207,17 @@ void PoseMode::UpdateGUI()
 		}
 	}
 
+	ImGui::Text( "" );
+	static std::string poseName = "";
+	ImGui::InputText( "Pose Name", poseName.data(), IM_ARRAYSIZE( poseName.data() ) );
+	//---------------------------------------
+	if( ImGui::Button( "Save Pose" ) )
+	{
+		SavePose( poseName );
+	}
+	ImGui::Text( "" );
+
+	//---------------------------------------
 	if( ImGui::CollapsingHeader( "Skeleton Hierarchy" ) )
 	{
 		if( model && model->m_skeleton )
@@ -200,4 +231,17 @@ void PoseMode::UpdateGUI()
 	}
 
 	ImGui::End();
+}
+
+//-----------------------------------------------------------------------------------------------
+void PoseMode::SavePose( std::string poseName )
+{
+	if( !g_game->m_model || !g_game->m_model->m_skeleton )
+	{
+		return;
+	}
+
+	Keyframe keyframe = CreateKeyframeFromPose( g_game->m_model->m_skeleton );
+	Pose pose = Pose( keyframe, poseName );
+	g_game->m_savedPoses.push_back( pose );
 }

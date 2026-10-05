@@ -510,6 +510,8 @@ void Game::LoadModel()
 		delete m_model;
 		m_model = nullptr;
 
+		m_savedPoses.clear();
+
 		// Fix file path
 		std::string fbxModelPath = file[ 0 ];
 		std::string relativePath = "Data\\Models\\";
