@@ -111,6 +111,12 @@ void Game::Update()
 		if( m_showGUI ) { UpdatePoseModeGUI(); }
 		UpdatePoseMode( deltaSeconds );
 	}
+	else if( m_currentMode == Mode::ANIM_MODE )
+	{
+		if( m_showGUI ) { UpdateAnimModeGUI(); }
+		UpdateAnimMode( deltaSeconds );
+
+	}
 
 	m_player->Update( deltaSeconds );
 	g_engine->m_render->SetPerFrameConstants( m_debugID, m_worldCamera->GetPosition() );
@@ -132,6 +138,10 @@ void Game::Render() const
 	else if( m_currentMode == Mode::POSE_MODE )
 	{
 		RenderPoseMode();
+	}
+	else if( m_currentMode == Mode::ANIM_MODE )
+	{
+		RenderAnimMode();
 	}
 
 	m_player->Render();
@@ -249,6 +259,28 @@ void Game::RenderPoseMode() const
 void Game::UpdatePoseModeGUI()
 {
 	m_poseMode.UpdateGUI();
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::UpdateAnimMode( float deltaSeconds )
+{
+	m_animMode.Update( deltaSeconds );
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::RenderAnimMode() const
+{
+	g_engine->m_render->BindTexture( nullptr );
+
+	m_grid->Render();
+
+	m_animMode.Render();
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::UpdateAnimModeGUI()
+{
+	m_animMode.UpdateGUI();
 }
 
 //-----------------------------------------------------------------------------------------------

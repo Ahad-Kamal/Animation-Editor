@@ -71,6 +71,10 @@ void PoseMode::UpdateGUI()
 	{
 		g_game->m_currentMode = Mode::VIEW_MODE;
 	}
+	if( ImGui::Button( "Anim Mode" ) )
+	{
+		g_game->m_currentMode = Mode::ANIM_MODE;
+	}
 	ImGui::Text( "" );
 
 	//---------------------------------------

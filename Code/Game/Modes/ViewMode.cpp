@@ -13,28 +13,12 @@ void ViewMode::Update( [[maybe_unused]] float deltaSeconds )
 	Model* model = g_game->m_model;
 	Timer* modelAnimTimer = g_game->m_modelAnimTimer;
 
-	// Model
-	//----------------------------------------------------------------------------------------------- MOVE TO ANIM MODE
-	if( modelAnimTimer )
-	{
-		modelAnimTimer->DecrementPeriodIfElapsed();
-		model->EvaluateAnimAtTime( modelAnimTimer->GetElaspedTime() );
-	}
-	//-----------------------------------------------------------------------------------------------
-	
 	if( model && model->m_skeleton )
 	{
 		//m_model->m_skeleton->SetToBindPose();
 		model->m_skeleton->EvaluateBones();
 		model->m_skeleton->CreateJointsAndBones( g_game->m_jointRadius, g_game->m_boneRadius, g_game->m_selectedBoneIndex );
 	}
-
-	//----------------------------------------------------------------------------------------------- MOVE TO ANIM MODE
-	if( model && model->m_currentAnimation )
-	{
-		model->m_skeleton->CreateJointsAndBones( g_game->m_jointRadius, g_game->m_boneRadius, g_game->m_selectedBoneIndex );
-	}
-	//-----------------------------------------------------------------------------------------------
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -168,41 +152,6 @@ void ViewMode::UpdateGUI()
 			g_game->m_showWireframe = !g_game->m_showWireframe;
 		}
 	}
-
-	//----------------------------------------------------------------------------------------------- MOVE TO ANIM MODE
-	if( ImGui::CollapsingHeader( "Animation Options", ImGuiTreeNodeFlags_DefaultOpen ) )
-	{
-		if( model )
-		{
-			ImGui::Text( "Switch Animation:" );
-			std::string animNameString = "Current Animation: " + model->GetCurrentAnimationName();
-			ImGui::Text( animNameString.c_str() );
-			ImGui::SameLine();
-
-			//---------------------------------------
-			if( ImGui::ArrowButton( "##left", ImGuiDir_Left ) )
-			{
-				model->SwitchAnimation( model->m_animationIndex - 1 );
-
-				delete g_game->m_modelAnimTimer;
-				g_game->m_modelAnimTimer = new Timer( model->GetCurrentAnimPeriod(), g_game->m_gameClock );
-				g_game->m_modelAnimTimer->Start();
-			}
-			float spacing = ImGui::GetStyle().ItemInnerSpacing.x;
-			ImGui::SameLine( 0.0f, spacing );
-
-			//---------------------------------------
-			if( ImGui::ArrowButton( "##right", ImGuiDir_Right ) )
-			{
-				model->SwitchAnimation( model->m_animationIndex + 1 );
-
-				delete g_game->m_modelAnimTimer;
-				g_game->m_modelAnimTimer = new Timer( model->GetCurrentAnimPeriod(), g_game->m_gameClock );
-				g_game->m_modelAnimTimer->Start();
-			}
-		}
-	}
-	//-----------------------------------------------------------------------------------------------
 
 	//---------------------------------------
 	if( ImGui::CollapsingHeader( "Transform Settings", ImGuiTreeNodeFlags_DefaultOpen ) )

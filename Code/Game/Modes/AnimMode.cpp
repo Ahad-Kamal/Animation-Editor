@@ -1,0 +1,121 @@
+#include "Game/Modes/AnimMode.hpp"
+#include "Game/Gameplay/Game.hpp"
+#include "Engine/Core/Engine.hpp"
+#include "Engine/Core/Timer.hpp"
+#include "Engine/3DAnimation/Model.hpp"
+#include "ThirdParty/DearImGui/imgui.h"
+
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::Update( [[maybe_unused]] float deltaSeconds )
+{
+	Model* model = g_game->m_model;
+	Timer* modelAnimTimer = g_game->m_modelAnimTimer;
+
+	if( modelAnimTimer )
+	{
+		modelAnimTimer->DecrementPeriodIfElapsed();
+		model->EvaluateAnimAtTime( modelAnimTimer->GetElaspedTime() );
+	}
+
+	if( model && model->m_skeleton )
+	{
+		model->m_skeleton->EvaluateBones();
+		model->m_skeleton->CreateJointsAndBones( g_game->m_jointRadius, g_game->m_boneRadius, g_game->m_selectedBoneIndex );
+	}
+
+	if( model && model->m_currentAnimation )
+	{
+		model->m_skeleton->CreateJointsAndBones( g_game->m_jointRadius, g_game->m_boneRadius, g_game->m_selectedBoneIndex );
+	}
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::Render() const
+{
+	Model* model = g_game->m_model;
+
+	if( model && model->m_mesh )
+	{
+		Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/Skinning", VertexType::VERTEX_SKINNED );
+		Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/NoLightSkinning", VertexType::VERTEX_SKINNED );
+
+		std::vector<Mat44> skinningMatrices = GetSkinningMatrices( model->m_skeleton );
+		SetBoneConstants( skinningMatrices );
+
+		g_engine->m_render->BindShader( skinningShader );
+		if( g_game->m_showModel )
+		{
+			model->m_mesh->Render();
+		}
+
+		g_engine->m_render->BindShader( wireframeSkinShader );
+		if( g_game->m_showWireframe )
+		{
+			model->m_mesh->RenderWireframe();
+		}
+
+		g_engine->m_render->BindDefaultShader();
+	}
+
+	if( model && g_game->m_showBones && model->m_skeleton )
+	{
+		Shader* blinnPhongShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
+		g_engine->m_render->BindShader( blinnPhongShader );
+		model->m_skeleton->Render();
+		g_engine->m_render->BindDefaultShader();
+	}
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::UpdateGUI()
+{
+	Model* model = g_game->m_model;
+
+	ImGui::SetNextWindowSize( ImVec2( 440.f, 820.f ), ImGuiCond_FirstUseEver );
+	ImGui::Begin( "Settings", &g_game->m_showGUI );
+	ImGui::Text( "Anim Mode" );
+
+	//---------------------------------------
+	if( ImGui::Button( "Pose Mode" ) )
+	{
+		g_game->m_currentMode = Mode::POSE_MODE;
+	}
+	ImGui::Text( "" );
+
+	//---------------------------------------
+	if( ImGui::CollapsingHeader( "Animation Options", ImGuiTreeNodeFlags_DefaultOpen ) )
+	{
+		if( model )
+		{
+			ImGui::Text( "Switch Animation:" );
+			std::string animNameString = "Current Animation: " + model->GetCurrentAnimationName();
+			ImGui::Text( animNameString.c_str() );
+			ImGui::SameLine();
+
+			//---------------------------------------
+			if( ImGui::ArrowButton( "##left", ImGuiDir_Left ) )
+			{
+				model->SwitchAnimation( model->m_animationIndex - 1 );
+
+				delete g_game->m_modelAnimTimer;
+				g_game->m_modelAnimTimer = new Timer( model->GetCurrentAnimPeriod(), g_game->m_gameClock );
+				g_game->m_modelAnimTimer->Start();
+			}
+			float spacing = ImGui::GetStyle().ItemInnerSpacing.x;
+			ImGui::SameLine( 0.0f, spacing );
+
+			//---------------------------------------
+			if( ImGui::ArrowButton( "##right", ImGuiDir_Right ) )
+			{
+				model->SwitchAnimation( model->m_animationIndex + 1 );
+
+				delete g_game->m_modelAnimTimer;
+				g_game->m_modelAnimTimer = new Timer( model->GetCurrentAnimPeriod(), g_game->m_gameClock );
+				g_game->m_modelAnimTimer->Start();
+			}
+		}
+	}
+
+	ImGui::End();
+}

@@ -2,6 +2,7 @@
 #include "Game/Framework/GameCommon.hpp"
 #include "Game/Modes/ViewMode.hpp"
 #include "Game/Modes/PoseMode.hpp"
+#include "Game/Modes/AnimMode.hpp"
 #include "Engine/Math/RandomNumberGenerator.hpp"
 #include "Engine/Math/EulerAngles.hpp"
 #include "Engine/Core/Vertex.hpp"
@@ -13,7 +14,8 @@ enum class Mode
 {
 	VIEW_MODE,
 	POSE_MODE,
-	EDIT_MODE
+	ANIM_MODE,
+	NUM_MODES
 };
 
 //-----------------------------------------------------------------------------------------------
@@ -55,6 +57,7 @@ class Game
 {
 	friend ViewMode;
 	friend PoseMode;
+	friend AnimMode;
 
 public:
 	Game();
@@ -76,6 +79,10 @@ private:
 	void UpdatePoseMode( float deltaSeconds );
 	void RenderPoseMode() const;
 	void UpdatePoseModeGUI();
+
+	void UpdateAnimMode( float deltaSeconds );
+	void RenderAnimMode() const;
+	void UpdateAnimModeGUI();
 
 	//SkinnedVertex* GetSelectedVertex();
 	//int GetSelectedVertexIndex();
@@ -104,6 +111,7 @@ public:
 	
 	ViewMode	m_viewMode;
 	PoseMode	m_poseMode;
+	AnimMode	m_animMode;
 
 	Player*		m_player = nullptr;
 	Prop*		m_grid = nullptr;
