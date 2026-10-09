@@ -11,7 +11,6 @@
 void ViewMode::Update( [[maybe_unused]] float deltaSeconds )
 {
 	Model* model = g_game->m_model;
-	Timer* modelAnimTimer = g_game->m_modelAnimTimer;
 
 	if( model && model->m_skeleton )
 	{

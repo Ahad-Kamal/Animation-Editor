@@ -71,6 +71,7 @@ void AnimMode::Render() const
 void AnimMode::UpdateGUI()
 {
 	Model* model = g_game->m_model;
+	Timer* modelAnimTimer = g_game->m_modelAnimTimer;
 
 	ImGui::SetNextWindowSize( ImVec2( 440.f, 820.f ), ImGuiCond_FirstUseEver );
 	ImGui::Begin( "Settings", &g_game->m_showGUI );
@@ -113,6 +114,29 @@ void AnimMode::UpdateGUI()
 				delete g_game->m_modelAnimTimer;
 				g_game->m_modelAnimTimer = new Timer( model->GetCurrentAnimPeriod(), g_game->m_gameClock );
 				g_game->m_modelAnimTimer->Start();
+			}
+		}
+
+		if( !m_isAnimPaused )
+		{
+			if( ImGui::Button( "Pause" ) )
+			{
+				m_isAnimPaused = true;
+				if( modelAnimTimer && model )
+				{
+					modelAnimTimer->Pause();
+				}
+			}
+		}
+		else
+		{
+			if( ImGui::Button( "Unpause" ) )
+			{
+				m_isAnimPaused = false;
+				if( modelAnimTimer && model )
+				{
+					modelAnimTimer->Unpause();
+				}
 			}
 		}
 	}
