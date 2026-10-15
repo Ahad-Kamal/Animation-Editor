@@ -12,6 +12,11 @@ void PoseMode::Update( [[maybe_unused]] float deltaSeconds )
 
 	if( model && model->m_skeleton )
 	{
+		if( m_toggleIK && g_game->m_selectedBone )
+		{
+			g_game->m_selectedBone->m_ikTarget->Solve( model->m_skeleton );
+		}
+
 		//m_model->m_skeleton->SetToBindPose();
 		model->m_skeleton->EvaluateBones();
 		model->m_skeleton->CreateJointsAndBones( g_game->m_jointRadius, g_game->m_boneRadius, g_game->m_selectedBoneIndex, m_showIK );
@@ -114,6 +119,7 @@ void PoseMode::UpdateGUI()
 			if( g_game->m_selectVerts )
 			{
 				g_game->m_selectBones = !g_game->m_selectVerts;
+				m_toggleIK = false;
 			}
 		}
 		//---------------------------------------
@@ -124,6 +130,10 @@ void PoseMode::UpdateGUI()
 			if( g_game->m_selectBones )
 			{
 				g_game->m_selectVerts = !g_game->m_selectBones;
+			}
+			else
+			{
+				m_toggleIK = false;
 			}
 		}
 
@@ -183,8 +193,7 @@ void PoseMode::UpdateGUI()
 
 			//---------------------------------------
 			if( ImGui::InputInt( "Chain Length", &selectedBone->m_ikTarget->m_chainLength ) )
-			{
-				
+			{				
 			}
 
 			if( m_showIK )
@@ -206,6 +215,11 @@ void PoseMode::UpdateGUI()
 				if( ImGui::Button( "Solve" ) )
 				{
 					selectedBone->m_ikTarget->Solve( skeleton );
+				}
+
+				if( ImGui::RadioButton( "Toggle IK", m_toggleIK ) )
+				{
+					m_toggleIK = !m_toggleIK;
 				}
 			}
 		}

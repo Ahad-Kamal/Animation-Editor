@@ -17,4 +17,5 @@ public:
 
 public:
 	bool m_showIK = true;
+	bool m_toggleIK = false;
 };

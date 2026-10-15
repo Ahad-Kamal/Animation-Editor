@@ -669,6 +669,7 @@ void Game::MakeSelection()
 				m_selectedBone = m_model->m_skeleton->m_boneList[ boneIndex ];
 				m_selectedBoneIndex = boneIndex;
 			}
+			m_poseMode.m_toggleIK = false;
 		}
 	}
 }
