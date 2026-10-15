@@ -1,5 +1,6 @@
 #pragma once
 #include "Engine/3DAnimation/Animation.hpp"
+#include "Engine/Core/VertexUtils.hpp"
 
 
 //-----------------------------------------------------------------------------------------------
@@ -18,4 +19,6 @@ public:
 public:
 	bool m_showIK = true;
 	bool m_toggleIK = false;
+
+	VertexList m_debugVerts;
 };

@@ -9,12 +9,23 @@
 void PoseMode::Update( [[maybe_unused]] float deltaSeconds )
 {
 	Model* model = g_game->m_model;
+	m_debugVerts.clear();
 
 	if( model && model->m_skeleton )
 	{
-		if( m_toggleIK && g_game->m_selectedBone )
+		Bone* selectedBone = g_game->m_selectedBone;
+
+		if( selectedBone )
 		{
-			g_game->m_selectedBone->m_ikTarget->Solve( model->m_skeleton );
+			if( m_toggleIK )
+			{
+				g_game->m_selectedBone->m_ikTarget->Solve( model->m_skeleton );
+			}
+
+			Vec3 boneBindFwd = selectedBone->m_bindPose.GetIBasis3D().GetNormalized();
+			Vec3 arrowStart = selectedBone->m_globalTransform.GetTranslation3D();
+			Vec3 arrowEnd = arrowStart + ( boneBindFwd * 50.f );
+			AddVertsForArrow3D( m_debugVerts, arrowStart, arrowEnd, g_game->m_boneRadius, 16, Rgba8::RED );
 		}
 
 		//m_model->m_skeleton->SetToBindPose();
@@ -60,6 +71,8 @@ void PoseMode::Render() const
 		g_engine->m_render->ChangeDepthMode( DepthMode::READ_WRITE_LESS_EQUAL );
 		g_engine->m_render->BindDefaultShader();
 	}
+
+	g_engine->m_render->DrawVertexArray( m_debugVerts );
 }
 
 //-----------------------------------------------------------------------------------------------
