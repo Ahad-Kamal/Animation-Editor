@@ -84,6 +84,7 @@ void Game::Startup()
 	m_worldCamera->SetOrientation( m_player->m_orientation );
 
 	AddDebugObjects();
+	DebugLoadModel( "Data/Models/AnimatedWoman.fbx", Vec3( 130.f, 520.f, 300.f ), Mode::POSE_MODE );
 	//FbxTesting();
 }
 
@@ -568,6 +569,20 @@ void Game::LoadModel()
 			m_model->m_skeleton->SetAllIKTargetsToJoint();
 		}
 	}
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::DebugLoadModel( std::string const& filePath, Vec3 const& camPosition, Mode mode )
+{
+	m_model = g_engine->m_render->CreateOrGetModel( filePath.c_str() );
+	if( m_model && m_model->m_skeleton )
+	{
+		m_model->m_skeleton->SetToBindPose();
+		m_model->m_skeleton->SetAllIKTargetsToJoint();
+	}
+
+	m_player->m_position = camPosition;
+	m_currentMode = mode;
 }
 
 //-----------------------------------------------------------------------------------------------

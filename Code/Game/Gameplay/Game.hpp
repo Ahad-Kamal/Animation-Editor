@@ -92,6 +92,7 @@ private:
 	int GetSelectedBoneIndex();
 
 	void LoadModel();
+	void DebugLoadModel( std::string const& filePath, Vec3 const& camPosition, Mode mode );
 	void UpdateInput();
 	void MakeSelection();
 
