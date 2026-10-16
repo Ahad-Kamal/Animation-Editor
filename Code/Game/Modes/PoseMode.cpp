@@ -22,10 +22,16 @@ void PoseMode::Update( [[maybe_unused]] float deltaSeconds )
 				g_game->m_selectedBone->m_ikTarget->Solve( model->m_skeleton );
 			}
 
-			Vec3 boneBindFwd = selectedBone->m_bindPose.GetIBasis3D().GetNormalized();
-			Vec3 arrowStart = selectedBone->m_globalTransform.GetTranslation3D();
-			Vec3 arrowEnd = arrowStart + ( boneBindFwd * 50.f );
-			AddVertsForArrow3D( m_debugVerts, arrowStart, arrowEnd, g_game->m_boneRadius, 16, Rgba8::RED );
+			Bone* parentBone = selectedBone->m_parentBone;
+			if( parentBone )
+			{
+				//Vec3 boneFwd = ( selectedBone->m_globalTransform.GetTranslation3D() - parentBone->m_globalTransform.GetTranslation3D() ).GetNormalized();
+				Vec3 boneFwd = selectedBone->m_ikTarget->m_storedFwd;
+				Vec3 arrowStart = parentBone->m_globalTransform.GetTranslation3D();
+				Vec3 arrowEnd = arrowStart + ( boneFwd * 30.f );
+
+				AddVertsForArrow3D( m_debugVerts, arrowStart, arrowEnd, g_game->m_boneRadius, 16, Rgba8::RED );
+			}
 		}
 
 		//m_model->m_skeleton->SetToBindPose();
@@ -72,7 +78,9 @@ void PoseMode::Render() const
 		g_engine->m_render->BindDefaultShader();
 	}
 
-	g_engine->m_render->DrawVertexArray( m_debugVerts );
+	//g_engine->m_render->ChangeDepthMode( DepthMode::READ_ONLY_ALWAYS );
+	//g_engine->m_render->DrawVertexArray( m_debugVerts );
+	//g_engine->m_render->ChangeDepthMode( DepthMode::READ_WRITE_LESS_EQUAL );
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -214,13 +222,25 @@ void PoseMode::UpdateGUI()
 				Vec3* ikTargetPos = &selectedBone->m_ikTarget->m_position;
 				float ikTargetFloats[ 3 ] = { ikTargetPos->x, ikTargetPos->y, ikTargetPos->z };
 				//---------------------------------------
-				if( ImGui::InputFloat3( "##Target", ikTargetFloats ) )
+				if( ImGui::InputFloat3( "Target Position", ikTargetFloats ) )
 				{
 					//---------------------------------------
 					if( ImGui::IsItemDeactivatedAfterEdit() )
 					{
 						Vec3 newTargetPos = Vec3( ikTargetFloats[ 0 ], ikTargetFloats[ 1 ], ikTargetFloats[ 2 ] );
 						*ikTargetPos = newTargetPos;
+					}
+				}
+				
+				EulerAngles* constraints = &selectedBone->m_ikTarget->m_boneConstrants;
+				float constraintFloats[ 3 ] = { constraints->m_rollDegrees, constraints->m_pitchDegrees, constraints->m_yawDegrees };
+				//---------------------------------------
+				if( ImGui::InputFloat3( "Constraints", constraintFloats ) )
+				{
+					//---------------------------------------
+					if( ImGui::IsItemDeactivatedAfterEdit() )
+					{
+						*constraints = EulerAngles( constraintFloats[ 2 ], constraintFloats[ 1 ], constraintFloats[ 0 ] );
 					}
 				}
 
