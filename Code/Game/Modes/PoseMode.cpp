@@ -23,10 +23,9 @@ void PoseMode::Update( [[maybe_unused]] float deltaSeconds )
 			}
 
 			Bone* parentBone = selectedBone->m_parentBone;
-			if( parentBone )
+			if( parentBone && m_drawDebug )
 			{
-				//Vec3 boneFwd = ( selectedBone->m_globalTransform.GetTranslation3D() - parentBone->m_globalTransform.GetTranslation3D() ).GetNormalized();
-				Vec3 boneFwd = selectedBone->m_ikTarget->m_storedFwd;
+				Vec3 boneFwd = selectedBone->m_ikTarget->m_storedFwd.GetForwardDir_IFwd_JLeft_KUp();
 				Vec3 arrowStart = parentBone->m_globalTransform.GetTranslation3D();
 				Vec3 arrowEnd = arrowStart + ( boneFwd * 30.f );
 
@@ -78,9 +77,12 @@ void PoseMode::Render() const
 		g_engine->m_render->BindDefaultShader();
 	}
 
-	//g_engine->m_render->ChangeDepthMode( DepthMode::READ_ONLY_ALWAYS );
-	//g_engine->m_render->DrawVertexArray( m_debugVerts );
-	//g_engine->m_render->ChangeDepthMode( DepthMode::READ_WRITE_LESS_EQUAL );
+	if( m_drawDebug )
+	{
+		g_engine->m_render->ChangeDepthMode( DepthMode::READ_ONLY_ALWAYS );
+		g_engine->m_render->DrawVertexArray( m_debugVerts );
+		g_engine->m_render->ChangeDepthMode( DepthMode::READ_WRITE_LESS_EQUAL );
+	}
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -232,7 +234,7 @@ void PoseMode::UpdateGUI()
 					}
 				}
 				
-				EulerAngles* constraints = &selectedBone->m_ikTarget->m_boneConstrants;
+				EulerAngles* constraints = &selectedBone->m_ikTarget->m_boneConstraints;
 				float constraintFloats[ 3 ] = { constraints->m_rollDegrees, constraints->m_pitchDegrees, constraints->m_yawDegrees };
 				//---------------------------------------
 				if( ImGui::InputFloat3( "Constraints", constraintFloats ) )

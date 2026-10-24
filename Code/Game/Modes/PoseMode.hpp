@@ -19,6 +19,7 @@ public:
 public:
 	bool m_showIK = true;
 	bool m_toggleIK = false;
+	bool m_drawDebug = false;
 
 	VertexList m_debugVerts;
 };
