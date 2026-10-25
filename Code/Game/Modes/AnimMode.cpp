@@ -38,7 +38,7 @@ void AnimMode::Render() const
 	if( model && model->m_mesh )
 	{
 		Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/Skinning", VertexType::VERTEX_SKINNED );
-		Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/NoLightSkinning", VertexType::VERTEX_SKINNED );
+		Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/VertexGeo", VertexType::VERTEX_SKINNED, true );
 
 		std::vector<Mat44> skinningMatrices = GetSkinningMatrices( model->m_skeleton );
 		SetBoneConstants( skinningMatrices );
@@ -83,6 +83,32 @@ void AnimMode::UpdateGUI()
 		g_game->m_currentMode = Mode::POSE_MODE;
 	}
 	ImGui::Text( "" );
+
+	//---------------------------------------
+	if( ImGui::CollapsingHeader( "Model Options", ImGuiTreeNodeFlags_DefaultOpen ) )
+	{
+		if( model )
+		{
+			std::string modelNameString = "Model Name: " + model->GetModelName();
+			ImGui::Text( modelNameString.c_str() );
+		}
+
+		//---------------------------------------
+		if( ImGui::RadioButton( "Show Model", g_game->m_showModel ) )
+		{
+			g_game->m_showModel = !g_game->m_showModel;
+		}
+		//---------------------------------------
+		if( ImGui::RadioButton( "Show Bones", g_game->m_showBones ) )
+		{
+			g_game->m_showBones = !g_game->m_showBones;
+		}
+		//---------------------------------------
+		if( ImGui::RadioButton( "Draw Wireframe", g_game->m_showWireframe ) )
+		{
+			g_game->m_showWireframe = !g_game->m_showWireframe;
+		}
+	}
 
 	//---------------------------------------
 	if( ImGui::CollapsingHeader( "Animation Options", ImGuiTreeNodeFlags_DefaultOpen ) )
