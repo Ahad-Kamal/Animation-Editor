@@ -2,8 +2,10 @@
 #include "Game/Gameplay/Game.hpp"
 #include "Engine/Core/Engine.hpp"
 #include "Engine/Core/Timer.hpp"
+#include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/3DAnimation/Model.hpp"
 #include "ThirdParty/DearImGui/imgui.h"
+#include "ThirdParty/DearImGui/imgui_stdlib.h"
 
 
 //-----------------------------------------------------------------------------------------------
@@ -167,5 +169,53 @@ void AnimMode::UpdateGUI()
 		}
 	}
 
+	ImGui::Text( "" );
+	static std::string poseName;
+	ImGui::InputText( "Pose Name", &poseName );
+	//---------------------------------------
+	if( ImGui::Button( "Load Pose" ) )
+	{
+		if( poseName.empty() )
+		{
+			SystemDialogue_Okay( "Empty Pose Name", "No name was given for the pose, please provide a name", MsgSeverityLevel::WARNING );
+		}
+		else
+		{
+			LoadPose( poseName );
+		}
+
+	}
+	ImGui::Text( "" );
+
 	ImGui::End();
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::LoadPose( std::string poseName )
+{
+	Pose pose;
+	if( g_game->DoesPoseExist( poseName ) )
+	{
+		pose = g_game->GetPose( poseName );
+	}
+	else
+	{
+		SystemDialogue_Okay( "Pose not found", "A pose with that name could not be found", MsgSeverityLevel::WARNING );
+		return;
+	}
+
+	Skeleton* skeleton = g_game->m_model->m_skeleton;
+	
+	for( Bone* bone : skeleton->m_boneList )
+	{
+		for( JointPose jointPose : pose.m_keyframe.m_jointPoses )
+		{
+			if( bone->m_name == jointPose.m_name )
+			{
+				Mat44 newLocalTransform = jointPose.GetAsMatrix();
+				bone->m_localTransform = newLocalTransform;
+				continue;
+			}
+		}
+	}
 }

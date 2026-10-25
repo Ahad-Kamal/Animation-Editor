@@ -1,8 +1,10 @@
 #include "Game/Modes/PoseMode.hpp"
 #include "Game/Gameplay/Game.hpp"
 #include "Engine/Core/Engine.hpp"
+#include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/3DAnimation/Model.hpp"
 #include "ThirdParty/DearImGui/imgui.h"
+#include "ThirdParty/DearImGui/imgui_stdlib.h"
 
 
 //-----------------------------------------------------------------------------------------------
@@ -261,12 +263,20 @@ void PoseMode::UpdateGUI()
 	}
 
 	ImGui::Text( "" );
-	static std::string poseName = "";
-	ImGui::InputText( "Pose Name", poseName.data(), IM_ARRAYSIZE( poseName.data() ) );
+	static std::string poseName;
+	ImGui::InputText( "Pose Name", &poseName );
 	//---------------------------------------
 	if( ImGui::Button( "Save Pose" ) )
 	{
-		SavePose( poseName );
+		if( poseName.empty() )
+		{
+			SystemDialogue_Okay( "Empty Pose Name", "No name was given for the pose, please provide a name", MsgSeverityLevel::WARNING );
+		}
+		else
+		{
+			SavePose( poseName );
+		}
+
 	}
 	ImGui::Text( "" );
 
@@ -292,6 +302,12 @@ void PoseMode::SavePose( std::string poseName )
 	if( !g_game->m_model || !g_game->m_model->m_skeleton )
 	{
 		return;
+	}
+
+	// TO-DO: Add a better way to check if pose already exists, or alternatively avoid having to check this at all 
+	if( g_game->DoesPoseExist( poseName ) )
+	{
+		SystemDialogue_Okay( "Duplicate Pose Name", "A pose with this name already exists", MsgSeverityLevel::WARNING );
 	}
 
 	Keyframe keyframe = CreateKeyframeFromPose( g_game->m_model->m_skeleton );

@@ -8,6 +8,7 @@
 #include "Engine/Core/StringUtils.hpp"
 #include "Engine/Core/ObjUtils.hpp"
 #include "Engine/Core/Timer.hpp"
+#include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Math/AABB2.hpp"
 #include "Engine/Math/AABB3.hpp"
@@ -687,6 +688,37 @@ void Game::MakeSelection()
 			m_poseMode.m_toggleIK = false;
 		}
 	}
+}
+
+//-----------------------------------------------------------------------------------------------
+bool Game::DoesPoseExist( std::string const& poseName )
+{
+	for( unsigned int poseIndex = 0; poseIndex < m_savedPoses.size(); poseIndex++ )
+	{
+		std::string name = m_savedPoses[ poseIndex ].m_poseName;
+		if( name == poseName )
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+//-----------------------------------------------------------------------------------------------
+Pose Game::GetPose( std::string const& poseName )
+{
+	for( unsigned int poseIndex = 0; poseIndex < m_savedPoses.size(); poseIndex++ )
+	{
+		Pose pose = m_savedPoses[ poseIndex ];
+		if( pose.m_poseName == poseName )
+		{
+			return pose;
+		}
+	}
+
+	ERROR_RECOVERABLE( "Pose could not be found" );
+	return Pose();
 }
 
 //-----------------------------------------------------------------------------------------------

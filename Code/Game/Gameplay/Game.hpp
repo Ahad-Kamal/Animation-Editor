@@ -84,6 +84,7 @@ private:
 	void RenderAnimMode() const;
 	void UpdateAnimModeGUI();
 
+	//---------------------------------------
 	//SkinnedVertex* GetSelectedVertex();
 	//int GetSelectedVertexIndex();
 	std::vector<int> GetSelectedVertsIndices();
@@ -96,6 +97,10 @@ private:
 	void UpdateInput();
 	void MakeSelection();
 
+	bool DoesPoseExist( std::string const& poseName );
+	Pose GetPose( std::string const& poseName );
+
+	//---------------------------------------
 	void AddCommandsToDevConsole();
 	void AddControlsToDevConsole();
 
