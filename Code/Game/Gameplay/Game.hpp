@@ -34,20 +34,6 @@ class Bone;
 struct SkinnedVertex;
 
 //-----------------------------------------------------------------------------------------------
-struct Pose
-{
-public:
-	Pose() = default;
-	Pose( Keyframe keyframe, std::string name )
-		: m_keyframe( keyframe )
-		, m_poseName( name ) {}
-
-public:
-	Keyframe m_keyframe;
-	std::string m_poseName;
-};
-
-//-----------------------------------------------------------------------------------------------
 extern Game* g_game;
 extern RandomNumberGenerator* g_rng;
 extern BitmapFont* g_bitmapFont;

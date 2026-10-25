@@ -3,6 +3,7 @@
 #include "Engine/Math/Vec2.hpp"
 #include "Engine/Math/Vec4.hpp"
 #include "Engine/Math/Mat44.hpp"
+#include "Engine/3DAnimation/Animation.hpp"
 #include <vector>
 
 
@@ -105,3 +106,23 @@ extern SoundID audio_testSound;
 void SetLightConstants( Vec3 const& sunDirection, Vec4 const& sunColor, std::vector<Light> const& lights );
 void CreateLightCBO();
 void DeleteLightCBO();
+
+//-----------------------------------------------------------------------------------------------
+struct Pose
+{
+public:
+	Pose() = default;
+	Pose( Keyframe keyframe, std::string name )
+		: m_keyframe( keyframe )
+		, m_poseName( name )
+	{
+	}
+
+public:
+	Keyframe m_keyframe;
+	std::string m_poseName;
+};
+ 
+ //-----------------------------------------------------------------------------------------------
+// ImGui Utils
+const char* PoseGetter( void* data, int index );

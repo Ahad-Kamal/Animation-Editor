@@ -114,3 +114,12 @@ void DeleteWindowCBO()
 	delete g_windowCBO;
 	g_windowCBO = nullptr;
 }
+
+//-----------------------------------------------------------------------------------------------
+const char* PoseGetter( void* data, int index )
+{
+	Pose* poses = static_cast<Pose*>( data );
+	Pose& currentPose = poses[ index ];
+
+	return currentPose.m_poseName.c_str();
+}

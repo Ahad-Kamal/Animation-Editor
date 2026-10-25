@@ -1,5 +1,6 @@
 #include "Game/Modes/PoseMode.hpp"
 #include "Game/Gameplay/Game.hpp"
+#include "Game/Framework/GameCommon.hpp"
 #include "Engine/Core/Engine.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/3DAnimation/Model.hpp"
@@ -262,10 +263,11 @@ void PoseMode::UpdateGUI()
 		}
 	}
 
+	//---------------------------------------
 	ImGui::Text( "" );
 	static std::string poseName;
-	ImGui::InputText( "Pose Name", &poseName );
-	//---------------------------------------
+	ImGui::Text( "Pose Name" );
+	ImGui::InputText( "##Name", &poseName );
 	if( ImGui::Button( "Save Pose" ) )
 	{
 		if( poseName.empty() )
@@ -275,6 +277,7 @@ void PoseMode::UpdateGUI()
 		else
 		{
 			SavePose( poseName );
+			poseName = "";
 		}
 
 	}

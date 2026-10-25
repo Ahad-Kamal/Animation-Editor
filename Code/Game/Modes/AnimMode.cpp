@@ -1,5 +1,6 @@
 #include "Game/Modes/AnimMode.hpp"
 #include "Game/Gameplay/Game.hpp"
+#include "Game/Framework/GameCommon.hpp"
 #include "Engine/Core/Engine.hpp"
 #include "Engine/Core/Timer.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
@@ -169,10 +170,19 @@ void AnimMode::UpdateGUI()
 		}
 	}
 
-	ImGui::Text( "" );
-	static std::string poseName;
-	ImGui::InputText( "Pose Name", &poseName );
 	//---------------------------------------
+	ImGui::Text( "" );
+	static int currentPoseIndex = -1; 
+	ImGui::Text( "Saved Poses" );
+	ImGui::ListBox( "##Poses", &currentPoseIndex, PoseGetter, g_game->m_savedPoses.data(), static_cast<int>( g_game->m_savedPoses.size() ) );
+
+	//---------------------------------------
+	static std::string poseName;
+	if( currentPoseIndex >= 0 && !g_game->m_savedPoses.empty() )
+	{
+		poseName = g_game->m_savedPoses[ currentPoseIndex ].m_poseName;
+	}
+	//ImGui::InputText( "Pose Name", &poseName );
 	if( ImGui::Button( "Load Pose" ) )
 	{
 		if( poseName.empty() )
