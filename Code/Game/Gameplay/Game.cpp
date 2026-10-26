@@ -85,7 +85,7 @@ void Game::Startup()
 	m_worldCamera->SetOrientation( m_player->m_orientation );
 
 	AddDebugObjects();
-	DebugLoadModel( "Data/Models/AnimatedWoman.fbx", Vec3( 130.f, 520.f, 300.f ), Mode::POSE_MODE );
+	DebugLoadModel( "Data/Models/AnimatedWoman.fbx", Vec3( 130.f, 520.f, 300.f ), Mode::ANIM_MODE );
 	//FbxTesting();
 }
 

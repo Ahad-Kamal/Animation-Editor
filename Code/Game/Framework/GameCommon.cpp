@@ -123,3 +123,49 @@ const char* PoseGetter( void* data, int index )
 
 	return currentPose.m_poseName.c_str();
 }
+
+//-----------------------------------------------------------------------------------------------
+// AnimSequence
+int AnimSequence::GetFrameMin() const
+{
+	return 0;
+}
+
+//-----------------------------------------------------------------------------------------------
+int AnimSequence::GetFrameMax() const
+{
+	return 100;
+}
+
+//-----------------------------------------------------------------------------------------------
+int AnimSequence::GetItemCount() const
+{
+	return 1;
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimSequence::Get( int index, int** start, int** end, int* type, unsigned int* color )
+{
+	static int itemStart = 10;
+	static int itemEnd = 30;
+
+	if( start != nullptr )
+	{
+		*start = &itemStart;
+	}
+
+	if( end != nullptr )
+	{
+		*end = &itemEnd;
+	}
+
+	if( type != nullptr )
+	{
+		*type = 0;
+	}
+
+	if( color != nullptr )
+	{
+		*color = 0xFF00FFFF;
+	}
+}

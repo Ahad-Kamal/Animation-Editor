@@ -4,6 +4,7 @@
 #include "Engine/Math/Vec4.hpp"
 #include "Engine/Math/Mat44.hpp"
 #include "Engine/3DAnimation/Animation.hpp"
+#include "ThirdParty/ImGuizmo/ImSequencer.h"
 #include <vector>
 
 
@@ -123,6 +124,16 @@ public:
 	std::string m_poseName;
 };
  
- //-----------------------------------------------------------------------------------------------
+//-----------------------------------------------------------------------------------------------
 // ImGui Utils
 const char* PoseGetter( void* data, int index );
+
+//-----------------------------------------------------------------------------------------------
+struct AnimSequence : public ImSequencer::SequenceInterface
+{
+	virtual int GetFrameMin() const override;
+	virtual int GetFrameMax() const override;
+	virtual int GetItemCount() const override;
+
+	virtual void Get( int index, int** start, int** end, int* type, unsigned int* color ) override;
+};

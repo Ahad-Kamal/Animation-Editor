@@ -7,6 +7,7 @@
 #include "Engine/3DAnimation/Model.hpp"
 #include "ThirdParty/DearImGui/imgui.h"
 #include "ThirdParty/DearImGui/imgui_stdlib.h"
+//#include "ThirdParty/ImGuizmo/ImSequencer.h"
 
 
 //-----------------------------------------------------------------------------------------------
@@ -198,6 +199,27 @@ void AnimMode::UpdateGUI()
 	ImGui::Text( "" );
 
 	ImGui::End();
+
+	//---------------------------------------
+	ImGui::SetNextWindowSize( ImVec2( 840.f, 420.f ), ImGuiCond_FirstUseEver );
+	ImGui::SetNextWindowPos( ImVec2( 200.f, 200.f ), ImGuiCond_FirstUseEver );
+	ImGui::Begin( "Sequencer", &g_game->m_showGUI );
+
+	static AnimSequence sequencer;
+	static int currentFrame = 0;
+	static int selectedEntry = 1;
+	static int firstFrame = 0;
+	static bool expanded = true;
+
+	int sequencerSettings = ImSequencer::SEQUENCER_EDIT_STARTEND |
+							ImSequencer::SEQUENCER_ADD |
+							ImSequencer::SEQUENCER_DEL |
+							ImSequencer::SEQUENCER_COPYPASTE;
+
+	ImSequencer::Sequencer( &sequencer, &currentFrame, &expanded, &selectedEntry, &firstFrame, sequencerSettings );
+
+	ImGui::End();
+
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -228,4 +250,10 @@ void AnimMode::LoadPose( std::string poseName )
 			}
 		}
 	}
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::CreateAnimation( std::string animationName )
+{
+
 }
