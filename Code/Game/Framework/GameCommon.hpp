@@ -127,6 +127,7 @@ public:
 //-----------------------------------------------------------------------------------------------
 // ImGui Utils
 const char* PoseGetter( void* data, int index );
+const char* AnimGetter( void* data, int index );
 
 //-----------------------------------------------------------------------------------------------
 struct AnimSequence : public ImSequencer::SequenceInterface

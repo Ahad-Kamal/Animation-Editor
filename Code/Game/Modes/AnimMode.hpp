@@ -24,7 +24,13 @@ public:
 	void LoadPose( std::string poseName );
 	void CreateAnimation( std::string animationName );
 
+	void AddKeyframe();
+	void AddKeyframeFromPose( int poseIndex );
+
+	void DeleteKeyframe( int frameNum );
+
 public:
 	bool m_isAnimPaused = false;
 	Animations m_storedAnimations;
+	int m_currentAnimIndex = -1;
 };

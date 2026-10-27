@@ -198,11 +198,53 @@ void AnimMode::UpdateGUI()
 	}
 	ImGui::Text( "" );
 
+	//---------------------------------------
+	static std::string animationName;
+	ImGui::Text( "Animation Name" );
+	ImGui::InputText( "##AnimName", &animationName );
+
+	//---------------------------------------
+	ImGui::Text( "Saved Animations" );
+	ImGui::ListBox( "##Animations", &m_currentAnimIndex, AnimGetter, m_storedAnimations.data(), static_cast<int>( m_storedAnimations.size() ) );
+	if( ImGui::Button( "Create Animation" ) )
+	{
+		if( animationName.empty() )
+		{
+			SystemDialogue_Okay( "Empty Animation Name", "No name was given for the animation, please provide a name", MsgSeverityLevel::WARNING );
+		}
+		else
+		{
+			CreateAnimation( animationName );
+			animationName = "";
+		}
+
+	}
+
+	//---------------------------------------
+	ImGui::Text( "" );
+	if( ImGui::Button( "Add Keyframe" ) )
+	{
+		AddKeyframe();
+	}
+	if( ImGui::Button( "Add Keyframe From Selected Pose" ) )
+	{
+		AddKeyframeFromPose( currentPoseIndex );
+	}
+
+	//---------------------------------------
+	ImGui::Text( "" );
+	static int keyframeNum;
+	ImGui::InputInt( "Keyframe Num", &keyframeNum );
+	if( ImGui::Button( "Delete Keyframe" ) )
+	{
+		DeleteKeyframe( keyframeNum );
+	}
+
 	ImGui::End();
 
 	//---------------------------------------
-	ImGui::SetNextWindowSize( ImVec2( 840.f, 420.f ), ImGuiCond_FirstUseEver );
-	ImGui::SetNextWindowPos( ImVec2( 200.f, 200.f ), ImGuiCond_FirstUseEver );
+	ImGui::SetNextWindowSize( ImVec2( 960.f, 400.f ), ImGuiCond_FirstUseEver );
+	ImGui::SetNextWindowPos( ImVec2( 630.f, 700.f ), ImGuiCond_FirstUseEver );
 	ImGui::Begin( "Sequencer", &g_game->m_showGUI );
 
 	static AnimSequence sequencer;
@@ -255,5 +297,77 @@ void AnimMode::LoadPose( std::string poseName )
 //-----------------------------------------------------------------------------------------------
 void AnimMode::CreateAnimation( std::string animationName )
 {
+	Model* model = g_game->m_model;
+	if( !model || !model->m_skeleton )
+	{
+		return;
+	}
 
+	if( animationName.empty() )
+	{
+		SystemDialogue_Okay( "Empty Animation Name", "No name was given for the animation, please provide a name", MsgSeverityLevel::WARNING );
+		return;
+	}
+
+	Keyframes keyframes;
+	AnimationClip* animClip = new AnimationClip( animationName, keyframes, 30, 0 );
+	m_storedAnimations.push_back( animClip );
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::AddKeyframe()
+{
+	if( m_currentAnimIndex == -1 )
+	{
+		SystemDialogue_Okay( "No Animation Selected", "No animation has been selected, please select an animation", MsgSeverityLevel::WARNING );
+		return;
+	}
+
+	Model* model = g_game->m_model;
+	std::vector<JointPose> jointPoses;
+
+	for( Bone* bone : model->m_skeleton->m_boneList )
+	{
+		Mat44 localTransform = bone->m_localTransform;
+		JointPose newJointPose = JointPose( bone->m_name, localTransform.GetTranslation3D(),
+											localTransform.GetQuaternion(), localTransform.GetUniformScale() );
+
+		jointPoses.push_back( newJointPose );
+	}
+
+	Keyframe newKeyframe = Keyframe( jointPoses );
+	m_storedAnimations[ m_currentAnimIndex ]->m_keyframes.push_back( newKeyframe );
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::AddKeyframeFromPose( int poseIndex )
+{
+	if( poseIndex == -1 )
+	{
+		SystemDialogue_Okay( "No Pose Selected", "No pose has been selected, please select a pose", MsgSeverityLevel::WARNING );
+		return;
+	}
+	if( m_currentAnimIndex == -1 )
+	{
+		SystemDialogue_Okay( "No Animation Selected", "No animation has been selected, please select an animation", MsgSeverityLevel::WARNING );
+		return;
+	}
+
+	Pose pose = g_game->m_savedPoses[ poseIndex ];
+	Keyframe newKeyframe = pose.m_keyframe;
+	m_storedAnimations[ m_currentAnimIndex ]->m_keyframes.push_back( newKeyframe );
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::DeleteKeyframe( int frameNum )
+{
+	AnimationClip* currentAnim = m_storedAnimations[ m_currentAnimIndex ];
+	if( frameNum < 0 || frameNum > currentAnim->m_keyframes.size() )
+	{
+		SystemDialogue_Okay( "Invalid Keyframe", "No keyframe exists at this index", MsgSeverityLevel::WARNING );
+		return;
+	}
+
+	auto iter = currentAnim->m_keyframes.begin() + frameNum;
+	currentAnim->m_keyframes.erase( iter );
 }

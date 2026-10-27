@@ -125,6 +125,15 @@ const char* PoseGetter( void* data, int index )
 }
 
 //-----------------------------------------------------------------------------------------------
+const char* AnimGetter( void* data, int index )
+{
+	AnimationClip** anims = static_cast<AnimationClip**>( data );
+	const char* output = anims[ index ]->m_name.c_str();
+
+	return output;
+}
+
+//-----------------------------------------------------------------------------------------------
 // AnimSequence
 int AnimSequence::GetFrameMin() const
 {
