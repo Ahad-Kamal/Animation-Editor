@@ -12,6 +12,7 @@
 struct Vec2;
 struct Rgba8;
 class ConstantBuffer;
+class Skeleton;
 
 //-----------------------------------------------------------------------------------------------
 struct Light
@@ -132,9 +133,22 @@ const char* AnimGetter( void* data, int index );
 //-----------------------------------------------------------------------------------------------
 struct AnimSequence : public ImSequencer::SequenceInterface
 {
+private:
 	virtual int GetFrameMin() const override;
 	virtual int GetFrameMax() const override;
 	virtual int GetItemCount() const override;
 
+	virtual const char* GetItemLabel( int index ) const override;
+
 	virtual void Get( int index, int** start, int** end, int* type, unsigned int* color ) override;
+	virtual void Add( int type ) override;
+	virtual void Del( int index ) override;
+	virtual void Duplicate( int index ) override;
+
+public:
+	AnimationClip* m_animation = nullptr;
+	Skeleton* m_skeleton = nullptr;
+
+	int m_currentFrame = 0;
+	int m_selectedFrame = -1;
 };

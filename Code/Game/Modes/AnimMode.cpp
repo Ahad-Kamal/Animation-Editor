@@ -248,12 +248,18 @@ void AnimMode::UpdateGUI()
 	ImGui::Begin( "Sequencer", &g_game->m_showGUI );
 
 	static AnimSequence sequencer;
+	if( !( m_currentAnimIndex < 0 || m_currentAnimIndex >= m_storedAnimations.size() ) )
+	{
+		sequencer.m_animation = m_storedAnimations[ m_currentAnimIndex ]; 
+
+	}
 	static int currentFrame = 0;
-	static int selectedEntry = 1;
+	static int selectedEntry = -1;
 	static int firstFrame = 0;
 	static bool expanded = true;
 
-	int sequencerSettings = ImSequencer::SEQUENCER_EDIT_STARTEND |
+	int sequencerSettings = ImSequencer::SEQUENCER_EDIT_NONE |
+							ImSequencer::SEQUENCER_CHANGE_FRAME |
 							ImSequencer::SEQUENCER_ADD |
 							ImSequencer::SEQUENCER_DEL |
 							ImSequencer::SEQUENCER_COPYPASTE;

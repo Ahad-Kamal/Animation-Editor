@@ -584,6 +584,7 @@ void Game::DebugLoadModel( std::string const& filePath, Vec3 const& camPosition,
 
 	m_player->m_position = camPosition;
 	m_currentMode = mode;
+	m_animMode.m_storedAnimations = m_model->m_animations;
 }
 
 //-----------------------------------------------------------------------------------------------

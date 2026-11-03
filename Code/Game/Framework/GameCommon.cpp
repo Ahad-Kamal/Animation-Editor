@@ -6,6 +6,7 @@
 #include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/Renderer/ConstantBuffer.hpp"
 #include "Engine/3DAnimation/FbxUtills.hpp"
+#include "Engine/3DAnimation/Skeleton.hpp"
 #include <iostream>
 #include <fstream>
 
@@ -143,38 +144,109 @@ int AnimSequence::GetFrameMin() const
 //-----------------------------------------------------------------------------------------------
 int AnimSequence::GetFrameMax() const
 {
-	return 100;
+	if( !m_animation )
+	{
+		return 0;
+	}
+
+	return static_cast<int>( m_animation->m_frameCount );
 }
 
 //-----------------------------------------------------------------------------------------------
 int AnimSequence::GetItemCount() const
 {
-	return 1;
+	if( !m_animation )
+	{
+		return 0;
+	}
+
+	return static_cast<int>( m_animation->m_keyframes.size() );
+}
+
+//-----------------------------------------------------------------------------------------------
+const char* AnimSequence::GetItemLabel( int index ) const
+{
+	static std::string label;
+
+	if( !m_animation || index < 0 || index >= GetItemCount() )
+	{
+		return "";
+	}
+
+	label = "Frame: " + std::to_string( index );
+	return label.c_str();
 }
 
 //-----------------------------------------------------------------------------------------------
 void AnimSequence::Get( int index, int** start, int** end, int* type, unsigned int* color )
 {
-	static int itemStart = 10;
-	static int itemEnd = 30;
-
-	if( start != nullptr )
+	if( !m_animation || index < 0 || index >= GetItemCount() )
 	{
-		*start = &itemStart;
+		*start = nullptr;
+		*end = nullptr;
+		return;
 	}
 
-	if( end != nullptr )
+	Keyframe& keyframe = m_animation->m_keyframes[ index ];
+
+	if( start )
 	{
-		*end = &itemEnd;
+		*start = &keyframe.m_frame;
 	}
 
-	if( type != nullptr )
+	if( end )
+	{
+		*end = &keyframe.m_endFrame;
+	}
+
+	if( type )
 	{
 		*type = 0;
 	}
 
-	if( color != nullptr )
+	if( color )
 	{
 		*color = 0xFF00FFFF;
 	}
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimSequence::Add( int type )
+{
+	if( !m_animation || !m_skeleton )
+	{
+		return;
+	}
+
+	Keyframe newFrame = CreateKeyframeFromPose( m_skeleton );
+
+	newFrame.m_frame = m_currentFrame;
+	newFrame.m_endFrame = m_currentFrame + 1;
+
+	m_animation->m_keyframes.push_back( newFrame );
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimSequence::Del( int index )
+{
+	if( !m_animation || index < 0 || index >= GetItemCount() )
+	{
+		return;
+	}
+
+	m_animation->m_keyframes.erase( m_animation->m_keyframes.begin() + index );
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimSequence::Duplicate( int index )
+{
+	if( !m_animation || index < 0 || index >= GetItemCount() )
+	{
+		return;
+	}
+
+	Keyframe dupeFrame = m_animation->m_keyframes[ index ];
+	dupeFrame.m_frame = m_currentFrame;
+
+	m_animation->m_keyframes.push_back( dupeFrame );
 }
