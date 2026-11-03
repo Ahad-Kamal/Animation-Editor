@@ -5,6 +5,7 @@
 #include "Engine/Math/Mat44.hpp"
 #include "Engine/3DAnimation/Animation.hpp"
 #include "ThirdParty/ImGuizmo/ImSequencer.h"
+#include "ThirdParty/DearImGui/imgui_internal.h"
 #include <vector>
 
 
@@ -145,10 +146,16 @@ private:
 	virtual void Del( int index ) override;
 	virtual void Duplicate( int index ) override;
 
+	virtual size_t GetCustomHeight( int index ) override;
+	virtual void CustomDraw( int index, ImDrawList* draw_list, const ImRect& rc, const ImRect& legendRect, const ImRect& clippingRect, const ImRect& legendClippingRect ) override;
+
 public:
 	AnimationClip* m_animation = nullptr;
 	Skeleton* m_skeleton = nullptr;
 
 	int m_currentFrame = 0;
 	int m_selectedFrame = -1;
+
+	int m_startFrame = 0;
+	int m_endFrame = 0;
 };

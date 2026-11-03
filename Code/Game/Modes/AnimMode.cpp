@@ -251,18 +251,18 @@ void AnimMode::UpdateGUI()
 	if( !( m_currentAnimIndex < 0 || m_currentAnimIndex >= m_storedAnimations.size() ) )
 	{
 		sequencer.m_animation = m_storedAnimations[ m_currentAnimIndex ]; 
-
+		sequencer.m_endFrame = static_cast<int>( sequencer.m_animation->m_frameCount );
 	}
 	static int currentFrame = 0;
 	static int selectedEntry = -1;
 	static int firstFrame = 0;
 	static bool expanded = true;
 
-	int sequencerSettings = ImSequencer::SEQUENCER_EDIT_NONE |
-							ImSequencer::SEQUENCER_CHANGE_FRAME |
+	sequencer.m_currentFrame = currentFrame;
+
+	int sequencerSettings = ImSequencer::SEQUENCER_CHANGE_FRAME |
 							ImSequencer::SEQUENCER_ADD |
-							ImSequencer::SEQUENCER_DEL |
-							ImSequencer::SEQUENCER_COPYPASTE;
+							ImSequencer::SEQUENCER_DEL;
 
 	ImSequencer::Sequencer( &sequencer, &currentFrame, &expanded, &selectedEntry, &firstFrame, sequencerSettings );
 
