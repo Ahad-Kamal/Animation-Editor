@@ -16,10 +16,22 @@ void AnimMode::Update( [[maybe_unused]] float deltaSeconds )
 	Model* model = g_game->m_model;
 	Timer* modelAnimTimer = g_game->m_modelAnimTimer;
 
-	if( modelAnimTimer )
+	if( modelAnimTimer && m_isPlayback )
 	{
 		modelAnimTimer->DecrementPeriodIfElapsed();
-		model->EvaluateAnimAtTime( modelAnimTimer->GetElaspedTime() );
+		double time = modelAnimTimer->GetElaspedTime();
+
+		model->EvaluateAnimAtTime( time );
+		m_currentFrame = model->m_currentAnimation->GetKeyframeAtTime( time ).m_frame;
+
+		if( m_isUnpausing )
+		{
+			m_isUnpausing = false;
+		}
+	}
+	else
+	{
+		model->EvaluateAnimAtFrameNum( m_currentFrame );
 	}
 
 	if( model && model->m_skeleton )
@@ -147,11 +159,11 @@ void AnimMode::UpdateGUI()
 			}
 		}
 
-		if( !m_isAnimPaused )
+		if( m_isPlayback )
 		{
 			if( ImGui::Button( "Pause" ) )
 			{
-				m_isAnimPaused = true;
+				m_isPlayback = false;
 				if( modelAnimTimer && model )
 				{
 					modelAnimTimer->Pause();
@@ -162,10 +174,11 @@ void AnimMode::UpdateGUI()
 		{
 			if( ImGui::Button( "Unpause" ) )
 			{
-				m_isAnimPaused = false;
+				m_isPlayback = true;
 				if( modelAnimTimer && model )
 				{
 					modelAnimTimer->Unpause();
+					m_isUnpausing = true;
 				}
 			}
 		}
@@ -206,6 +219,17 @@ void AnimMode::UpdateGUI()
 	//---------------------------------------
 	ImGui::Text( "Saved Animations" );
 	ImGui::ListBox( "##Animations", &m_currentAnimIndex, AnimGetter, m_storedAnimations.data(), static_cast<int>( m_storedAnimations.size() ) );
+
+	if( m_currentAnimIndex != static_cast<int>( model->m_animationIndex ) )
+	{
+		model->SwitchAnimation( m_currentAnimIndex );
+		model->m_animationIndex = m_currentAnimIndex;
+
+		delete g_game->m_modelAnimTimer;
+		g_game->m_modelAnimTimer = new Timer( model->GetCurrentAnimPeriod(), g_game->m_gameClock );
+		g_game->m_modelAnimTimer->Start();
+	}
+
 	if( ImGui::Button( "Create Animation" ) )
 	{
 		if( animationName.empty() )
@@ -253,21 +277,29 @@ void AnimMode::UpdateGUI()
 		sequencer.m_animation = m_storedAnimations[ m_currentAnimIndex ]; 
 		sequencer.m_endFrame = static_cast<int>( sequencer.m_animation->m_frameCount );
 	}
-	static int currentFrame = 0;
 	static int selectedEntry = -1;
 	static int firstFrame = 0;
 	static bool expanded = true;
 
-	sequencer.m_currentFrame = currentFrame;
+	sequencer.m_currentFrame = m_currentFrame;
 
 	int sequencerSettings = ImSequencer::SEQUENCER_CHANGE_FRAME |
 							ImSequencer::SEQUENCER_ADD |
 							ImSequencer::SEQUENCER_DEL;
 
-	ImSequencer::Sequencer( &sequencer, &currentFrame, &expanded, &selectedEntry, &firstFrame, sequencerSettings );
+	ImSequencer::Sequencer( &sequencer, &m_currentFrame, &expanded, &selectedEntry, &firstFrame, sequencerSettings );
+
+	double time = modelAnimTimer->GetElaspedTime();
+	int playbackFrame = model->m_currentAnimation->GetKeyframeAtTime( time ).m_frame;
+	if( m_currentFrame != playbackFrame )
+	{
+		if( !m_isUnpausing )
+		{
+			m_isPlayback = false;
+		}
+	}
 
 	ImGui::End();
-
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -341,8 +373,17 @@ void AnimMode::AddKeyframe()
 		jointPoses.push_back( newJointPose );
 	}
 
+	AnimationClip* animation = m_storedAnimations[ m_currentAnimIndex ];
+
 	Keyframe newKeyframe = Keyframe( jointPoses );
-	m_storedAnimations[ m_currentAnimIndex ]->m_keyframes.push_back( newKeyframe );
+	newKeyframe.m_frame = animation->m_keyframes.back().m_frame + 1;
+	newKeyframe.m_endFrame = newKeyframe.m_frame + 1;
+
+	animation->m_keyframes.push_back( newKeyframe );
+	animation->m_frameCount++;
+
+	double newPeriod = model->GetCurrentAnimPeriod();
+	g_game->m_modelAnimTimer->SetPeriod( newPeriod );
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -362,6 +403,7 @@ void AnimMode::AddKeyframeFromPose( int poseIndex )
 	Pose pose = g_game->m_savedPoses[ poseIndex ];
 	Keyframe newKeyframe = pose.m_keyframe;
 	m_storedAnimations[ m_currentAnimIndex ]->m_keyframes.push_back( newKeyframe );
+	// NOTE: add new keyframe logic from above function here
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -376,4 +418,5 @@ void AnimMode::DeleteKeyframe( int frameNum )
 
 	auto iter = currentAnim->m_keyframes.begin() + frameNum;
 	currentAnim->m_keyframes.erase( iter );
+	m_storedAnimations[ m_currentAnimIndex ]->m_frameCount--;
 }

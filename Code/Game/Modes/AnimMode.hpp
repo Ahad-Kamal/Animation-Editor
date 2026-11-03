@@ -30,7 +30,9 @@ public:
 	void DeleteKeyframe( int frameNum );
 
 public:
-	bool m_isAnimPaused = false;
 	Animations m_storedAnimations;
 	int m_currentAnimIndex = -1;
+	int m_currentFrame = 0;
+	bool m_isPlayback = true;
+	bool m_isUnpausing = false;
 };

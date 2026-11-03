@@ -207,8 +207,8 @@ void AnimSequence::Add( [[maybe_unused]] int type )
 
 	Keyframe newFrame = CreateKeyframeFromPose( m_skeleton );
 
-	newFrame.m_frame = m_currentFrame;
-	newFrame.m_endFrame = m_currentFrame + 1;
+	newFrame.m_frame = m_animation->m_keyframes.back().m_frame + 1;
+	newFrame.m_endFrame = newFrame.m_frame;
 
 	m_animation->m_keyframes.push_back( newFrame );
 

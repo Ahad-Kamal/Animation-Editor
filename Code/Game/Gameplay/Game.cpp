@@ -106,18 +106,18 @@ void Game::Update()
 
 	if( m_currentMode == Mode::VIEW_MODE )
 	{
-		if( m_showGUI )	{ UpdateViewModeGUI(); }
 		UpdateViewMode( deltaSeconds );
+		if( m_showGUI )	{ UpdateViewModeGUI(); }
 	}
 	else if( m_currentMode == Mode::POSE_MODE )
 	{
-		if( m_showGUI ) { UpdatePoseModeGUI(); }
 		UpdatePoseMode( deltaSeconds );
+		if( m_showGUI ) { UpdatePoseModeGUI(); }
 	}
 	else if( m_currentMode == Mode::ANIM_MODE )
 	{
-		if( m_showGUI ) { UpdateAnimModeGUI(); }
 		UpdateAnimMode( deltaSeconds );
+		if( m_showGUI ) { UpdateAnimModeGUI(); }
 
 	}
 
@@ -585,7 +585,13 @@ void Game::DebugLoadModel( std::string const& filePath, Vec3 const& camPosition,
 
 	m_player->m_position = camPosition;
 	m_currentMode = mode;
+
+	m_model->SetAnimationByIndex( 0 );
+	m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
+	m_modelAnimTimer->Start();
+
 	m_animMode.m_storedAnimations = m_model->m_animations;
+	m_animMode.m_currentAnimIndex = 0;
 }
 
 //-----------------------------------------------------------------------------------------------
