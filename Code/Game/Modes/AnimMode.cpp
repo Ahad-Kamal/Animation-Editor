@@ -127,6 +127,7 @@ void AnimMode::UpdateGUI()
 	}
 
 	//---------------------------------------
+	bool skipFrameCheck = false;
 	if( ImGui::CollapsingHeader( "Animation Options", ImGuiTreeNodeFlags_DefaultOpen ) )
 	{
 		if( model )
@@ -140,10 +141,13 @@ void AnimMode::UpdateGUI()
 			if( ImGui::ArrowButton( "##left", ImGuiDir_Left ) )
 			{
 				model->SwitchAnimation( model->m_animationIndex - 1 );
+				m_currentFrame = 0;
 
 				delete g_game->m_modelAnimTimer;
 				g_game->m_modelAnimTimer = new Timer( model->GetCurrentAnimPeriod(), g_game->m_gameClock );
 				g_game->m_modelAnimTimer->Start();
+
+				skipFrameCheck = true;
 			}
 			float spacing = ImGui::GetStyle().ItemInnerSpacing.x;
 			ImGui::SameLine( 0.0f, spacing );
@@ -152,6 +156,7 @@ void AnimMode::UpdateGUI()
 			if( ImGui::ArrowButton( "##right", ImGuiDir_Right ) )
 			{
 				model->SwitchAnimation( model->m_animationIndex + 1 );
+				m_currentFrame = 0;
 
 				delete g_game->m_modelAnimTimer;
 				g_game->m_modelAnimTimer = new Timer( model->GetCurrentAnimPeriod(), g_game->m_gameClock );
@@ -223,11 +228,13 @@ void AnimMode::UpdateGUI()
 	if( m_currentAnimIndex != static_cast<int>( model->m_animationIndex ) )
 	{
 		model->SwitchAnimation( m_currentAnimIndex );
-		model->m_animationIndex = m_currentAnimIndex;
+		m_currentFrame = 0;
 
 		delete g_game->m_modelAnimTimer;
 		g_game->m_modelAnimTimer = new Timer( model->GetCurrentAnimPeriod(), g_game->m_gameClock );
 		g_game->m_modelAnimTimer->Start();
+
+		skipFrameCheck = true;
 	}
 
 	if( ImGui::Button( "Create Animation" ) )
@@ -291,7 +298,7 @@ void AnimMode::UpdateGUI()
 
 	double time = modelAnimTimer->GetElaspedTime();
 	int playbackFrame = model->m_currentAnimation->GetKeyframeAtTime( time ).m_frame;
-	if( m_currentFrame != playbackFrame )
+	if( !skipFrameCheck && m_currentFrame != playbackFrame )
 	{
 		if( !m_isUnpausing )
 		{
