@@ -1,13 +1,13 @@
 #include "Game/Modes/AnimMode.hpp"
 #include "Game/Gameplay/Game.hpp"
 #include "Game/Framework/GameCommon.hpp"
+#include "Game/Framework/AnimSequencer.hpp"
 #include "Engine/Core/Engine.hpp"
 #include "Engine/Core/Timer.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/3DAnimation/Model.hpp"
 #include "ThirdParty/DearImGui/imgui.h"
 #include "ThirdParty/DearImGui/imgui_stdlib.h"
-//#include "ThirdParty/ImGuizmo/ImSequencer.h"
 
 
 //-----------------------------------------------------------------------------------------------

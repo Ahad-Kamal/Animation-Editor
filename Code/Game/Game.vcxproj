@@ -353,6 +353,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Framework\AnimSequencer.cpp" />
     <ClCompile Include="Framework\App.cpp" />
     <ClCompile Include="Framework\GameCommon.cpp" />
     <ClCompile Include="Framework\Main_Windows.cpp" />
@@ -367,6 +368,7 @@
     <ClCompile Include="Modes\ViewMode.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Framework\AnimSequencer.hpp" />
     <ClInclude Include="Framework\App.hpp" />
     <ClInclude Include="Framework\EngineBuildPreferences.hpp" />
     <ClInclude Include="Framework\GameCommon.hpp" />

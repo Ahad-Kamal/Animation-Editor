@@ -55,6 +55,9 @@
     <ClCompile Include="Modes\ViewMode.cpp">
       <Filter>Modes</Filter>
     </ClCompile>
+    <ClCompile Include="Framework\AnimSequencer.cpp">
+      <Filter>Framework</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Framework\App.hpp">
@@ -92,6 +95,9 @@
     </ClInclude>
     <ClInclude Include="Modes\ViewMode.hpp">
       <Filter>Modes</Filter>
+    </ClInclude>
+    <ClInclude Include="Framework\AnimSequencer.hpp">
+      <Filter>Framework</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
