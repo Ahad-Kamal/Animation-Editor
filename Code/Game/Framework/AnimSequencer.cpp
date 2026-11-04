@@ -95,8 +95,15 @@ void AnimSequence::Del( int index )
 		return;
 	}
 
-	m_animation->m_keyframes.erase( m_animation->m_keyframes.begin() + m_selectedFrame );
+	auto animIter = m_animation->m_keyframes.erase( m_animation->m_keyframes.begin() + m_selectedFrame );
 	m_animation->m_frameCount--;
+
+	while( animIter != m_animation->m_keyframes.end() )
+	{
+		animIter->m_frame--;
+		animIter->m_endFrame--;
+		animIter++;
+	}
 
 	m_selectedFrame = -1;
 }
