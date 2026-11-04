@@ -5,8 +5,6 @@
 #include "Engine/Core/StringUtils.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/Renderer/ConstantBuffer.hpp"
-#include "Engine/3DAnimation/FbxUtills.hpp"
-#include "Engine/3DAnimation/Skeleton.hpp"
 #include <iostream>
 #include <fstream>
 

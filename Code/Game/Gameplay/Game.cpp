@@ -95,14 +95,7 @@ void Game::Update()
 {
 	float deltaSeconds = static_cast<float>( m_gameClock->GetDeltaSeconds() );
 
-	UpdateStates();
 	UpdateInput();
-
-	if( m_currentState == GAME_STATE_ATTRACT )
-	{
-		UpdateAttractMode( deltaSeconds );
-		return;
-	}
 
 	if( m_currentMode == Mode::VIEW_MODE )
 	{
@@ -128,12 +121,6 @@ void Game::Update()
 //-----------------------------------------------------------------------------------------------
 void Game::Render() const
 {
-	if( m_currentState == GAME_STATE_ATTRACT )
-	{
-		RenderAttractMode();
-		return;
-	}
-
 	if( m_currentMode == Mode::VIEW_MODE )
 	{
 		RenderViewMode();
@@ -165,54 +152,6 @@ void Game::Shutdown()
 	m_gameClock = nullptr;
 
 	g_engine->m_devConsole->ClearLog();
-}
-
-void Game::UpdateStates()
-{
-	if( m_currentState != m_nextState )
-	{
-		if( m_currentState != GAME_STATE_INVALID )
-		{
-
-		}
-		if( m_nextState == GAME_STATE_PLAY )
-		{
-			
-		}
-		if( m_nextState == GAME_STATE_ATTRACT )
-		{
-			
-		}
-
-		m_currentState = m_nextState;
-	}
-}
-
-//-----------------------------------------------------------------------------------------------
-void Game::UpdateAttractMode( [[maybe_unused]] float deltaSeconds )
-{
-	
-}
-
-//-----------------------------------------------------------------------------------------------
-void Game::RenderAttractMode() const
-{
-	g_engine->m_render->BeginCamera( *m_screenCamera );
-
-	// Draw Text
-	std::vector<Vertex> textStarshipDropShadowVerts;
-	AddVertsForTextTriangles2D( textStarshipDropShadowVerts, "Attract", Vec2( 600.f, 700.f ), 40.f, Rgba8( 255, 0, 0 ) );
-	g_engine->m_render->SetModelConstants();
-	g_engine->m_render->SetBlendStateIfChanged();
-	g_engine->m_render->BindTexture( nullptr );
-	g_engine->m_render->DrawVertexArray( (int)textStarshipDropShadowVerts.size(), textStarshipDropShadowVerts.data() );
-
-	std::vector<Vertex> textGoldDropShadowVerts;
-	AddVertsForTextTriangles2D( textGoldDropShadowVerts, "Screen", Vec2( 800.f, 700.f ), 40.f, Rgba8( 0, 0, 255 ) );
-	g_engine->m_render->SetModelConstants();
-	g_engine->m_render->SetBlendStateIfChanged();
-	g_engine->m_render->BindTexture( nullptr );
-	g_engine->m_render->DrawVertexArray( (int)textGoldDropShadowVerts.size(), textGoldDropShadowVerts.data() );
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -597,11 +536,6 @@ void Game::DebugLoadModel( std::string const& filePath, Vec3 const& camPosition,
 //-----------------------------------------------------------------------------------------------
 void Game::UpdateInput()
 {
-	if( m_currentState != GAME_STATE_PLAY )
-	{
-		return;
-	}
-
 	InputSystem* input = g_engine->m_input;
 
 	if( input->m_cursorState.m_cursorMode == CursorMode::POINTER && input->WasKeyJustPressed( KEYCODE_LEFT_MOUSE ) )

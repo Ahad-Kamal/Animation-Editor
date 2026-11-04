@@ -64,13 +64,8 @@ void App::RunFrame()
 	Update();		
 	DebugRenderBeginFrame();
 	Render();		
-
-	if( g_game->m_currentState != GAME_STATE_ATTRACT )
-	{
-		DebugRenderWorld( *g_game->m_worldCamera );
-		DebugRenderScreen( *g_game->m_screenCamera );
-	}
-
+	DebugRenderWorld( *g_game->m_worldCamera );
+	DebugRenderScreen( *g_game->m_screenCamera );
 	DebugRenderEndFrame();
 
 	if( g_engine->m_devConsole->IsOpen() )
@@ -91,14 +86,10 @@ void App::Update()
 {
 	g_engine->m_input->BeginFrame();
 
-	if( g_game->m_currentState == GAME_STATE_ATTRACT || g_engine->m_devConsole->IsOpen() || !g_engine->m_input->IsWindowActive() )
+	if( g_engine->m_devConsole->IsOpen() || !g_engine->m_input->IsWindowActive() )
 	{
 		g_engine->m_input->SetCursorMode( CursorMode::POINTER );
 	}
-	//else if( !g_engine->m_devConsole->IsOpen() /*&& !g_game->m_showGUI*/ )
-	//{
-	//	g_engine->m_input->SetCursorMode( CursorMode::FPS );
-	//}
 
 	if( m_pauseNextFrame )
 	{
@@ -143,27 +134,17 @@ bool App::EventQuit( [[maybe_unused]] EventArgs& args )
 //-----------------------------------------------------------------------------------------------
 void App::UpdateKeyboardInput()
 {
-	if(g_game->m_currentState == GAME_STATE_ATTRACT && ( g_engine->m_input->WasKeyJustPressed( ' ' ) || g_engine->m_input->WasKeyJustPressed( 'N' ) ) )
-	{
-		g_game->m_nextState = GAME_STATE_PLAY;
-	}
-
-	if( g_game->m_currentState == GAME_STATE_PLAY && g_engine->m_input->WasKeyJustPressed( KEYCODE_F8 ) )
+	if( g_engine->m_input->WasKeyJustPressed( KEYCODE_F8 ) )
 	{
 		RestartGame();
 	}
 
-	if( g_game->m_currentState == GAME_STATE_PLAY && g_engine->m_input->WasKeyJustPressed( KEYCODE_ESC ) )
+	if( g_engine->m_input->WasKeyJustPressed( KEYCODE_ESC ) )
 	{
 		m_isQuitting = true;
 	}
 
-	if( g_game->m_currentState == GAME_STATE_ATTRACT && g_engine->m_input->WasKeyJustPressed( KEYCODE_ESC ) )
-	{
-		m_isQuitting = true;
-	}
-
-	if( g_game->m_currentState == GAME_STATE_PLAY && g_engine->m_input->WasKeyJustPressed( 'P' ) )
+	if( g_engine->m_input->WasKeyJustPressed( 'P' ) )
 	{
 		if( !m_isPaused )
 		{
@@ -178,31 +159,31 @@ void App::UpdateKeyboardInput()
 		}
 	}
 
-	if( g_game->m_currentState == GAME_STATE_PLAY && g_engine->m_input->WasKeyJustPressed( 'T' ) )
+	if( g_engine->m_input->WasKeyJustPressed( 'T' ) )
 	{
 		m_isSlowMo = true;
 		g_game->m_gameClock->SetTimeScale( 0.1 );
 	}
 
-	if( g_game->m_currentState == GAME_STATE_PLAY && g_engine->m_input->WasKeyJustReleased( 'T' ) )
+	if( g_engine->m_input->WasKeyJustReleased( 'T' ) )
 	{
 		m_isSlowMo = false;
 		g_game->m_gameClock->SetTimeScale( 1.0 );
 	}
 
-	if( g_game->m_currentState == GAME_STATE_PLAY && g_engine->m_input->WasKeyJustPressed( 'Y' ) )
+	if( g_engine->m_input->WasKeyJustPressed( 'Y' ) )
 	{
 		m_isFastMo = true;
 		g_game->m_gameClock->SetTimeScale( 4.0 );
 	}
 
-	if( g_game->m_currentState == GAME_STATE_PLAY && g_engine->m_input->WasKeyJustReleased( 'Y' ) )
+	if( g_engine->m_input->WasKeyJustReleased( 'Y' ) )
 	{
 		m_isFastMo = false;
 		g_game->m_gameClock->SetTimeScale( 1.0 );
 	}
 
-	if( g_game->m_currentState == GAME_STATE_PLAY && g_engine->m_input->WasKeyJustPressed( 'O' ) )
+	if( g_engine->m_input->WasKeyJustPressed( 'O' ) )
 	{
 		if( !m_isPaused )
 		{

@@ -32,10 +32,7 @@ void Player::Update( [[maybe_unused]] float deltaSeconds )
 	float systemDeltaSeconds = static_cast<float>( Clock::GetSystemClock().GetDeltaSeconds() );
 	m_position += m_velocity;
 
-	if( g_game->m_currentState == GAME_STATE_PLAY )
-	{
-		CameraControls( systemDeltaSeconds );
-	}
+	CameraControls( systemDeltaSeconds );
 
 	g_game->m_worldCamera->SetPosition( m_position );
 	g_game->m_worldCamera->SetOrientation( m_orientation );
@@ -261,10 +258,6 @@ void Player::PanCamera()
 //-----------------------------------------------------------------------------------------------
 bool Player::Event_MouseScrolled( EventArgs& args )
 {
-	if( g_game->m_currentState != GAME_STATE_PLAY )
-	{
-		return false;
-	}
 	if( g_engine->m_input->IsKeyDown( KEYCODE_MIDDLE_MOUSE ) )
 	{
 		return false;

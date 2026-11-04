@@ -54,10 +54,6 @@ public:
 	void Shutdown();
 
 private:
-	void UpdateStates();
-	void UpdateAttractMode( float deltaSeconds );
-	void RenderAttractMode() const;
-
 	void UpdateViewMode( float deltaSeconds );
 	void RenderViewMode() const;
 	void UpdateViewModeGUI();
@@ -99,8 +95,7 @@ private:
 
 	void FbxTesting();
 
-public:
-	
+public:	
 	ViewMode	m_viewMode;
 	PoseMode	m_poseMode;
 	AnimMode	m_animMode;
@@ -123,9 +118,6 @@ public:
 	Camera*		m_screenCamera;
 
 	Clock*		m_gameClock;
-
-	GameState	m_currentState = GAME_STATE_INVALID;
-	GameState	m_nextState = GAME_STATE_PLAY;
 	Mode		m_currentMode = Mode::VIEW_MODE;
 
 	int m_debugID = 0;
