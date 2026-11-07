@@ -1,5 +1,6 @@
 #include "Game/Framework/AnimSequencer.hpp"
 #include <algorithm>
+#include "Engine/Core/Engine.hpp"
 
 
 //-----------------------------------------------------------------------------------------------
@@ -183,15 +184,55 @@ void AnimSequence::CustomDraw( int index, ImDrawList* draw_list, const ImRect& r
 		float mouseDistance = sqrtf( ( io.MousePos.x - markerCenter.x ) * ( io.MousePos.x - markerCenter.x ) +
 			( io.MousePos.y - markerCenter.y ) * ( io.MousePos.y - markerCenter.y ) );
 
+		InputSystem* input = g_engine->m_input;
+		bool isCtrlDown = input->IsKeyDown( KEYCODE_CTRL );
+		bool isShiftDown = input->IsKeyDown( KEYCODE_SHIFT );
+
 		if( mouseDistance <= markerSize + 1.f && ImGui::IsMouseClicked( ImGuiMouseButton_Left ) )
 		{
-			if( indexFound )
+			if( isCtrlDown && isShiftDown )
+			{
+				m_selectedFrames.clear();
+				m_selectedFrames.push_back( frameIndex );
+			}
+			else if( m_selectedFrames.size() == 1 && isShiftDown )
+			{
+				int selectedFrame = m_selectedFrames[ 0 ];
+				if( frameIndex < selectedFrame )
+				{
+					m_selectedFrames.clear();
+					for( int i = frameIndex; i <= selectedFrame; i++ )
+					{
+						m_selectedFrames.push_back( i );
+					}
+				}
+				else if( frameIndex > selectedFrame )
+				{
+					m_selectedFrames.clear();
+					for( int i = selectedFrame; i <= frameIndex; i++ )
+					{
+						m_selectedFrames.push_back( i );
+					}
+				}
+			}
+			else if( indexFound && isCtrlDown )
 			{
 				m_selectedFrames.erase( animIter );
 				markerColor = IM_COL32( 0, 255, 255, 255 );
 			}
+			else if( indexFound )
+			{
+				m_selectedFrames.clear();
+				m_selectedFrames.push_back( frameIndex );
+				markerColor = IM_COL32( 0, 255, 255, 255 );
+			}
+			else if( isCtrlDown )
+			{
+				m_selectedFrames.push_back( frameIndex );
+			}
 			else
 			{
+				m_selectedFrames.clear();
 				m_selectedFrames.push_back( frameIndex );
 			}
 		}
