@@ -13,6 +13,7 @@ private:
 	virtual int GetFrameMax() const override;
 	virtual int GetItemCount() const override;
 
+	virtual int GetItemTypeCount() const override;
 	virtual const char* GetItemLabel( int index ) const override;
 
 	virtual void Get( int index, int** start, int** end, int* type, unsigned int* color ) override;

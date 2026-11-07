@@ -282,6 +282,7 @@ void AnimMode::UpdateGUI()
 	if( !( m_currentAnimIndex < 0 || m_currentAnimIndex >= m_storedAnimations.size() ) )
 	{
 		sequencer.m_animation = m_storedAnimations[ m_currentAnimIndex ]; 
+		sequencer.m_skeleton = model->m_skeleton;
 		sequencer.m_endFrame = static_cast<int>( sequencer.m_animation->m_frameCount );
 	}
 	static int selectedEntry = -1;

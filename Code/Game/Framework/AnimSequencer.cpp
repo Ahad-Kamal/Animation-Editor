@@ -26,6 +26,12 @@ int AnimSequence::GetItemCount() const
 }
 
 //-----------------------------------------------------------------------------------------------
+int AnimSequence::GetItemTypeCount() const
+{
+	return 0;
+}
+
+//-----------------------------------------------------------------------------------------------
 const char* AnimSequence::GetItemLabel( [[maybe_unused]] int index ) const
 {
 	return "Skeleton";
@@ -67,19 +73,7 @@ void AnimSequence::Get( int index, int** start, int** end, int* type, unsigned i
 //-----------------------------------------------------------------------------------------------
 void AnimSequence::Add( [[maybe_unused]] int type )
 {
-	if( !m_animation || !m_skeleton )
-	{
-		return;
-	}
-
-	Keyframe newFrame = CreateKeyframeFromPose( m_skeleton );
-
-	newFrame.m_frame = m_animation->m_keyframes.back().m_frame + 1;
-	newFrame.m_endFrame = newFrame.m_frame;
-
-	m_animation->m_keyframes.push_back( newFrame );
-
-	m_selectedFrame = static_cast<int>( m_animation->m_keyframes.size() ) - 1;
+	// This function does NOT add keyframes, that would be AnimSequence::Duplicate
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -109,17 +103,29 @@ void AnimSequence::Del( int index )
 }
 
 //-----------------------------------------------------------------------------------------------
-void AnimSequence::Duplicate( int index )
+void AnimSequence::Duplicate( [[maybe_unused]] int index )
 {
-	if( !m_animation || index < 0 || index >= GetItemCount() )
+	if( !m_animation || !m_skeleton )
 	{
 		return;
 	}
 
-	Keyframe dupeFrame = m_animation->m_keyframes[ index ];
-	dupeFrame.m_frame = m_currentFrame;
+	Keyframe newFrame = CreateKeyframeFromPose( m_skeleton );
 
-	m_animation->m_keyframes.push_back( dupeFrame );
+	auto animIter = m_animation->m_keyframes.begin() + m_currentFrame;
+	newFrame.m_frame = animIter->m_frame;
+	newFrame.m_endFrame = animIter->m_endFrame;
+
+	animIter = m_animation->m_keyframes.insert( animIter, newFrame );
+	animIter++;
+	while( animIter != m_animation->m_keyframes.end() )
+	{
+		animIter->m_frame++;
+		animIter->m_endFrame++;
+		animIter++;
+	}
+
+	m_selectedFrame = newFrame.m_frame;
 }
 
 //-----------------------------------------------------------------------------------------------
