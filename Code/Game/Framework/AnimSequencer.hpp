@@ -29,7 +29,7 @@ public:
 	Skeleton* m_skeleton = nullptr;
 
 	int m_currentFrame = 0;
-	int m_selectedFrame = -1;
+	std::vector<int> m_selectedFrames;
 
 	int m_startFrame = 0;
 	int m_endFrame = 0;

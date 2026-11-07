@@ -1,4 +1,5 @@
 #include "Game/Framework/AnimSequencer.hpp"
+#include <algorithm>
 
 
 //-----------------------------------------------------------------------------------------------
@@ -16,7 +17,7 @@ int AnimSequence::GetFrameMax() const
 		return 0;
 	}
 
-	return static_cast<int>( m_animation->m_frameCount );
+	return static_cast<int>( m_animation->m_frameCount - 1 );
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -84,22 +85,26 @@ void AnimSequence::Del( int index )
 		return;
 	}
 
-	if( m_selectedFrame < 0 || m_selectedFrame >= static_cast<int>( m_animation->m_keyframes.size() ) )
+	if( m_selectedFrames.empty() )
 	{
 		return;
 	}
 
-	auto animIter = m_animation->m_keyframes.erase( m_animation->m_keyframes.begin() + m_selectedFrame );
-	m_animation->m_frameCount--;
-
-	while( animIter != m_animation->m_keyframes.end() )
+	std::sort( m_selectedFrames.begin(), m_selectedFrames.end() );
+	for( int i = static_cast<int>( m_selectedFrames.size() ) - 1; i >= 0; i-- )
 	{
-		animIter->m_frame--;
-		animIter->m_endFrame--;
-		animIter++;
+		auto animIter = m_animation->m_keyframes.erase( m_animation->m_keyframes.begin() + m_selectedFrames[ i ] );
+		
+		while( animIter != m_animation->m_keyframes.end() )
+		{
+			animIter->m_frame--;
+			animIter->m_endFrame--;
+			animIter++;
+		}
 	}
 
-	m_selectedFrame = -1;
+	m_animation->m_frameCount -= static_cast<unsigned int>( m_selectedFrames.size() );
+	m_selectedFrames.clear();
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -125,7 +130,7 @@ void AnimSequence::Duplicate( [[maybe_unused]] int index )
 		animIter++;
 	}
 
-	m_selectedFrame = newFrame.m_frame;
+	m_selectedFrames.push_back( newFrame.m_frame );
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -168,17 +173,29 @@ void AnimSequence::CustomDraw( int index, ImDrawList* draw_list, const ImRect& r
 		Vec2 markerCenter( markerXPos, centerYPos );
 
 		float markerSize = ( frameWidth * 0.4f < 6.f ) ? frameWidth * 0.4f : 6.f;
-		ImU32 markerColor = ( frameIndex == m_selectedFrame ) ? IM_COL32( 255, 200, 50, 255 ) : IM_COL32( 0, 255, 255, 255 );
 
 		// Marker selection
+		ImU32 markerColor;
+		auto animIter = std::find( m_selectedFrames.begin(), m_selectedFrames.end(), frameIndex );
+		bool indexFound = ( animIter != m_selectedFrames.end() ) ? true : false;
+
 		ImGuiIO& io = ImGui::GetIO();
 		float mouseDistance = sqrtf( ( io.MousePos.x - markerCenter.x ) * ( io.MousePos.x - markerCenter.x ) +
 			( io.MousePos.y - markerCenter.y ) * ( io.MousePos.y - markerCenter.y ) );
 
-		if( mouseDistance <= markerSize + 3.f && ImGui::IsMouseClicked( ImGuiMouseButton_Left ) )
+		if( mouseDistance <= markerSize + 1.f && ImGui::IsMouseClicked( ImGuiMouseButton_Left ) )
 		{
-			m_selectedFrame = frameIndex;
+			if( indexFound )
+			{
+				m_selectedFrames.erase( animIter );
+				markerColor = IM_COL32( 0, 255, 255, 255 );
+			}
+			else
+			{
+				m_selectedFrames.push_back( frameIndex );
+			}
 		}
+		markerColor = ( indexFound ) ? IM_COL32( 255, 200, 50, 255 ) : IM_COL32( 0, 255, 255, 255 );
 
 		// Marker drawing
 		draw_list->AddQuadFilled( ImVec2( markerCenter.x, markerCenter.y + markerSize ),
