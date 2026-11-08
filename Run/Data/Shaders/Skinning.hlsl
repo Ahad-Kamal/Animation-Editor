@@ -202,10 +202,11 @@ float4 PixelMain( PixelInput input ) : SV_Target0
 	
 	// Lighting Setup
 	float3 pixelToCameraNormal = normalize( c_cameraPosition - worldPosition );
-    //float ambientLight = c_ambientIntensity;
-	float ambientLight = 0.5f;
-	float3 totalDiffuseLighting = float3( 0.f, 0.f, 0.f );
-	float3 totalSpecularLighting = float3( 0.f, 0.f, 0.f );
+    float ambientLight = 0.1f;
+    float3 ambientColor = float3( ambientLight, ambientLight, ambientLight );
+
+    float3 totalDiffuseLighting = ambientColor;
+    float3 totalSpecularLighting = float3( 0.f, 0.f, 0.f );
 	float specularExponent = RangeMap( glossiness, 0.f, 1.f, 1.f, 32.f );
 	float3 emissiveLighting = emissive * diffuseTexel.rgb;
 	
@@ -230,7 +231,7 @@ float4 PixelMain( PixelInput input ) : SV_Target0
         totalSpecularLighting += sunColor * sunSpecularStrength;
     }
 	
-    float4 lightColor = float4( ( ambientLight + sunlightStrength ) * sunColor, 1 );
+    //float4 lightColor = float4( ( ambientLight + sunlightStrength ) * sunColor, 1 );
 	
 	int numLights = min( c_numLights, MAX_LIGHTS );
 	// Point Lights and Spotlights
@@ -270,7 +271,7 @@ float4 PixelMain( PixelInput input ) : SV_Target0
 	}
 	
     // Final Color
-	float3 finalColorRGB = ( diffuseColor.rgb * saturate( totalDiffuseLighting ) ) + ( lightColor.rgb * saturate( totalSpecularLighting ) ) + emissiveLighting;
+    float3 finalColorRGB = ( diffuseColor.rgb * saturate( totalDiffuseLighting ) ) + ( sunColor * saturate( totalSpecularLighting ) ) + emissiveLighting;
     float4 finalColor = float4( finalColorRGB, diffuseColor.a );
 	clip( finalColor.a - 0.01f );	
 	
@@ -315,7 +316,8 @@ float4 PixelMain( PixelInput input ) : SV_Target0
     }
     else if( c_debugID == 10 )
     {
-        finalColor.rgb = EncodeXYZtoRGB( lightColor.xyz );
+		float directionalLight = sunIntensity * saturate( dot( input.worldNormal, -c_sunDirection ) );
+        finalColor.rgb = saturate( ambientColor + directionalLight );
     }
     else if( c_debugID == 11 )
     {

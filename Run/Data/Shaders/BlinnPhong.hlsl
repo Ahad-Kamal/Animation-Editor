@@ -131,115 +131,115 @@ PixelInput VertexMain( VertexInput input )
 	return vsOutput;
 }
 
-//------------------------------------------------------------------------------------------------
 float4 PixelMain( PixelInput input ) : SV_Target0
 {
 	// Get samples
-	float4 diffuseTexel = diffuseTexture.Sample( diffuseSampler, input.uv );
+    float4 diffuseTexel = diffuseTexture.Sample( diffuseSampler, input.uv );
     float4 normalTexel = normalTexture.Sample( normalSampler, input.uv );
-	float4 specGlossEmitTexel = specGlossEmitTexture.Sample( specGlossEmitSampler, input.uv );
-	float specularity = specGlossEmitTexel.r;
-	float glossiness = specGlossEmitTexel.g;
-	float emissive = specGlossEmitTexel.b;
+    float4 specGlossEmitTexel = specGlossEmitTexture.Sample( specGlossEmitSampler, input.uv );
+    float specularity = specGlossEmitTexel.r;
+    float glossiness = specGlossEmitTexel.g;
+    float emissive = specGlossEmitTexel.b;
 	
 	// Diffuse color
-	float4 surfaceColor = input.color;
-	float4 modelColor = c_modelColor;
-	float4 diffuseColor = diffuseTexel * surfaceColor * modelColor;
+    float4 surfaceColor = input.color;
+    float4 modelColor = c_modelColor;
+    float4 diffuseColor = diffuseTexel * surfaceColor * modelColor;
 
 	// TBN to World
-	float3 worldPosition = input.worldPosition;
+    float3 worldPosition = input.worldPosition;
     float3 worldTangent = normalize( input.worldTangent );
     float3 worldBitangent = normalize( input.worldBitangent );
     float3 worldNormal = normalize( input.worldNormal );
     float3x3 tbnToWorld = float3x3( worldTangent, worldBitangent, worldNormal );
 
 	// Micro normals
-	float3 tbnMicroNormal = normalize( DecodeRGBtoXYZ( normalTexel.rgb ) );
-    float3 worldMicroNormal = mul( tbnMicroNormal, tbnToWorld );	
+    float3 tbnMicroNormal = normalize( DecodeRGBtoXYZ( normalTexel.rgb ) );
+    float3 worldMicroNormal = mul( tbnMicroNormal, tbnToWorld );
 	
 	// Lighting Setup
-	float3 pixelToCameraNormal = normalize( c_cameraPosition - worldPosition );
-    //float ambientLight = c_ambientIntensity;
-	float ambientLight = 0.5f;
-	float3 totalDiffuseLighting = float3( 0.f, 0.f, 0.f );
-	float3 totalSpecularLighting = float3( 0.f, 0.f, 0.f );
-	float specularExponent = RangeMap( glossiness, 0.f, 1.f, 1.f, 32.f );
-	float3 emissiveLighting = emissive * diffuseTexel.rgb;
+    float3 pixelToCameraNormal = normalize( c_cameraPosition - worldPosition );
+    float ambientLight = 0.1f;
+    float3 ambientColor = float3( ambientLight, ambientLight, ambientLight );
+
+    float3 totalDiffuseLighting = ambientColor;
+    float3 totalSpecularLighting = float3( 0.f, 0.f, 0.f );
+    float specularExponent = RangeMap( glossiness, 0.f, 1.f, 1.f, 32.f );
+    float3 emissiveLighting = emissive * diffuseTexel.rgb;
 	
 	// Sunlight (Diffuse)
-	float3 sunColor = c_sunColor.rgb;
-	float sunIntensity = c_sunColor.a;
-	float3 pixelToLightNormal = -c_sunDirection;
-	float sunlightStrength = sunIntensity * saturate( dot( worldMicroNormal, pixelToLightNormal ) );
+    float3 sunColor = c_sunColor.rgb;
+    float sunIntensity = c_sunColor.a;
+    float3 pixelToLightNormal = -c_sunDirection;
+    float sunlightStrength = sunIntensity * saturate( dot( worldMicroNormal, pixelToLightNormal ) );
 	
-	if( c_debugID != 13 )
-	{
-		totalDiffuseLighting += sunColor * sunlightStrength;	  
-	}
+    if( c_debugID != 13 )
+    {
+        totalDiffuseLighting += sunColor * sunlightStrength;
+    }
 	
 	// Sunlight (Specular)
-	float3 halfNormal = normalize( pixelToLightNormal + pixelToCameraNormal );
+    float3 halfNormal = normalize( pixelToLightNormal + pixelToCameraNormal );
     float sunSpecularDotProduct = saturate( dot( worldMicroNormal, halfNormal ) );
-	float sunSpecularStrength = sunIntensity * glossiness * pow( sunSpecularDotProduct, specularExponent );
+    float sunSpecularStrength = sunIntensity * glossiness * pow( sunSpecularDotProduct, specularExponent );
 	
     if( c_debugID != 13 )
     {
         totalSpecularLighting += sunColor * sunSpecularStrength;
     }
 	
-    float4 lightColor = float4( ( ambientLight + sunlightStrength ) * sunColor, 1 );
+    //float4 lightColor = float4( ( ambientLight + sunlightStrength ) * sunColor, 1 );
 	
-	int numLights = min( c_numLights, MAX_LIGHTS );
+    int numLights = min( c_numLights, MAX_LIGHTS );
 	// Point Lights and Spotlights
-	for( int lightIndex = 0; lightIndex < numLights; lightIndex++ )
-	{
-		float3 lightPosition = c_lights[ lightIndex ].c_position;
-		float4 lightColor = c_lights[ lightIndex ].c_color;
-		float ambience = c_lights[ lightIndex ].c_ambience;
-		float minRadius = c_lights[ lightIndex ].c_minRadius;
-		float maxRadius = c_lights[ lightIndex ].c_maxRadius;
-		float3 fwdDirection = c_lights[ lightIndex ].c_fwdDirection;
-		float innerConeThreshold = c_lights[ lightIndex ].c_innerConeThreshold;
-		float outerConeThreshold = c_lights[ lightIndex ].c_outerConeThreshold;
+    for( int lightIndex = 0; lightIndex < numLights; lightIndex++ )
+    {
+        float3 lightPosition = c_lights[ lightIndex ].c_position;
+        float4 lightColor = c_lights[ lightIndex ].c_color;
+        float ambience = c_lights[ lightIndex ].c_ambience;
+        float minRadius = c_lights[ lightIndex ].c_minRadius;
+        float maxRadius = c_lights[ lightIndex ].c_maxRadius;
+        float3 fwdDirection = c_lights[ lightIndex ].c_fwdDirection;
+        float innerConeThreshold = c_lights[ lightIndex ].c_innerConeThreshold;
+        float outerConeThreshold = c_lights[ lightIndex ].c_outerConeThreshold;
 		
 		// Diffuse
-		float3 pixelToLight = lightPosition - worldPosition;
-		float3 pixelToLightNormal = normalize( pixelToLight );
-		float3 lightToPixelNormal = -pixelToLightNormal;
+        float3 pixelToLight = lightPosition - worldPosition;
+        float3 pixelToLightNormal = normalize( pixelToLight );
+        float3 lightToPixelNormal = -pixelToLightNormal;
 		
-		float pixelToLightDistance = length( pixelToLight );
-		float attenuationMultiplier = saturate( RangeMap( pixelToLightDistance, minRadius, maxRadius, 1.f, 0.f ) );
-		attenuationMultiplier = SmoothStep3( attenuationMultiplier );
-		float dirDotFwdValue = saturate( dot( lightToPixelNormal, fwdDirection ) );
-		float penumbraMultiplier = saturate( RangeMap( dirDotFwdValue, innerConeThreshold, outerConeThreshold, 1.f, 0.f ) );
-		penumbraMultiplier = SmoothStep3( penumbraMultiplier );
+        float pixelToLightDistance = length( pixelToLight );
+        float attenuationMultiplier = saturate( RangeMap( pixelToLightDistance, minRadius, maxRadius, 1.f, 0.f ) );
+        attenuationMultiplier = SmoothStep3( attenuationMultiplier );
+        float dirDotFwdValue = saturate( dot( lightToPixelNormal, fwdDirection ) );
+        float penumbraMultiplier = saturate( RangeMap( dirDotFwdValue, innerConeThreshold, outerConeThreshold, 1.f, 0.f ) );
+        penumbraMultiplier = SmoothStep3( penumbraMultiplier );
 		
-		float lightIntensity = attenuationMultiplier * penumbraMultiplier * lightColor.a;
-		totalDiffuseLighting += lightColor.rgb * lightIntensity;
+        float lightIntensity = attenuationMultiplier * penumbraMultiplier * lightColor.a;
+        totalDiffuseLighting += lightColor.rgb * lightIntensity;
 		
 		// Specular
-		float3 lightHalfNormal = normalize( pixelToLightNormal + pixelToCameraNormal );
-		float lightSpecularDotProduct = saturate( dot( worldMicroNormal, lightHalfNormal ) );
-		float lightSpecularStrength = lightColor.a * glossiness * pow( lightSpecularDotProduct, specularExponent );
+        float3 lightHalfNormal = normalize( pixelToLightNormal + pixelToCameraNormal );
+        float lightSpecularDotProduct = saturate( dot( worldMicroNormal, lightHalfNormal ) );
+        float lightSpecularStrength = lightColor.a * glossiness * pow( lightSpecularDotProduct, specularExponent );
 		
-		lightSpecularStrength *= attenuationMultiplier * penumbraMultiplier;
-		totalSpecularLighting += lightColor.rgb * lightSpecularStrength;
-	}
+        lightSpecularStrength *= attenuationMultiplier * penumbraMultiplier;
+        totalSpecularLighting += lightColor.rgb * lightSpecularStrength;
+    }
 	
     // Final Color
-	float3 finalColorRGB = ( diffuseColor.rgb * saturate( totalDiffuseLighting ) ) + ( lightColor.rgb * saturate( totalSpecularLighting ) ) + emissiveLighting;
+    float3 finalColorRGB = ( diffuseColor.rgb * saturate( totalDiffuseLighting ) ) + ( sunColor * saturate( totalSpecularLighting ) ) + emissiveLighting;
     float4 finalColor = float4( finalColorRGB, diffuseColor.a );
-	clip( finalColor.a - 0.01f );	
+    clip( finalColor.a - 0.01f );
 	
 	// Debug modes
-	if( c_debugID == 1 )
+    if( c_debugID == 1 )
     {
-		finalColor = diffuseTexel;
+        finalColor = diffuseTexel;
     }
     else if( c_debugID == 2 )
     {
-		finalColor = normalTexel;
+        finalColor = normalTexel;
     }
     else if( c_debugID == 3 )
     {
@@ -247,15 +247,15 @@ float4 PixelMain( PixelInput input ) : SV_Target0
     }
     else if( c_debugID == 4 )
     {
-		finalColor.rgb = float3( input.uv.x, input.uv.y, 0 );
+        finalColor.rgb = float3( input.uv.x, input.uv.y, 0 );
     }
     else if( c_debugID == 5 )
     {
-		finalColor.rgb = EncodeXYZtoRGB( worldTangent.xyz );
+        finalColor.rgb = EncodeXYZtoRGB( worldTangent.xyz );
     }
     else if( c_debugID == 6 )
     {
-		finalColor.rgb = EncodeXYZtoRGB( worldBitangent.xyz );
+        finalColor.rgb = EncodeXYZtoRGB( worldBitangent.xyz );
     }
     else if( c_debugID == 7 )
     {
@@ -273,20 +273,21 @@ float4 PixelMain( PixelInput input ) : SV_Target0
     }
     else if( c_debugID == 10 )
     {
-        finalColor.rgb = EncodeXYZtoRGB( lightColor.xyz );
+        float directionalLight = sunIntensity * saturate( dot( input.worldNormal, -c_sunDirection ) );
+        finalColor.rgb = saturate( ambientColor + directionalLight );
     }
     else if( c_debugID == 11 )
     {
         finalColor.rgb = totalDiffuseLighting;
     }
-	else if( c_debugID == 12 )
-	{
-		finalColor.rgb = totalSpecularLighting;
-	}
-	else if( c_debugID == 13 )
-	{
-		finalColor.rgb = totalDiffuseLighting + totalSpecularLighting;
-	}
+    else if( c_debugID == 12 )
+    {
+        finalColor.rgb = totalSpecularLighting;
+    }
+    else if( c_debugID == 13 )
+    {
+        finalColor.rgb = totalDiffuseLighting + totalSpecularLighting;
+    }
 	
     return finalColor;
 }
