@@ -29,8 +29,11 @@ public:
 
 	void DeleteKeyframe( int frameNum );
 
+	void CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex, int numFramesToCreate = 1 );
+
 public:
 	Animations m_storedAnimations;
+	std::vector<int> m_selectedFrames;
 	int m_currentAnimIndex = -1;
 	int m_currentFrame = 0;
 	bool m_isPlayback = false;

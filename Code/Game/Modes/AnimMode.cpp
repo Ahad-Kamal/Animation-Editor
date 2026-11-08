@@ -6,6 +6,7 @@
 #include "Engine/Core/Timer.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/3DAnimation/Model.hpp"
+#include "Engine/Math/MathUtils.hpp"
 #include "ThirdParty/DearImGui/imgui.h"
 #include "ThirdParty/DearImGui/imgui_stdlib.h"
 
@@ -251,37 +252,52 @@ void AnimMode::UpdateGUI()
 
 	}
 
-	//---------------------------------------
-	ImGui::Text( "" );
-	if( ImGui::Button( "Add Keyframe" ) )
-	{
-		AddKeyframe();
-	}
-	if( ImGui::Button( "Add Keyframe From Selected Pose" ) )
-	{
-		AddKeyframeFromPose( currentPoseIndex );
-	}
+	////---------------------------------------
+	//ImGui::Text( "" );
+	//if( ImGui::Button( "Add Keyframe" ) )
+	//{
+	//	AddKeyframe();
+	//}
+	//if( ImGui::Button( "Add Keyframe From Selected Pose" ) )
+	//{
+	//	AddKeyframeFromPose( currentPoseIndex );
+	//}
+
+	////---------------------------------------
+	//ImGui::Text( "" );
+	//static int keyframeNum;
+	//ImGui::InputInt( "Keyframe Num", &keyframeNum );
+	//if( ImGui::Button( "Delete Keyframe" ) )
+	//{
+	//	DeleteKeyframe( keyframeNum );
+	//}
 
 	//---------------------------------------
 	ImGui::Text( "" );
-	static int keyframeNum;
-	ImGui::InputInt( "Keyframe Num", &keyframeNum );
-	if( ImGui::Button( "Delete Keyframe" ) )
+	ImGui::Text( "Interpolate Frames" );
+	if( m_selectedFrames.size() != 2 )
 	{
-		DeleteKeyframe( keyframeNum );
+		ImGui::Text( "Select 2 Frames" );
+	}
+	else
+	{
+		int frame1 = m_selectedFrames[ 0 ];
+		int frame2 = m_selectedFrames[ 1 ];
+
+		ImGui::Text( "Frame 1: %d", frame1 );
+		ImGui::Text( "Frame 2: %d", frame2 );
+
+		if( ImGui::Button( "Interpolate" ) )
+		{
+			CreateInterpolatedFrames( frame1, frame2 );
+		}
 	}
 
-	ImGui::End();
-
 	//---------------------------------------
-	ImGui::SetNextWindowSize( ImVec2( 960.f, 400.f ), ImGuiCond_FirstUseEver );
-	ImGui::SetNextWindowPos( ImVec2( 630.f, 700.f ), ImGuiCond_FirstUseEver );
-	ImGui::Begin( "Sequencer", &g_game->m_showGUI );
-
 	static AnimSequence sequencer;
 	if( !( m_currentAnimIndex < 0 || m_currentAnimIndex >= m_storedAnimations.size() ) )
 	{
-		sequencer.m_animation = m_storedAnimations[ m_currentAnimIndex ]; 
+		sequencer.m_animation = m_storedAnimations[ m_currentAnimIndex ];
 		sequencer.m_skeleton = model->m_skeleton;
 		sequencer.m_endFrame = static_cast<int>( sequencer.m_animation->m_frameCount );
 	}
@@ -292,10 +308,18 @@ void AnimMode::UpdateGUI()
 	sequencer.m_currentFrame = m_currentFrame;
 
 	int sequencerSettings = ImSequencer::SEQUENCER_CHANGE_FRAME |
-							ImSequencer::SEQUENCER_ADD |
-							ImSequencer::SEQUENCER_DEL;
+		ImSequencer::SEQUENCER_ADD |
+		ImSequencer::SEQUENCER_DEL;
+
+	ImGui::End();
+
+	//---------------------------------------
+	ImGui::SetNextWindowSize( ImVec2( 960.f, 400.f ), ImGuiCond_FirstUseEver );
+	ImGui::SetNextWindowPos( ImVec2( 630.f, 700.f ), ImGuiCond_FirstUseEver );
+	ImGui::Begin( "Sequencer", &g_game->m_showGUI );
 
 	ImSequencer::Sequencer( &sequencer, &m_currentFrame, &expanded, &selectedEntry, &firstFrame, sequencerSettings );
+	m_selectedFrames = sequencer.m_selectedFrames;
 
 	double time = modelAnimTimer->GetElaspedTime();
 	int playbackFrame = model->m_currentAnimation->GetKeyframeAtTime( time ).m_frame;
@@ -427,4 +451,57 @@ void AnimMode::DeleteKeyframe( int frameNum )
 	auto iter = currentAnim->m_keyframes.begin() + frameNum;
 	currentAnim->m_keyframes.erase( iter );
 	m_storedAnimations[ m_currentAnimIndex ]->m_frameCount--;
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex, [[maybe_unused]] int numFramesToCreate /*= 1*/ )
+{
+	AnimationClip* animation = m_storedAnimations[ m_currentAnimIndex ];
+	Skeleton* skeleton = g_game->m_model->m_skeleton;
+
+	if( !skeleton || !animation )
+	{
+		return;
+	}
+
+	Keyframe newKeyframe;
+	Keyframe frameStart = animation->m_keyframes[ frameStartIndex ];
+	Keyframe frameEnd = animation->m_keyframes[ frameEndIndex ];
+
+	for( int jointIndex = 0; jointIndex < skeleton->m_boneList.size(); jointIndex++ )
+	{
+		JointPose startingPose = frameStart.m_jointPoses[ jointIndex ];
+		JointPose endingPose = frameEnd.m_jointPoses[ jointIndex ];
+
+		Vec3 startingPosition = startingPose.m_position;
+		Quaternion startingRotation = startingPose.m_orientation;
+		float startingScale = startingPose.m_scale;
+
+		Vec3 endingPosition = endingPose.m_position;
+		Quaternion endingRotation = endingPose.m_orientation;
+		float endingScale = endingPose.m_scale;
+
+		Vec3 newPosition = Interpolate( startingPosition, endingPosition, 0.5f );
+		Quaternion newRotation = NInterpolate( startingRotation, endingRotation, 0.5f );
+		float newScale = Interpolate( startingScale, endingScale, 0.5f );
+
+		JointPose newPose = JointPose( skeleton->m_boneList[ jointIndex ]->m_name, newPosition, newRotation, newScale );
+		newKeyframe.m_jointPoses.push_back( newPose );
+	}
+
+	auto animIter = animation->m_keyframes.begin() + frameEndIndex;
+	newKeyframe.m_frame = animIter->m_frame;
+	newKeyframe.m_endFrame = animIter->m_endFrame;
+
+	animIter = animation->m_keyframes.insert( animIter, newKeyframe );
+	animIter++;
+	while( animIter != animation->m_keyframes.end() )
+	{
+		animIter->m_frame++;
+		animIter->m_endFrame++;
+		animIter++;
+	}
+
+	m_selectedFrames.push_back( newKeyframe.m_frame );
+	animation->m_frameCount++;
 }

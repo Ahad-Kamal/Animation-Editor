@@ -132,6 +132,7 @@ void AnimSequence::Duplicate( [[maybe_unused]] int index )
 	}
 
 	m_selectedFrames.push_back( newFrame.m_frame );
+	m_animation->m_frameCount++;
 }
 
 //-----------------------------------------------------------------------------------------------
