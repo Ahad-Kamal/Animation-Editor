@@ -287,9 +287,12 @@ void AnimMode::UpdateGUI()
 		ImGui::Text( "Frame 1: %d", frame1 );
 		ImGui::Text( "Frame 2: %d", frame2 );
 
+		static int numFrames = 1;
+		ImGui::SliderInt( "Number of frames to insert:", &numFrames, 1, 10 );
+
 		if( ImGui::Button( "Interpolate" ) )
 		{
-			CreateInterpolatedFrames( frame1, frame2 );
+			CreateInterpolatedFrames( frame1, frame2, numFrames );
 		}
 	}
 
@@ -330,6 +333,8 @@ void AnimMode::UpdateGUI()
 			m_isPlayback = false;
 		}
 	}
+
+	m_currentFrame = GetClamped( m_currentFrame, 0, m_storedAnimations[ m_currentAnimIndex ]->m_frameCount );
 
 	ImGui::End();
 }
@@ -454,7 +459,7 @@ void AnimMode::DeleteKeyframe( int frameNum )
 }
 
 //-----------------------------------------------------------------------------------------------
-void AnimMode::CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex, [[maybe_unused]] int numFramesToCreate /*= 1*/ )
+void AnimMode::CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex, int numFramesToCreate /*= 1*/ )
 {
 	AnimationClip* animation = m_storedAnimations[ m_currentAnimIndex ];
 	Skeleton* skeleton = g_game->m_model->m_skeleton;
@@ -464,44 +469,51 @@ void AnimMode::CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex,
 		return;
 	}
 
-	Keyframe newKeyframe;
 	Keyframe frameStart = animation->m_keyframes[ frameStartIndex ];
 	Keyframe frameEnd = animation->m_keyframes[ frameEndIndex ];
 
-	for( int jointIndex = 0; jointIndex < skeleton->m_boneList.size(); jointIndex++ )
+	float interpFraction = 1.f / ( static_cast<float>( numFramesToCreate + 1 ) );
+	float t = interpFraction;
+
+	for( int frameIndex = 0; frameIndex < numFramesToCreate; frameIndex++ )
 	{
-		JointPose startingPose = frameStart.m_jointPoses[ jointIndex ];
-		JointPose endingPose = frameEnd.m_jointPoses[ jointIndex ];
+		Keyframe newKeyframe;
+		for( int jointIndex = 0; jointIndex < skeleton->m_boneList.size(); jointIndex++ )
+		{
+			JointPose startingPose = frameStart.m_jointPoses[ jointIndex ];
+			JointPose endingPose = frameEnd.m_jointPoses[ jointIndex ];
 
-		Vec3 startingPosition = startingPose.m_position;
-		Quaternion startingRotation = startingPose.m_orientation;
-		float startingScale = startingPose.m_scale;
+			Vec3 startingPosition = startingPose.m_position;
+			Quaternion startingRotation = startingPose.m_orientation;
+			float startingScale = startingPose.m_scale;
 
-		Vec3 endingPosition = endingPose.m_position;
-		Quaternion endingRotation = endingPose.m_orientation;
-		float endingScale = endingPose.m_scale;
+			Vec3 endingPosition = endingPose.m_position;
+			Quaternion endingRotation = endingPose.m_orientation;
+			float endingScale = endingPose.m_scale;
 
-		Vec3 newPosition = Interpolate( startingPosition, endingPosition, 0.5f );
-		Quaternion newRotation = NInterpolate( startingRotation, endingRotation, 0.5f );
-		float newScale = Interpolate( startingScale, endingScale, 0.5f );
+			Vec3 newPosition = Interpolate( startingPosition, endingPosition, t );
+			Quaternion newRotation = NInterpolate( startingRotation, endingRotation, t );
+			float newScale = Interpolate( startingScale, endingScale, t );
 
-		JointPose newPose = JointPose( skeleton->m_boneList[ jointIndex ]->m_name, newPosition, newRotation, newScale );
-		newKeyframe.m_jointPoses.push_back( newPose );
-	}
+			JointPose newPose = JointPose( skeleton->m_boneList[ jointIndex ]->m_name, newPosition, newRotation, newScale );
+			newKeyframe.m_jointPoses.push_back( newPose );
+		}
 
-	auto animIter = animation->m_keyframes.begin() + frameEndIndex;
-	newKeyframe.m_frame = animIter->m_frame;
-	newKeyframe.m_endFrame = animIter->m_endFrame;
+		auto animIter = animation->m_keyframes.begin() + frameEndIndex;
+		newKeyframe.m_frame = animIter->m_frame;
+		newKeyframe.m_endFrame = animIter->m_endFrame;
 
-	animIter = animation->m_keyframes.insert( animIter, newKeyframe );
-	animIter++;
-	while( animIter != animation->m_keyframes.end() )
-	{
-		animIter->m_frame++;
-		animIter->m_endFrame++;
+		animIter = animation->m_keyframes.insert( animIter, newKeyframe );
 		animIter++;
-	}
+		while( animIter != animation->m_keyframes.end() )
+		{
+			animIter->m_frame++;
+			animIter->m_endFrame++;
+			animIter++;
+		}
 
-	m_selectedFrames.push_back( newKeyframe.m_frame );
-	animation->m_frameCount++;
+		animation->m_frameCount++;
+		t += interpFraction;
+		frameEndIndex++;
+	}
 }

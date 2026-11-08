@@ -147,7 +147,7 @@ size_t AnimSequence::GetCustomHeight( int index )
 }
 
 //-----------------------------------------------------------------------------------------------
-void AnimSequence::CustomDraw( int index, ImDrawList* draw_list, const ImRect& rc, [[maybe_unused]] const ImRect& legendRect, [[maybe_unused]] const ImRect& clippingRect, [[maybe_unused]] const ImRect& legendClippingRect )
+void AnimSequence::CustomDraw( int index, ImDrawList* draw_list, const ImRect& rc, [[maybe_unused]] const ImRect& legendRect, const ImRect& clippingRect, [[maybe_unused]] const ImRect& legendClippingRect )
 {
 	if( !m_animation || index != 0 )
 	{
@@ -166,6 +166,12 @@ void AnimSequence::CustomDraw( int index, ImDrawList* draw_list, const ImRect& r
 	float rowHeight = rc.GetHeight() - static_cast<float>( GetCustomHeight( index ) );
 	//float centerYPos = ( rc.Min.y + rc.Max.y ) * 0.5f;
 	float centerYPos = rc.Min.y + ( rowHeight * 0.5f );
+
+	draw_list->PushClipRect(
+		ImVec2( clippingRect.Min.x, -FLT_MAX  ),
+		ImVec2( clippingRect.Max.x, FLT_MAX  ),
+		true
+	);
 
 	for( int frameIndex = 0; frameIndex < static_cast<int>( m_animation->m_keyframes.size() ); frameIndex++ )
 	{
@@ -246,4 +252,6 @@ void AnimSequence::CustomDraw( int index, ImDrawList* draw_list, const ImRect& r
 			ImVec2( markerCenter.x - markerSize, markerCenter.y ),
 			markerColor );
 	}
+
+	draw_list->PopClipRect();
 }
