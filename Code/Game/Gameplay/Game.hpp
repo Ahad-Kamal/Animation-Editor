@@ -31,12 +31,14 @@ class BillboardText;
 class Model;
 class Timer;
 class Bone;
+class NamedStrings;
 struct SkinnedVertex;
 
 //-----------------------------------------------------------------------------------------------
 extern Game* g_game;
 extern RandomNumberGenerator* g_rng;
 extern BitmapFont* g_bitmapFont;
+extern NamedStrings* g_blackboard;
 
 //-----------------------------------------------------------------------------------------------
 class Game

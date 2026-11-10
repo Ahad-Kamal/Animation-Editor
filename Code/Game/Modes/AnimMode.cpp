@@ -30,7 +30,7 @@ void AnimMode::Update( [[maybe_unused]] float deltaSeconds )
 			m_isUnpausing = false;
 		}
 	}
-	else
+	else if( modelAnimTimer )
 	{
 		model->EvaluateAnimAtFrameNum( m_currentFrame );
 	}
@@ -324,17 +324,24 @@ void AnimMode::UpdateGUI()
 	ImSequencer::Sequencer( &sequencer, &m_currentFrame, &expanded, &selectedEntry, &firstFrame, sequencerSettings );
 	m_selectedFrames = sequencer.m_selectedFrames;
 
-	double time = modelAnimTimer->GetElaspedTime();
-	int playbackFrame = model->m_currentAnimation->GetKeyframeAtTime( time ).m_frame;
-	if( !skipFrameCheck && m_currentFrame != playbackFrame )
+	if( modelAnimTimer )
 	{
-		if( !m_isUnpausing )
+		double time = modelAnimTimer->GetElaspedTime();
+		int playbackFrame = model->m_currentAnimation->GetKeyframeAtTime( time ).m_frame;
+
+		if( !skipFrameCheck && m_currentFrame != playbackFrame )
 		{
-			m_isPlayback = false;
+			if( !m_isUnpausing )
+			{
+				m_isPlayback = false;
+			}
 		}
 	}
 
-	m_currentFrame = GetClamped( m_currentFrame, 0, m_storedAnimations[ m_currentAnimIndex ]->m_frameCount );
+	if( m_currentAnimIndex > -1 && m_currentAnimIndex < m_storedAnimations.size() )
+	{
+		m_currentFrame = GetClamped( m_currentFrame, 0, m_storedAnimations[ m_currentAnimIndex ]->m_frameCount );
+	}
 
 	ImGui::End();
 }

@@ -46,13 +46,13 @@ extern Vec3 g_sunDirection;
 extern std::vector<Light> g_lights;
 
 //-----------------------------------------------------------------------------------------------
-struct BoneConstants
+struct AnimationConstants
 {
 	Mat44 c_skinningMatrices[ 256 ];
 	int c_numBones;
 	float BONE_EMPTY_PADDING[ 3 ];
 };
-static BoneConstants s_boneConstants;
+static AnimationConstants s_boneConstants;
 static const int k_boneConstantSlot = 9;
 extern ConstantBuffer* g_boneCBO;
 

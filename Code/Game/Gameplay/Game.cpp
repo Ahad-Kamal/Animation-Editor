@@ -8,6 +8,8 @@
 #include "Engine/Core/StringUtils.hpp"
 #include "Engine/Core/ObjUtils.hpp"
 #include "Engine/Core/Timer.hpp"
+#include "Engine/Core/NamedStrings.hpp"
+#include "Engine/Core/XmlUtils.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
 #include "Engine/Math/MathUtils.hpp"
 #include "Engine/Math/AABB2.hpp"
@@ -28,6 +30,7 @@
 Game* g_game = nullptr;
 RandomNumberGenerator* g_rng = nullptr;
 BitmapFont* g_bitmapFont = nullptr;
+NamedStrings* g_blackboard = nullptr;
 
 //-----------------------------------------------------------------------------------------------
 Game::Game()
@@ -66,6 +69,12 @@ void Game::Startup()
 	CreateBoneCBO();
 	CreateWindowCBO();
 	SetWindowConstants();
+
+	g_blackboard = new NamedStrings();
+	XmlDocument gameConfig;
+	gameConfig.LoadFile( "Data/GameConfig.xml" );
+	XmlElement* gameConfigElement = gameConfig.FirstChildElement();
+	g_blackboard->PopulateFromXmlElementAttributes( *gameConfigElement );
 
 	g_bitmapFont = g_engine->m_render->CreateOrGetBitmapFont( "Data/Images/SquirrelFixedFont" );
 	g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
@@ -508,7 +517,13 @@ void Game::LoadModel()
 			m_model->m_skeleton->SetToBindPose();
 			//m_model->m_skeleton->CreateJointsAndBones( m_jointRadius, m_boneRadius, m_selectedBoneIndex );
 			m_model->m_skeleton->SetAllIKTargetsToJoint();
+
+			if( m_model->m_mesh->m_vertices.size() > g_blackboard->GetValue( "maxVertexAmt", INT_MAX ) )
+			{
+				ERROR_RECOVERABLE( "WARNING: This model contains a large number of vertices, performance may be affected" );
+			}
 		}
+
 	}
 }
 
@@ -520,17 +535,22 @@ void Game::DebugLoadModel( std::string const& filePath, Vec3 const& camPosition,
 	{
 		m_model->m_skeleton->SetToBindPose();
 		m_model->m_skeleton->SetAllIKTargetsToJoint();
+
+		if( m_model->m_mesh->m_vertices.size() > g_blackboard->GetValue( "maxVertexAmt", INT_MAX ) )
+		{
+			ERROR_RECOVERABLE( "WARNING: This model contains a large number of vertices, performance may be affected." );
+		}
+
+		m_model->SetAnimationByIndex( 0 );
+		m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
+		m_modelAnimTimer->Start();
+
+		m_animMode.m_storedAnimations = m_model->m_animations;
+		m_animMode.m_currentAnimIndex = 0;
 	}
 
 	m_player->m_position = camPosition;
 	m_currentMode = mode;
-
-	m_model->SetAnimationByIndex( 0 );
-	m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
-	m_modelAnimTimer->Start();
-
-	m_animMode.m_storedAnimations = m_model->m_animations;
-	m_animMode.m_currentAnimIndex = 0;
 }
 
 //-----------------------------------------------------------------------------------------------

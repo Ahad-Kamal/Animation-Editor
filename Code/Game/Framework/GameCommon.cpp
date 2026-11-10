@@ -73,14 +73,14 @@ void SetBoneConstants( std::vector<Mat44> const& skinningMatrixes )
 	}
 	s_boneConstants.c_numBones = numBones;
 
-	g_engine->m_render->CopyCPUToGPU( &s_boneConstants, sizeof( BoneConstants ), g_boneCBO );
+	g_engine->m_render->CopyCPUToGPU( &s_boneConstants, sizeof( AnimationConstants ), g_boneCBO );
 	g_engine->m_render->BindConstantBuffer( k_boneConstantSlot, g_boneCBO );	
 }
 
 //-----------------------------------------------------------------------------------------------
 void CreateBoneCBO()
 {
-	g_boneCBO = g_engine->m_render->CreateConstantBuffer( sizeof( BoneConstants ) );
+	g_boneCBO = g_engine->m_render->CreateConstantBuffer( sizeof( AnimationConstants ) );
 }
 
 //-----------------------------------------------------------------------------------------------

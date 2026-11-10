@@ -73,7 +73,7 @@ cbuffer LightConstants : register( b8 )
 
 //-----------------------------------------------------------------------------------------------
 #define MAX_BONES 256
-cbuffer BoneConstants : register( b9 )
+cbuffer AnimationConstants : register( b9 )
 {
 	float4x4 c_skinningMatrices[ MAX_BONES ];
 	int c_numBones;
