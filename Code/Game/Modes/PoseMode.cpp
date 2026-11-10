@@ -262,6 +262,11 @@ void PoseMode::UpdateGUI()
 				}
 			}
 		}
+
+		if( !m_selectedVerticies.empty() )
+		{
+
+		}
 	}
 
 	//---------------------------------------
