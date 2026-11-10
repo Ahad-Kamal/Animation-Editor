@@ -266,7 +266,7 @@ void PoseMode::UpdateGUI()
 		if( !m_selectedVerticies.empty() )
 		{
 			ImGui::Text( "" );
-			int index = m_selectedVerticies[ 0 ]->m_index;
+			int index = m_selectedVerticies[ 0 ]->m_id;
 			Vec3 vertexOffset = m_vertexOffsets[ index ];
 			float offsets[ 3 ] = { vertexOffset.x, vertexOffset.y, vertexOffset.z };
 
@@ -276,7 +276,7 @@ void PoseMode::UpdateGUI()
 				{
 					for( unsigned int i = 0; i < m_selectedVerticies.size(); i++ )
 					{
-						index = m_selectedVerticies[ i ]->m_index;
+						index = m_selectedVerticies[ i ]->m_id;
 						m_vertexOffsets[ index ] = Vec3( offsets[ 0 ], offsets[ 1 ], offsets[ 2 ] );
 					}
 				}
