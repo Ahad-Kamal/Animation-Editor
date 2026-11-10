@@ -276,7 +276,7 @@ void PoseMode::UpdateGUI()
 				{
 					for( unsigned int i = 0; i < m_selectedVerticies.size(); i++ )
 					{
-						int index = m_selectedVerticies[ i ]->m_index;
+						index = m_selectedVerticies[ i ]->m_index;
 						m_vertexOffsets[ index ] = Vec3( offsets[ 0 ], offsets[ 1 ], offsets[ 2 ] );
 					}
 				}
