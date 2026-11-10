@@ -262,7 +262,7 @@ void Game::LoadModel()
 		}
 
 		m_model = g_engine->m_render->CreateOrGetModel( fbxModelPath.c_str() );
-		m_poseMode.vertexOffsets.clear();
+		m_poseMode.m_vertexOffsets.clear();
 		//m_model->SetAnimationByIndex( 0 );
 		//m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
 		//m_modelAnimTimer->Start();
@@ -277,7 +277,7 @@ void Game::LoadModel()
 				ERROR_RECOVERABLE( "WARNING: This model contains a large number of vertices, performance may be affected" );
 			}
 
-			m_poseMode.vertexOffsets.resize( m_model->m_mesh->m_vertices.size() );
+			m_poseMode.m_vertexOffsets.resize( m_model->m_mesh->m_vertices.size() );
 		}
 	}
 }
@@ -286,7 +286,7 @@ void Game::LoadModel()
 void Game::DebugLoadModel( std::string const& filePath, Vec3 const& camPosition, Mode mode )
 {
 	m_model = g_engine->m_render->CreateOrGetModel( filePath.c_str() );
-	m_poseMode.vertexOffsets.clear();
+	m_poseMode.m_vertexOffsets.clear();
 	if( m_model && m_model->m_skeleton )
 	{
 		m_model->m_skeleton->SetToBindPose();
@@ -297,7 +297,7 @@ void Game::DebugLoadModel( std::string const& filePath, Vec3 const& camPosition,
 			ERROR_RECOVERABLE( "WARNING: This model contains a large number of vertices, performance may be affected." );
 		}
 
-		m_poseMode.vertexOffsets.resize( m_model->m_mesh->m_vertices.size() );
+		m_poseMode.m_vertexOffsets.resize( m_model->m_mesh->m_vertices.size() );
 
 		if( mode == Mode::ANIM_MODE )
 		{

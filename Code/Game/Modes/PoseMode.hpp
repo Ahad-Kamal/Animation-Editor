@@ -31,7 +31,7 @@ public:
 	bool m_drawDebug = false;
 	int	m_selectedBoneIndex = -1;
 
-	std::vector<Vec3> vertexOffsets;
+	std::vector<Vec3> m_vertexOffsets;
 
 private:
 	VertexList m_debugVerts;
