@@ -69,17 +69,9 @@ private:
 	void UpdateAnimModeGUI();
 
 	//---------------------------------------
-	//SkinnedVertex* GetSelectedVertex();
-	//int GetSelectedVertexIndex();
-	std::vector<int> GetSelectedVertsIndices();
-
-	//Bone* GetSelectedBone();
-	int GetSelectedBoneIndex();
-
 	void LoadModel();
 	void DebugLoadModel( std::string const& filePath, Vec3 const& camPosition, Mode mode );
 	void UpdateInput();
-	void MakeSelection();
 
 	bool DoesPoseExist( std::string const& poseName );
 	Pose GetPose( std::string const& poseName );
@@ -108,11 +100,6 @@ public:
 	Model*		m_model = nullptr;
 	Timer*		m_modelAnimTimer = nullptr;
 	EulerAngles m_modelRotation;
-
-	std::vector<SkinnedVertex*>	m_selectedVerticies;
-	std::vector<int>			m_selectedVertIndicies;
-	Bone*		m_selectedBone = nullptr;
-	int			m_selectedBoneIndex = -1;
 
 	std::vector<Pose> m_savedPoses; 
 

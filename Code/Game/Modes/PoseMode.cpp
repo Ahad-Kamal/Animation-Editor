@@ -3,7 +3,9 @@
 #include "Game/Framework/GameCommon.hpp"
 #include "Engine/Core/Engine.hpp"
 #include "Engine/Core/ErrorWarningAssert.hpp"
+#include "Engine/Math/MathUtils.hpp"
 #include "Engine/3DAnimation/Model.hpp"
+#include "Engine/Renderer/Camera.hpp"
 #include "ThirdParty/DearImGui/imgui.h"
 #include "ThirdParty/DearImGui/imgui_stdlib.h"
 
@@ -16,13 +18,13 @@ void PoseMode::Update( [[maybe_unused]] float deltaSeconds )
 
 	if( model && model->m_skeleton )
 	{
-		Bone* selectedBone = g_game->m_selectedBone;
+		Bone* selectedBone = m_selectedBone;
 
 		if( selectedBone )
 		{
 			if( m_toggleIK )
 			{
-				g_game->m_selectedBone->m_ikTarget->Solve( model->m_skeleton );
+				m_selectedBone->m_ikTarget->Solve( model->m_skeleton );
 			}
 
 			Bone* parentBone = selectedBone->m_parentBone;
@@ -38,7 +40,7 @@ void PoseMode::Update( [[maybe_unused]] float deltaSeconds )
 
 		//m_model->m_skeleton->SetToBindPose();
 		model->m_skeleton->EvaluateBones();
-		model->m_skeleton->CreateJointsAndBones( g_game->m_jointRadius, g_game->m_boneRadius, g_game->m_selectedBoneIndex, m_showIK );
+		model->m_skeleton->CreateJointsAndBones( g_game->m_jointRadius, g_game->m_boneRadius, m_selectedBoneIndex, m_showIK );
 	}
 }
 
@@ -169,14 +171,13 @@ void PoseMode::UpdateGUI()
 			skeleton = model->m_skeleton;
 		}
 
-		Bone* selectedBone = g_game->m_selectedBone;
-		if( selectedBone )
+		if( m_selectedBone )
 		{
 			ImGui::Text( "" );
-			std::string boneString = "Selected Bone: " + selectedBone->m_name;
+			std::string boneString = "Selected Bone: " + m_selectedBone->m_name;
 			ImGui::Text( boneString.c_str() );
 
-			EulerAngles localRotation = selectedBone->m_localTransform.GetEulerAngles();
+			EulerAngles localRotation = m_selectedBone->m_localTransform.GetEulerAngles();
 			float rotationFloats[ 3 ] = { localRotation.m_rollDegrees, localRotation.m_pitchDegrees, localRotation.m_yawDegrees };
 
 			ImGui::Text( "Bone Rotation:" );
@@ -199,15 +200,15 @@ void PoseMode::UpdateGUI()
 					Vec3 jBasis = newMatrix.GetJBasis3D();
 					Vec3 kBasis = newMatrix.GetKBasis3D();
 
-					float xScale = selectedBone->m_localTransform.GetIBasis3D().GetLength();
-					float yScale = selectedBone->m_localTransform.GetJBasis3D().GetLength();
-					float zScale = selectedBone->m_localTransform.GetKBasis3D().GetLength();
-					Vec3 translation = selectedBone->m_localTransform.GetTranslation3D();
+					float xScale = m_selectedBone->m_localTransform.GetIBasis3D().GetLength();
+					float yScale = m_selectedBone->m_localTransform.GetJBasis3D().GetLength();
+					float zScale = m_selectedBone->m_localTransform.GetKBasis3D().GetLength();
+					Vec3 translation = m_selectedBone->m_localTransform.GetTranslation3D();
 
 					newMatrix.SetIJKT3D( iBasis, jBasis, kBasis, translation );
 					newMatrix.AppendScaleNonUniform3D( Vec3( xScale, yScale, zScale ) );
 
-					selectedBone->m_localTransform = newMatrix;
+					m_selectedBone->m_localTransform = newMatrix;
 				}
 			}
 
@@ -218,13 +219,13 @@ void PoseMode::UpdateGUI()
 			}
 
 			//---------------------------------------
-			if( ImGui::InputInt( "Chain Length", &selectedBone->m_ikTarget->m_chainLength ) )
+			if( ImGui::InputInt( "Chain Length", &m_selectedBone->m_ikTarget->m_chainLength ) )
 			{				
 			}
 
 			if( m_showIK )
 			{
-				Vec3* ikTargetPos = &selectedBone->m_ikTarget->m_position;
+				Vec3* ikTargetPos = &m_selectedBone->m_ikTarget->m_position;
 				float ikTargetFloats[ 3 ] = { ikTargetPos->x, ikTargetPos->y, ikTargetPos->z };
 				//---------------------------------------
 				if( ImGui::InputFloat3( "Target Position", ikTargetFloats ) )
@@ -237,7 +238,7 @@ void PoseMode::UpdateGUI()
 					}
 				}
 				
-				EulerAngles* constraints = &selectedBone->m_ikTarget->m_boneConstraints;
+				EulerAngles* constraints = &m_selectedBone->m_ikTarget->m_boneConstraints;
 				float constraintFloats[ 3 ] = { constraints->m_rollDegrees, constraints->m_pitchDegrees, constraints->m_yawDegrees };
 				//---------------------------------------
 				if( ImGui::InputFloat3( "Constraints", constraintFloats ) )
@@ -252,7 +253,7 @@ void PoseMode::UpdateGUI()
 				//---------------------------------------
 				if( ImGui::Button( "Solve" ) )
 				{
-					selectedBone->m_ikTarget->Solve( skeleton );
+					m_selectedBone->m_ikTarget->Solve( skeleton );
 				}
 
 				if( ImGui::RadioButton( "Toggle IK", m_toggleIK ) )
@@ -316,4 +317,332 @@ void PoseMode::SavePose( std::string poseName )
 	Keyframe keyframe = CreateKeyframeFromPose( g_game->m_model->m_skeleton );
 	Pose pose = Pose( keyframe, poseName );
 	g_game->m_savedPoses.push_back( pose );
+}
+
+//-----------------------------------------------------------------------------------------------
+void PoseMode::MakeSelection()
+{
+	InputSystem* input = g_engine->m_input;
+	Model* model = g_game->m_model;
+
+	ImGuiIO& io = ImGui::GetIO();
+	io.MouseDown[ 0 ] = input->IsKeyDown( KEYCODE_LEFT_MOUSE );
+	if( !( ImGui::IsWindowHovered( ImGuiHoveredFlags_AnyWindow ) || io.WantCaptureMouse ) )
+	{
+		if( g_game->m_selectVerts && g_game->m_showWireframe )
+		{
+			//----------------------------------------------------------------------------------------------- Vertex Selection
+			std::vector<int> vertIndices = GetSelectedVertsIndices();
+
+			// If vertIndices is empty, then we did not select a vertex
+			if( vertIndices.empty() )
+			{
+				// If there are vertices currently selected, deselect them
+				if( !m_selectedVertIndicies.empty() )
+				{
+					for( unsigned int i = 0; i < m_selectedVertIndicies.size(); i++ )
+					{
+						model->m_mesh->m_wireframeVerts[ i ].m_color = Rgba8::CYAN;
+					}
+					m_selectedVertIndicies.clear();
+					m_selectedVerticies.clear();
+				}
+			}
+			// Select new vertices
+			else
+			{
+				if( !m_selectedVertIndicies.empty() )
+				{
+					for( unsigned int i = 0; i < m_selectedVertIndicies.size(); i++ )
+					{
+						int index = m_selectedVertIndicies[ i ];
+						model->m_mesh->m_wireframeVerts[ index ].m_color = Rgba8::CYAN;
+					}
+					m_selectedVertIndicies.clear();
+					m_selectedVerticies.clear();
+				}
+
+				for( unsigned int i = 0; i < vertIndices.size(); i++ )
+				{
+					int index = vertIndices[ i ];
+					model->m_mesh->m_wireframeVerts[ index ].m_color = Rgba8::ORANGE;
+					m_selectedVertIndicies.push_back( index );
+					m_selectedVerticies.push_back( &model->m_mesh->m_vertices[ index ] );
+				}
+			}
+		}
+
+		//----------------------------------------------------------------------------------------------- Bone Selection
+		if( g_game->m_selectBones && g_game->m_showBones )
+		{
+			int boneIndex = GetSelectedBoneIndex();
+			if( boneIndex == -1 )
+			{
+				if( m_selectedBoneIndex != -1 )
+				{
+					m_selectedBoneIndex = -1;
+					//m_selectedBone->m_ikTarget->m_isActive = false;
+					m_selectedBone = nullptr;
+				}
+			}
+			else
+			{
+				//m_selectedBone->m_ikTarget->m_isActive = false;
+				m_selectedBone = model->m_skeleton->m_boneList[ boneIndex ];
+				m_selectedBoneIndex = boneIndex;
+			}
+			m_toggleIK = false;
+		}
+	}
+}
+
+//-----------------------------------------------------------------------------------------------
+//SkinnedVertex* PoseMode::GetSelectedVertex()
+//{
+//	if( !m_model || !m_model->m_mesh )
+//	{
+//		return nullptr;
+//	}
+//
+//	int index = -1;
+//	float smallestDist = FLT_MAX;
+//
+//	SkinVertexList& verts = m_model->m_mesh->m_vertices;
+//	Vec2 mousePos = g_engine->m_window->GetNormalizedMouseUV();
+//
+//	for( unsigned int vertIndex = 0; vertIndex < verts.size(); vertIndex++ )
+//	{
+//		Mat44 worldToCamera = m_worldCamera->GetWorldToCameraTransform();
+//		Mat44 cameraToRender = m_worldCamera->GetCameraToRenderTransform();
+//		Mat44 renderToClip = m_worldCamera->GetRenderToClipTransform();
+//
+//		Vec4 camPos = worldToCamera.TransformHomogeneous3D( verts[ vertIndex ].m_position );
+//		Vec4 renderPos = cameraToRender.TransformHomogeneous3D( camPos );
+//		Vec4 clipPos = renderToClip.TransformHomogeneous3D( renderPos );
+//		Vec2 screenPos;
+//		screenPos.x = clipPos.x / clipPos.w;
+//		screenPos.y = clipPos.y / clipPos.w;
+//		screenPos.x = ( screenPos.x + 1.f ) * 0.5f;
+//		screenPos.y = ( screenPos.y + 1.f ) * 0.5f;
+//
+//		float distFromMouse = GetDistanceSquared2D( mousePos, screenPos );
+//		if( distFromMouse < smallestDist )
+//		{
+//			smallestDist = distFromMouse;
+//			index = vertIndex;
+//		}
+//	}
+//
+//	if( index == -1 )
+//	{
+//		return nullptr;
+//	}
+//
+//	return &verts[ index ];
+//}
+
+//-----------------------------------------------------------------------------------------------
+//int PoseMode::GetSelectedVertexIndex()
+//{
+//	int index = -1;
+//	if( !m_model || !m_model->m_mesh )
+//	{
+//		return index;
+//	}
+//
+//	float smallestDist = FLT_MAX;
+//
+//	SkinVertexList& verts = m_model->m_mesh->m_vertices;
+//	Vec2 mousePos = g_engine->m_window->GetNormalizedMouseUV();
+//
+//	for( unsigned int vertIndex = 0; vertIndex < verts.size(); vertIndex++ )
+//	{
+//		Mat44 worldToCamera = m_worldCamera->GetWorldToCameraTransform();
+//		Mat44 cameraToRender = m_worldCamera->GetCameraToRenderTransform();
+//		Mat44 renderToClip = m_worldCamera->GetRenderToClipTransform();
+//
+//		Vec4 camPos = worldToCamera.TransformHomogeneous3D( verts[ vertIndex ].m_position );
+//		Vec4 renderPos = cameraToRender.TransformHomogeneous3D( camPos );
+//		Vec4 clipPos = renderToClip.TransformHomogeneous3D( renderPos );
+//		Vec2 screenPos;
+//		screenPos.x = clipPos.x / clipPos.w;
+//		screenPos.y = clipPos.y / clipPos.w;
+//		screenPos.x = ( screenPos.x + 1.f ) * 0.5f;
+//		screenPos.y = ( screenPos.y + 1.f ) * 0.5f;
+//
+//		float distFromMouse = GetDistanceSquared2D( mousePos, screenPos );
+//		if( distFromMouse < smallestDist )
+//		{
+//			smallestDist = distFromMouse;
+//			index = vertIndex;
+//		}
+//	}
+//
+//	return index;
+//}
+
+//-----------------------------------------------------------------------------------------------
+std::vector<int> PoseMode::GetSelectedVertsIndices()
+{
+	std::vector<int> selectedVerts;
+	Model* model = g_game->m_model;
+
+	if( !model || !model->m_mesh )
+	{
+		return selectedVerts;
+	}
+
+	int index = -1;
+	float smallestDist = FLT_MAX;
+
+	SkinVertexList verts = SkinMesh( model );
+	Vec2 mousePos = g_engine->m_window->GetNormalizedMouseUV();
+
+	// Get the vertex closest to the mouse position
+	Camera* worldCamera = g_game->m_worldCamera;
+	for( unsigned int vertIndex = 0; vertIndex < verts.size(); vertIndex++ )
+	{
+		Mat44 modelToWorld = model->m_mesh->m_modelToWorldTransform;
+		Mat44 worldToCamera = worldCamera->GetWorldToCameraTransform();
+		Mat44 cameraToRender = worldCamera->GetCameraToRenderTransform();
+		Mat44 renderToClip = worldCamera->GetRenderToClipTransform();
+
+		Vec4 worldPos = modelToWorld.TransformHomogeneous3D( verts[ vertIndex ].m_position );
+		Vec4 camPos = worldToCamera.TransformHomogeneous3D( worldPos );
+		Vec4 renderPos = cameraToRender.TransformHomogeneous3D( camPos );
+		Vec4 clipPos = renderToClip.TransformHomogeneous3D( renderPos );
+		Vec2 screenPos;
+		screenPos.x = clipPos.x / clipPos.w;
+		screenPos.y = clipPos.y / clipPos.w;
+		screenPos.x = ( screenPos.x + 1.f ) * 0.5f;
+		screenPos.y = ( screenPos.y + 1.f ) * 0.5f;
+
+		float distFromMouse = GetDistanceSquared2D( mousePos, screenPos );
+		if( distFromMouse < smallestDist )
+		{
+			smallestDist = distFromMouse;
+			index = vertIndex;
+		}
+	}
+
+	if( index == -1 )
+	{
+		return selectedVerts;
+	}
+
+	Vec3 position = verts[ index ].m_position;
+	unsigned char jointIndices[ 4 ] = { verts[ index ].m_jointIndices[ 0 ], verts[ index ].m_jointIndices[ 1 ],
+										verts[ index ].m_jointIndices[ 2 ], verts[ index ].m_jointIndices[ 3 ] };
+	float jointWeights[ 3 ] = { verts[ index ].m_jointWeights[ 0 ], verts[ index ].m_jointWeights[ 1 ],
+								  verts[ index ].m_jointWeights[ 2 ] };
+
+	// Get any other vertices that share this position. NOTE: This might be a bad idea but lets see.
+	for( unsigned int vertIndex = 0; vertIndex < verts.size(); vertIndex++ )
+	{
+		SkinnedVertex* vertex = &verts[ vertIndex ];
+
+		bool positionsMatch = ( position == vertex->m_position );
+
+		bool jointIndicesMatch = ( jointIndices[ 0 ] == vertex->m_jointIndices[ 0 ] ) && ( jointIndices[ 1 ] == vertex->m_jointIndices[ 1 ] ) &&
+			( jointIndices[ 2 ] == vertex->m_jointIndices[ 2 ] ) && ( jointIndices[ 3 ] == vertex->m_jointIndices[ 3 ] );
+
+		bool jointWeightsMatch = ( jointWeights[ 0 ] == vertex->m_jointWeights[ 0 ] ) && ( jointWeights[ 1 ] == vertex->m_jointWeights[ 1 ] ) &&
+			( jointWeights[ 2 ] == vertex->m_jointWeights[ 2 ] );
+
+		if( positionsMatch && jointIndicesMatch && jointWeightsMatch )
+		{
+			selectedVerts.push_back( vertIndex );
+		}
+	}
+
+	return selectedVerts;
+}
+
+//-----------------------------------------------------------------------------------------------
+//Bone* PoseMode::GetSelectedBone()
+//{
+//	if( !m_model || !m_model->m_skeleton )
+//	{
+//		return nullptr;
+//	}
+//
+//	int index = -1;
+//	float smallestDist = FLT_MAX;
+//
+//	BoneList& bones = m_model->m_skeleton->m_boneList; 
+//	Vec2 mousePos = g_engine->m_window->GetNormalizedMouseUV();
+//
+//	for( unsigned int boneIndex = 0; boneIndex < bones.size(); boneIndex++ )
+//	{
+//		Mat44 worldToCamera = m_worldCamera->GetWorldToCameraTransform();
+//		Mat44 cameraToRender = m_worldCamera->GetCameraToRenderTransform();
+//		Mat44 renderToClip = m_worldCamera->GetRenderToClipTransform();
+//
+//		Vec4 camPos = worldToCamera.TransformHomogeneous3D( bones[ boneIndex ]->m_globalTransform.GetTranslation4D() );
+//		Vec4 renderPos = cameraToRender.TransformHomogeneous3D( camPos );
+//		Vec4 clipPos = renderToClip.TransformHomogeneous3D( renderPos );
+//		Vec2 screenPos;
+//		screenPos.x = clipPos.x / clipPos.w;
+//		screenPos.y = clipPos.y / clipPos.w;
+//		screenPos.x = ( screenPos.x + 1.f ) * 0.5f;
+//		screenPos.y = ( screenPos.y + 1.f ) * 0.5f;
+//
+//		float distFromMouse = GetDistanceSquared2D( mousePos, screenPos );
+//		if( distFromMouse < smallestDist )
+//		{
+//			smallestDist = distFromMouse;
+//			index = boneIndex;
+//		}
+//	}
+//
+//	if( index == -1 )
+//	{
+//		return nullptr;
+//	}
+//
+//	return bones[ index ];
+//}
+
+//-----------------------------------------------------------------------------------------------
+int PoseMode::GetSelectedBoneIndex()
+{
+	int index = -1;
+	Model* model = g_game->m_model;
+	if( !model || !model->m_skeleton )
+	{
+		return index;
+	}
+
+	float smallestDist = FLT_MAX;
+
+	BoneList& bones = model->m_skeleton->m_boneList;
+	Vec2 mousePos = g_engine->m_window->GetNormalizedMouseUV();
+
+	Camera* worldCamera = g_game->m_worldCamera;
+	for( unsigned int boneIndex = 0; boneIndex < bones.size(); boneIndex++ )
+	{
+		Mat44 modelToWorld = model->m_skeleton->m_modelToWorldTransform;
+		Mat44 worldToCamera = worldCamera->GetWorldToCameraTransform();
+		Mat44 cameraToRender = worldCamera->GetCameraToRenderTransform();
+		Mat44 renderToClip = worldCamera->GetRenderToClipTransform();
+
+		Vec4 worldPos = modelToWorld.TransformHomogeneous3D( bones[ boneIndex ]->m_globalTransform.GetTranslation4D() );
+		Vec4 camPos = worldToCamera.TransformHomogeneous3D( worldPos );
+		Vec4 renderPos = cameraToRender.TransformHomogeneous3D( camPos );
+		Vec4 clipPos = renderToClip.TransformHomogeneous3D( renderPos );
+		Vec2 screenPos;
+		screenPos.x = clipPos.x / clipPos.w;
+		screenPos.y = clipPos.y / clipPos.w;
+		screenPos.x = ( screenPos.x + 1.f ) * 0.5f;
+		screenPos.y = ( screenPos.y + 1.f ) * 0.5f;
+
+		float distFromMouse = GetDistanceSquared2D( mousePos, screenPos );
+		if( distFromMouse < smallestDist )
+		{
+			smallestDist = distFromMouse;
+			index = boneIndex;
+		}
+	}
+
+	return index;
 }

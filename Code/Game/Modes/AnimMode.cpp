@@ -38,13 +38,13 @@ void AnimMode::Update( [[maybe_unused]] float deltaSeconds )
 	if( model && model->m_skeleton )
 	{
 		model->m_skeleton->EvaluateBones();
-		model->m_skeleton->CreateJointsAndBones( g_game->m_jointRadius, g_game->m_boneRadius, g_game->m_selectedBoneIndex );
+		model->m_skeleton->CreateJointsAndBones( g_game->m_jointRadius, g_game->m_boneRadius );
 	}
 
-	if( model && model->m_currentAnimation )
-	{
-		model->m_skeleton->CreateJointsAndBones( g_game->m_jointRadius, g_game->m_boneRadius, g_game->m_selectedBoneIndex );
-	}
+	//if( model && model->m_currentAnimation )
+	//{
+	//	model->m_skeleton->CreateJointsAndBones( g_game->m_jointRadius, g_game->m_boneRadius, g_game->m_selectedBoneIndex );
+	//}
 }
 
 //-----------------------------------------------------------------------------------------------
