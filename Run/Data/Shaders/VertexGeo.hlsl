@@ -9,7 +9,7 @@ struct VertexInput
     float3 modelNormal : NORMAL;
     uint4 jointIndices : JOINT_INDICES;
     float3 jointWeights : JOINT_WEIGHTS;
-    uint   id : ID;
+	uint   id : SV_VertexID;
 };
 
 //-----------------------------------------------------------------------------------------------
