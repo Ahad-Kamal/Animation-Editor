@@ -91,15 +91,6 @@ cbuffer SkinningConstants : register( b9 )
 	float2 SKIN_EMPTY_PADDING;
 };
 
-//-----------------------------------------------------------------------------------------------
-cbuffer FrameConstants : register( b10 )
-{
-	uint c_currentFrame;
-	uint c_nextFrame;
-	float c_fractionBetween;
-	float FRAME_EMPTY_PADDING;
-}
-
 //------------------------------------------------------------------------------------------------
 Texture2D diffuseTexture : register( t0 );
 Texture2D normalTexture : register( t1 );

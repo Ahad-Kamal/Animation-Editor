@@ -10,6 +10,12 @@ struct AnimationClip;
 typedef std::vector<AnimationClip*> Animations;
 
 //-----------------------------------------------------------------------------------------------
+struct AnimationOffsets
+{
+	std::vector<Vec3> m_animVertexOffsets;
+};
+
+//-----------------------------------------------------------------------------------------------
 class AnimMode
 {
 public:
@@ -33,9 +39,12 @@ public:
 
 public:
 	Animations m_storedAnimations;
+	std::vector<AnimationOffsets> m_vertexOffsetsPerAnim;
+
 	std::vector<int> m_selectedFrames;
 	int m_currentAnimIndex = -1;
 	int m_currentFrame = 0;
+
 	bool m_isPlayback = false;
 	bool m_isUnpausing = false;
 };

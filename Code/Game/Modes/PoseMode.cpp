@@ -269,7 +269,7 @@ void PoseMode::UpdateGUI()
 			ImGui::Text( "" );
 			int index = m_selectedVertIndicies[ 0 ];
 
-			Vec3 vertexOffset = m_vertexOffsets[ index ];
+			Vec3 vertexOffset = m_poseVertexOffsets[ index ];
 			float offsets[ 3 ] = { vertexOffset.x, vertexOffset.y, vertexOffset.z };
 
 			if( ImGui::InputFloat3( "Vertex Offset", offsets ) )
@@ -279,7 +279,7 @@ void PoseMode::UpdateGUI()
 					for( unsigned int i = 0; i < m_selectedVerticies.size(); i++ )
 					{
 						index = m_selectedVertIndicies[ i ];
-						m_vertexOffsets[ index ] = Vec3( offsets[ 0 ], offsets[ 1 ], offsets[ 2 ] );
+						m_poseVertexOffsets[ index ] = Vec3( offsets[ 0 ], offsets[ 1 ], offsets[ 2 ] );
 					}
 
 					SetVertexOffsetBuffer();
@@ -681,7 +681,7 @@ void PoseMode::SetVertexOffsetBuffer()
 	}
 
 	m_vertexOffsetBuffer = new StructuredBuffer( g_engine->m_render->GetDevice(), 
-								static_cast<unsigned int>( m_vertexOffsets.size() ), sizeof( Vec3 ) );
-	m_vertexOffsetBuffer->Create( m_vertexOffsets.data() );
+								static_cast<unsigned int>( m_poseVertexOffsets.size() ), sizeof( Vec3 ) );
+	m_vertexOffsetBuffer->Create( m_poseVertexOffsets.data() );
 	g_engine->m_render->BindStructuredBuffer( 6, m_vertexOffsetBuffer );
 }
