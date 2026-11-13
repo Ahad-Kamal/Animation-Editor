@@ -33,7 +33,8 @@ void ViewMode::Render() const
 		if( model->m_skeleton )
 		{
 			std::vector<Mat44> skinningMatrices = GetSkinningMatrices( model->m_skeleton );
-			SetBoneConstants( skinningMatrices );
+			unsigned int vertexCount = static_cast<unsigned int>( model->m_mesh->m_vertices.size() );
+			SetSkinningConstants( skinningMatrices, vertexCount );
 		}
 
 		g_engine->m_render->BindShader( skinningShader );

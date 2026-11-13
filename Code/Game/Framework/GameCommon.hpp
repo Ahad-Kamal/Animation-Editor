@@ -4,6 +4,7 @@
 #include "Engine/Math/Vec4.hpp"
 #include "Engine/Math/Mat44.hpp"
 #include "Engine/3DAnimation/Animation.hpp"
+#include "Engine/Renderer/StructuredBuffer.hpp"
 #include "ThirdParty/ImGuizmo/ImSequencer.h"
 #include "ThirdParty/DearImGui/imgui_internal.h"
 #include <vector>
@@ -46,15 +47,26 @@ extern Vec3 g_sunDirection;
 extern std::vector<Light> g_lights;
 
 //-----------------------------------------------------------------------------------------------
-struct AnimationConstants
+struct SkinningConstants
 {
 	Mat44 c_skinningMatrices[ 256 ];
-	int c_numBones;
-	float BONE_EMPTY_PADDING[ 3 ];
+	unsigned int c_numBones;
+	unsigned int c_vertexCount;
+	float SKELETON_EMPTY_PADDING[ 2 ];
 };
-static AnimationConstants s_boneConstants;
-static const int k_boneConstantSlot = 9;
-extern ConstantBuffer* g_boneCBO;
+static const int k_skinningConstantSlot = 9;
+extern ConstantBuffer* g_skinningCBO;
+
+//-----------------------------------------------------------------------------------------------
+struct FrameConstants
+{
+	unsigned int c_currentFrame;
+	unsigned int c_nextFrame;
+	float c_fractionBetween;
+	float FRAME_EMPTY_PADDING;
+};
+static const int k_frameConstantSlot = 10;
+extern ConstantBuffer* g_frameCBO;
 
 //-----------------------------------------------------------------------------------------------
 struct WindowConstants
@@ -63,17 +75,15 @@ struct WindowConstants
 	float c_windowHeight;
 	Vec2 WINDOW_EMPTY_PADDING;
 };
-static WindowConstants s_windowConstants;
-static const int k_windowConstantSlot = 10;
+static const int k_windowConstantSlot = 11;
 extern ConstantBuffer* g_windowCBO;
 
 //-----------------------------------------------------------------------------------------------
-void SetBoneConstants( std::vector<Mat44> const& skinningMatrixes );
-void CreateBoneCBO();
-void DeleteBoneCBO();
+void SetSkinningConstants( std::vector<Mat44> const& skinningMatrixes, unsigned int vertexCount );
+void SetFrameConstants( unsigned int currentFrameNum, unsigned int nextFrameNum, float fraction );
 void SetWindowConstants();
-void CreateWindowCBO();
-void DeleteWindowCBO();
+void CreateAnimCBOs();
+void DeleteAnimCBOs();
 
 //-----------------------------------------------------------------------------------------------
 enum GameState

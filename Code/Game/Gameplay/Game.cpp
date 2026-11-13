@@ -44,8 +44,7 @@ Game::~Game()
 	delete m_model;
 	m_model = nullptr;
 
-	DeleteWindowCBO();
-	DeleteBoneCBO();
+	DeleteAnimCBOs();
 	DeleteLightCBO();
 }
 
@@ -66,8 +65,7 @@ void Game::Startup()
 
 	CreateLightCBO();
 	SetLightConstants( g_sunDirection, g_sunColor, g_lights );
-	CreateBoneCBO();
-	CreateWindowCBO();
+	CreateAnimCBOs();
 	SetWindowConstants();
 
 	g_blackboard = new NamedStrings();

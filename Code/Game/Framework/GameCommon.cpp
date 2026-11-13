@@ -21,9 +21,6 @@ Vec3 g_sunDirection = Vec3( -1.f, -1.f, -1.f );
 std::vector<Light> g_lights;
 
 //-----------------------------------------------------------------------------------------------
-ConstantBuffer* g_windowCBO = nullptr;
-
-//-----------------------------------------------------------------------------------------------
 void SetLightConstants( Vec3 const& sunDirection, Vec4 const& sunColor, std::vector<Light> const& lights )
 {
 	LightConstants lightConstants;
@@ -60,58 +57,72 @@ void DeleteLightCBO()
 }
 
 //-----------------------------------------------------------------------------------------------
-ConstantBuffer* g_boneCBO = nullptr;
+ConstantBuffer* g_skinningCBO = nullptr;
+ConstantBuffer* g_frameCBO = nullptr;
+ConstantBuffer* g_windowCBO = nullptr;
 
 //-----------------------------------------------------------------------------------------------
-void SetBoneConstants( std::vector<Mat44> const& skinningMatrixes )
+void SetSkinningConstants( std::vector<Mat44> const& skinningMatrixes, unsigned int vertexCount )
 {
+	SkinningConstants skinningConstants;
+
 	int numBones = static_cast<int>( skinningMatrixes.size() );
-	
 	for( int boneIndex = 0; boneIndex < skinningMatrixes.size(); boneIndex++ )
 	{
-		s_boneConstants.c_skinningMatrices[ boneIndex ] = skinningMatrixes[ boneIndex ];
+		skinningConstants.c_skinningMatrices[ boneIndex ] = skinningMatrixes[ boneIndex ];
 	}
-	s_boneConstants.c_numBones = numBones;
+	skinningConstants.c_numBones = numBones;	
+	skinningConstants.c_vertexCount = vertexCount;
 
-	g_engine->m_render->CopyCPUToGPU( &s_boneConstants, sizeof( AnimationConstants ), g_boneCBO );
-	g_engine->m_render->BindConstantBuffer( k_boneConstantSlot, g_boneCBO );	
+	g_engine->m_render->CopyCPUToGPU( &skinningConstants, sizeof( SkinningConstants ), g_skinningCBO );
+	g_engine->m_render->BindConstantBuffer( k_skinningConstantSlot, g_skinningCBO );	
 }
 
 //-----------------------------------------------------------------------------------------------
-void CreateBoneCBO()
+void SetFrameConstants( unsigned int currentFrameNum, unsigned int nextFrameNum, float fraction )
 {
-	g_boneCBO = g_engine->m_render->CreateConstantBuffer( sizeof( AnimationConstants ) );
-}
+	FrameConstants frameConstants;
+	frameConstants.c_currentFrame = currentFrameNum;
+	frameConstants.c_nextFrame = nextFrameNum;
+	frameConstants.c_fractionBetween = fraction;
 
-//-----------------------------------------------------------------------------------------------
-void DeleteBoneCBO()
-{
-	delete g_boneCBO;
-	g_boneCBO = nullptr;
+	g_engine->m_render->CopyCPUToGPU( &frameConstants, sizeof( FrameConstants ), g_frameCBO );
+	g_engine->m_render->BindConstantBuffer( k_frameConstantSlot, g_frameCBO );
 }
 
 //-----------------------------------------------------------------------------------------------
 void SetWindowConstants()
 {
+	WindowConstants windowConstants;
 	IntVec2 windowDimensions = g_engine->m_window->GetClientDimensions();
-	s_windowConstants.c_windowWidth = static_cast<float>( windowDimensions.x );
-	s_windowConstants.c_windowHeight = static_cast<float>( windowDimensions.y );
+	windowConstants.c_windowWidth = static_cast<float>( windowDimensions.x );
+	windowConstants.c_windowHeight = static_cast<float>( windowDimensions.y );
 
-	g_engine->m_render->CopyCPUToGPU( &s_windowConstants, sizeof( WindowConstants ), g_windowCBO );
+	g_engine->m_render->CopyCPUToGPU( &windowConstants, sizeof( WindowConstants ), g_windowCBO );
 	g_engine->m_render->BindConstantBuffer( k_windowConstantSlot, g_windowCBO );
 }
 
 //-----------------------------------------------------------------------------------------------
-void CreateWindowCBO()
+void CreateAnimCBOs()
 {
+	g_skinningCBO = g_engine->m_render->CreateConstantBuffer( sizeof( SkinningConstants ) );
+
+	g_frameCBO = g_engine->m_render->CreateConstantBuffer( sizeof( FrameConstants ) );
+
 	g_windowCBO = g_engine->m_render->CreateConstantBuffer( sizeof( WindowConstants ) );
 }
 
 //-----------------------------------------------------------------------------------------------
-void DeleteWindowCBO()
+void DeleteAnimCBOs()
 {
 	delete g_windowCBO;
 	g_windowCBO = nullptr;
+
+	delete g_frameCBO;
+	g_frameCBO = nullptr;
+
+	delete g_skinningCBO;
+	g_skinningCBO = nullptr;
 }
 
 //-----------------------------------------------------------------------------------------------

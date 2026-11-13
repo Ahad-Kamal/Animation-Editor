@@ -113,9 +113,9 @@ public:
 	bool m_showGUI = true;
 	bool m_showModel = true;
 	bool m_showBones = true;
-	bool m_showWireframe = false;
-	bool m_selectVerts = false;
-	bool m_selectBones = true;
+	bool m_showWireframe = true;
+	bool m_selectVerts = true;
+	bool m_selectBones = false;
 
 private:
 	float m_jointRadius = 5.f;

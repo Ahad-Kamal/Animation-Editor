@@ -74,17 +74,21 @@ cbuffer LightConstants : register( b8 )
 
 //-----------------------------------------------------------------------------------------------
 #define MAX_BONES 256
-cbuffer AnimationConstants : register( b9 )
+cbuffer SkinningConstants : register( b9 )
 {
-	float4x4 c_skinningMatrices[ MAX_BONES ];
-	int c_numBones;
-	float3 BONE_EMPTY_PADDING;
+    float4x4 c_skinningMatrices[ MAX_BONES ];
+    uint c_numBones;
+    uint c_vertexCount;
+    float2 SKIN_EMPTY_PADDING;
 };
 
 //------------------------------------------------------------------------------------------------
 Texture2D diffuseTexture : register( t0 );
 Texture2D normalTexture : register( t1 );
 Texture2D specGlossEmitTexture : register( t2 );
+
+//-----------------------------------------------------------------------------------------------
+StructuredBuffer<float3> s_vertexAnimationBuffer : register( t6 );
 
 //------------------------------------------------------------------------------------------------
 SamplerState diffuseSampler : register( s0 );
@@ -126,7 +130,7 @@ PixelInput VertexMain( VertexInput input )
 	float4 modelTangent = float4( input.modelTangent, 0.0f );
 	float4 modelBitangent = float4( input.modelBitangent, 0.0f );
 	float4 modelNormal = float4( input.modelNormal, 0.0f );
-	
+		
 	float4 jointIndices = input.jointIndices;
 	float3 jointWeights = input.jointWeights;
 	

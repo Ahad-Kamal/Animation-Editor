@@ -55,7 +55,8 @@ void PoseMode::Render() const
 		Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/VertexGeo", VertexType::VERTEX_SKINNED, true );
 
 		std::vector<Mat44> skinningMatrices = GetSkinningMatrices( model->m_skeleton );
-		SetBoneConstants( skinningMatrices );
+		unsigned int vertexCount = static_cast<unsigned int>( model->m_mesh->m_vertices.size() );
+		SetSkinningConstants( skinningMatrices, vertexCount );
 
 		g_engine->m_render->BindShader( skinningShader );
 		if( g_game->m_showModel )
@@ -267,6 +268,7 @@ void PoseMode::UpdateGUI()
 		{
 			ImGui::Text( "" );
 			int index = m_selectedVertIndicies[ 0 ];
+
 			Vec3 vertexOffset = m_vertexOffsets[ index ];
 			float offsets[ 3 ] = { vertexOffset.x, vertexOffset.y, vertexOffset.z };
 
@@ -279,6 +281,8 @@ void PoseMode::UpdateGUI()
 						index = m_selectedVertIndicies[ i ];
 						m_vertexOffsets[ index ] = Vec3( offsets[ 0 ], offsets[ 1 ], offsets[ 2 ] );
 					}
+
+					SetVertexOffsetBuffer();
 				}
 			}
 		}
@@ -665,4 +669,19 @@ int PoseMode::GetSelectedBoneIndex()
 	}
 
 	return index;
+}
+
+//-----------------------------------------------------------------------------------------------
+void PoseMode::SetVertexOffsetBuffer()
+{
+	if( m_vertexOffsetBuffer )
+	{
+		delete m_vertexOffsetBuffer;
+		m_vertexOffsetBuffer = nullptr;
+	}
+
+	m_vertexOffsetBuffer = new StructuredBuffer( g_engine->m_render->GetDevice(), 
+								static_cast<unsigned int>( m_vertexOffsets.size() ), sizeof( Vec3 ) );
+	m_vertexOffsetBuffer->Create( m_vertexOffsets.data() );
+	g_engine->m_render->BindStructuredBuffer( 6, m_vertexOffsetBuffer );
 }

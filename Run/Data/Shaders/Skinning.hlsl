@@ -1,3 +1,12 @@
+// Guildhall-specific conventions we use for different CBO register numbers (b0 through b13):
+//	register(b0) = Engine/System-Level constants (e.g. debug)	-- updated rarely
+//	register(b1) = Per-Frame constants (e.g. time)				-- updated once per frame, maybe in Renderer::BeginFrame
+//	register(b2) = Camera constants (e.g. view/proj matrices)	-- updated once in each Renderer::CameraBegin
+//	register(b3) = Model constants (e.g. model matrix & tint)	-- updated once before each Renderer::DrawVertexBuffer call
+//	register(b4) = Light constants (e.g. positions, colors)		-- updated typically when a Lit shader is bound
+//	b5-b7 = Other Engine-reserved registers
+//	b8-b13 = Other Game-specific registers
+
 //------------------------------------------------------------------------------------------------
 struct VertexInput
 {
@@ -74,17 +83,30 @@ cbuffer LightConstants : register( b8 )
 
 //-----------------------------------------------------------------------------------------------
 #define MAX_BONES 256
-cbuffer AnimationConstants : register( b9 )
+cbuffer SkinningConstants : register( b9 )
 {
 	float4x4 c_skinningMatrices[ MAX_BONES ];
-	int c_numBones;
-	float3 BONE_EMPTY_PADDING;
+	uint c_numBones;
+	uint c_vertexCount;
+	float2 SKIN_EMPTY_PADDING;
 };
+
+//-----------------------------------------------------------------------------------------------
+cbuffer FrameConstants : register( b10 )
+{
+	uint c_currentFrame;
+	uint c_nextFrame;
+	float c_fractionBetween;
+	float FRAME_EMPTY_PADDING;
+}
 
 //------------------------------------------------------------------------------------------------
 Texture2D diffuseTexture : register( t0 );
 Texture2D normalTexture : register( t1 );
 Texture2D specGlossEmitTexture : register( t2 );
+
+//-----------------------------------------------------------------------------------------------
+StructuredBuffer<float3> s_vertexAnimationBuffer : register( t6 );
 
 //------------------------------------------------------------------------------------------------
 SamplerState diffuseSampler : register( s0 );
@@ -119,6 +141,12 @@ float SmoothStep3( float t )
     return partC + partD;
 }
 
+//-----------------------------------------------------------------------------------------------
+//float3 GetVertexOffset( uint vertexID )
+//{
+//	  
+//}
+
 //------------------------------------------------------------------------------------------------
 PixelInput VertexMain( VertexInput input )
 {
@@ -126,6 +154,10 @@ PixelInput VertexMain( VertexInput input )
 	float4 modelTangent = float4( input.modelTangent, 0.0f );
 	float4 modelBitangent = float4( input.modelBitangent, 0.0f );
 	float4 modelNormal = float4( input.modelNormal, 0.0f );
+	
+    float3 offset = s_vertexAnimationBuffer[ input.id ];
+	offset *= float3( 0.053f, 0.053f, 0.053f ); // test offset conversion
+    modelPosition.xyz += offset;
 	
 	float4 jointIndices = input.jointIndices;
 	float3 jointWeights = input.jointWeights;

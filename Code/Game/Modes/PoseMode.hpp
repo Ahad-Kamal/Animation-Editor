@@ -4,6 +4,9 @@
 
 
 //-----------------------------------------------------------------------------------------------
+class StructuredBuffer;
+
+//-----------------------------------------------------------------------------------------------
 class PoseMode
 {
 public:
@@ -25,6 +28,9 @@ public:
 	//int GetSelectedVertexIndex();
 	//Bone* GetSelectedBone();
 
+	//---------------------------------------
+	void SetVertexOffsetBuffer();
+
 public:
 	bool m_showIK = true;
 	bool m_toggleIK = false;
@@ -35,6 +41,7 @@ public:
 
 private:
 	VertexList m_debugVerts;
+	StructuredBuffer* m_vertexOffsetBuffer = nullptr;
 
 	std::vector<SkinnedVertex*>	m_selectedVerticies;
 	std::vector<int>			m_selectedVertIndicies;

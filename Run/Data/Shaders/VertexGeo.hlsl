@@ -76,20 +76,24 @@ cbuffer LightConstants : register( b8 )
 
 //-----------------------------------------------------------------------------------------------
 #define MAX_BONES 256
-cbuffer AnimationConstants : register( b9 )
+cbuffer SkinningConstants : register( b9 )
 {
     float4x4 c_skinningMatrices[ MAX_BONES ];
-    int c_numBones;
-    float3 BONE_EMPTY_PADDING;
+    uint c_numBones;
+    uint c_vertexCount;
+    float2 SKIN_EMPTY_PADDING;
 };
 
 //-----------------------------------------------------------------------------------------------
-cbuffer WindowConstants : register( b10 )
+cbuffer WindowConstants : register( b11 )
 {
     float c_windowWidth;
     float c_windowHeight;
     float2 WINDOW_EMPTY_PADDING;
 }
+
+//-----------------------------------------------------------------------------------------------
+StructuredBuffer<float3> s_vertexAnimationBuffer : register( t6 );
 
 //-----------------------------------------------------------------------------------------------
 float3 EncodeXYZtoRGB( float3 xyzInput )

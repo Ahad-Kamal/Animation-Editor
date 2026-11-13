@@ -25,6 +25,14 @@ void AnimMode::Update( [[maybe_unused]] float deltaSeconds )
 		model->EvaluateAnimAtTime( time );
 		m_currentFrame = model->m_currentAnimation->GetKeyframeAtTime( time ).m_frame;
 
+		unsigned int nextFrame = m_currentFrame + 1;
+		if( nextFrame == m_storedAnimations[ m_currentAnimIndex ]->m_frameCount )
+		{
+			nextFrame = 0;
+		}
+
+		SetFrameConstants( m_currentFrame, nextFrame, 1.f );
+
 		if( m_isUnpausing )
 		{
 			m_isUnpausing = false;
@@ -58,7 +66,8 @@ void AnimMode::Render() const
 		Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/VertexGeo", VertexType::VERTEX_SKINNED, true );
 
 		std::vector<Mat44> skinningMatrices = GetSkinningMatrices( model->m_skeleton );
-		SetBoneConstants( skinningMatrices );
+		unsigned int vertexCount = static_cast<unsigned int>( model->m_mesh->m_vertices.size() );
+		SetSkinningConstants( skinningMatrices, vertexCount );
 
 		g_engine->m_render->BindShader( skinningShader );
 		if( g_game->m_showModel )
