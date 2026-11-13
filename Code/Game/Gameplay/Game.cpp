@@ -76,8 +76,8 @@ void Game::Startup()
 
 	g_bitmapFont = g_engine->m_render->CreateOrGetBitmapFont( "Data/Images/SquirrelFixedFont" );
 	g_engine->m_render->CreateOrGetShader( "Data/Shaders/BlinnPhong", VertexType::VERTEX_PCUTBN );
-	g_engine->m_render->CreateOrGetShader( "Data/Shaders/Skinning", VertexType::VERTEX_SKINNED );
-	g_engine->m_render->CreateOrGetShader( "Data/Shaders/NoLightSkinning", VertexType::VERTEX_SKINNED );
+	g_engine->m_render->CreateOrGetShader( "Data/Shaders/SkinningPose", VertexType::VERTEX_SKINNED );
+	g_engine->m_render->CreateOrGetShader( "Data/Shaders/VertexGeoPose", VertexType::VERTEX_SKINNED );
 
 	g_engine->m_devConsole->PrintCommandsToConsole();
 	AddCommandsToDevConsole();

@@ -62,8 +62,8 @@ void AnimMode::Render() const
 
 	if( model && model->m_mesh )
 	{
-		Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/Skinning", VertexType::VERTEX_SKINNED );
-		Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/VertexGeo", VertexType::VERTEX_SKINNED, true );
+		Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/SkinningPose", VertexType::VERTEX_SKINNED );
+		Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/VertexGeoPose", VertexType::VERTEX_SKINNED, true );
 
 		std::vector<Mat44> skinningMatrices = GetSkinningMatrices( model->m_skeleton );
 		unsigned int vertexCount = static_cast<unsigned int>( model->m_mesh->m_vertices.size() );

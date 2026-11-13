@@ -27,8 +27,8 @@ void ViewMode::Render() const
 
 	if( model && model->m_mesh )
 	{
-		Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/Skinning", VertexType::VERTEX_SKINNED );
-		Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/VertexGeo", VertexType::VERTEX_SKINNED, true );
+		Shader* skinningShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/SkinningPose", VertexType::VERTEX_SKINNED );
+		Shader* wireframeSkinShader = g_engine->m_render->CreateOrGetShader( "Data/Shaders/VertexGeoPose", VertexType::VERTEX_SKINNED, true );
 
 		if( model->m_skeleton )
 		{
