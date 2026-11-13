@@ -107,9 +107,6 @@
     <FxCompile Include="..\..\Run\Data\Shaders\SkinningPose.hlsl">
       <Filter>Shaders</Filter>
     </FxCompile>
-    <FxCompile Include="..\..\Run\Data\Shaders\NoLightSkinningPose.hlsl">
-      <Filter>Shaders</Filter>
-    </FxCompile>
     <FxCompile Include="..\..\Run\Data\Shaders\VertexGeoPose.hlsl">
       <Filter>Shaders</Filter>
     </FxCompile>
