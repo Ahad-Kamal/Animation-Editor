@@ -88,7 +88,7 @@ Texture2D normalTexture : register( t1 );
 Texture2D specGlossEmitTexture : register( t2 );
 
 //-----------------------------------------------------------------------------------------------
-StructuredBuffer<float3> s_vertexAnimationBuffer : register( t6 );
+StructuredBuffer<float3> s_vertexPoseBuffer : register( t6 );
 
 //------------------------------------------------------------------------------------------------
 SamplerState diffuseSampler : register( s0 );

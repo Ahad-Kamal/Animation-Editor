@@ -106,7 +106,7 @@ Texture2D normalTexture : register( t1 );
 Texture2D specGlossEmitTexture : register( t2 );
 
 //-----------------------------------------------------------------------------------------------
-StructuredBuffer<float3> s_vertexAnimationBuffer : register( t6 );
+StructuredBuffer<float3> s_vertexPoseBuffer : register( t6 );
 
 //------------------------------------------------------------------------------------------------
 SamplerState diffuseSampler : register( s0 );
@@ -155,7 +155,7 @@ PixelInput VertexMain( VertexInput input )
 	float4 modelBitangent = float4( input.modelBitangent, 0.0f );
 	float4 modelNormal = float4( input.modelNormal, 0.0f );
 	
-    float3 offset = s_vertexAnimationBuffer[ input.id ];
+    float3 offset = s_vertexPoseBuffer[ input.id ];
 	offset *= float3( 0.053f, 0.053f, 0.053f ); // test offset conversion
     modelPosition.xyz += offset;
 	
