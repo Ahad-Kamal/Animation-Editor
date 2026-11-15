@@ -12,11 +12,57 @@
 
 
 //-----------------------------------------------------------------------------------------------
+void AnimMode::Reset()
+{
+	Model* model = g_game->m_model;
+
+	m_vertexOffsetsPerAnim.clear();
+
+	if( model && model->m_mesh )
+	{
+		m_vertexOffsetsPerAnim.resize( model->m_animations.size() );
+		size_t vertexCount = model->m_mesh->m_vertices.size();
+
+		for( unsigned int animIndex = 0; animIndex < m_vertexOffsetsPerAnim.size(); animIndex++ )
+		{
+			AnimationClip* animation = model->m_animations[ animIndex ];
+			AnimationOffsets& animOffsets = m_vertexOffsetsPerAnim[ animIndex ];
+			animOffsets.resize( animation->m_frameCount );
+
+			for( unsigned int frameIndex = 0; frameIndex < animation->m_frameCount; frameIndex++ )
+			{
+				animOffsets[ frameIndex ].resize( vertexCount );
+			}
+		}
+
+		m_storedAnimations = model->m_animations;
+		m_currentAnimIndex = 0;
+	}
+	else
+	{
+		m_currentAnimIndex = -1;
+	}
+
+	if( m_currentAnimIndex != -1 )
+	{
+		SetVertexOffsetBuffer();
+	}
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::Shutdown()
+{
+	delete m_vertexOffsetBuffer;
+	m_vertexOffsetBuffer = nullptr;
+}
+
+//-----------------------------------------------------------------------------------------------
 void AnimMode::Update( [[maybe_unused]] float deltaSeconds )
 {
 	Model* model = g_game->m_model;
 	Timer* modelAnimTimer = g_game->m_modelAnimTimer;
 
+	// Update Model Pose
 	if( modelAnimTimer && m_isPlayback )
 	{
 		modelAnimTimer->DecrementPeriodIfElapsed();
@@ -24,14 +70,6 @@ void AnimMode::Update( [[maybe_unused]] float deltaSeconds )
 
 		model->EvaluateAnimAtTime( time );
 		m_currentFrame = model->m_currentAnimation->GetKeyframeAtTime( time ).m_frame;
-
-		unsigned int nextFrame = m_currentFrame + 1;
-		if( nextFrame == m_storedAnimations[ m_currentAnimIndex ]->m_frameCount )
-		{
-			nextFrame = 0;
-		}
-
-		SetFrameConstants( m_currentFrame, nextFrame, 1.f );
 
 		if( m_isUnpausing )
 		{
@@ -43,6 +81,15 @@ void AnimMode::Update( [[maybe_unused]] float deltaSeconds )
 		model->EvaluateAnimAtFrameNum( m_currentFrame );
 	}
 
+	// Set Constants
+	unsigned int nextFrame = m_currentFrame + 1;
+	if( nextFrame == m_storedAnimations[ m_currentAnimIndex ]->m_frameCount )
+	{
+		nextFrame = 0;
+	}
+	SetFrameConstants( m_currentFrame, nextFrame, 0.f );
+
+	// Create Pose
 	if( model && model->m_skeleton )
 	{
 		model->m_skeleton->EvaluateBones();
@@ -150,8 +197,10 @@ void AnimMode::UpdateGUI()
 			//---------------------------------------
 			if( ImGui::ArrowButton( "##left", ImGuiDir_Left ) )
 			{
-				model->SwitchAnimation( model->m_animationIndex - 1 );
+				m_currentAnimIndex = model->SwitchAnimation( model->m_animationIndex - 1 );				
 				m_currentFrame = 0;
+
+				SetVertexOffsetBuffer();
 
 				delete g_game->m_modelAnimTimer;
 				g_game->m_modelAnimTimer = new Timer( model->GetCurrentAnimPeriod(), g_game->m_gameClock );
@@ -165,8 +214,10 @@ void AnimMode::UpdateGUI()
 			//---------------------------------------
 			if( ImGui::ArrowButton( "##right", ImGuiDir_Right ) )
 			{
-				model->SwitchAnimation( model->m_animationIndex + 1 );
+				m_currentAnimIndex = model->SwitchAnimation( model->m_animationIndex + 1 );
 				m_currentFrame = 0;
+
+				SetVertexOffsetBuffer();
 
 				delete g_game->m_modelAnimTimer;
 				g_game->m_modelAnimTimer = new Timer( model->GetCurrentAnimPeriod(), g_game->m_gameClock );
@@ -239,6 +290,8 @@ void AnimMode::UpdateGUI()
 	{
 		model->SwitchAnimation( m_currentAnimIndex );
 		m_currentFrame = 0;
+
+		SetVertexOffsetBuffer();
 
 		delete g_game->m_modelAnimTimer;
 		g_game->m_modelAnimTimer = new Timer( model->GetCurrentAnimPeriod(), g_game->m_gameClock );
@@ -532,4 +585,43 @@ void AnimMode::CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex,
 		t += interpFraction;
 		frameEndIndex++;
 	}
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::SetVertexOffsetBuffer()
+{
+	AnimationClip* animation = m_storedAnimations[ m_currentAnimIndex ];
+	AnimationOffsets animOffsets = m_vertexOffsetsPerAnim[ m_currentAnimIndex ];
+
+	if( m_vertexOffsetBuffer )
+	{
+		delete m_vertexOffsetBuffer;
+		m_vertexOffsetBuffer = nullptr;
+	}
+
+	std::vector<Vec3> clipVertexOffsetBuffer;
+	unsigned int frameCount = animation->m_frameCount;
+
+	size_t fullSize = 0;
+	for( unsigned int frameIndex = 0; frameIndex < frameCount; frameIndex++ )
+	{
+		fullSize += animOffsets[ frameIndex ].size();
+	}
+	clipVertexOffsetBuffer.reserve( fullSize );
+
+	for( unsigned int frameIndex = 0; frameIndex < frameCount; frameIndex++ )
+	{
+		std::vector<Vec3> const& frameOffsets = animOffsets[ frameIndex ];
+
+		clipVertexOffsetBuffer.insert( clipVertexOffsetBuffer.end(), 
+										frameOffsets.begin(),
+										frameOffsets.end() );
+	}
+
+	m_vertexOffsetBuffer = new StructuredBuffer( g_engine->m_render->GetDevice(),
+													static_cast<unsigned int>( clipVertexOffsetBuffer.size() ),
+													sizeof( Vec3 ) );
+
+	m_vertexOffsetBuffer->Create( clipVertexOffsetBuffer.data() );
+	g_engine->m_render->BindStructuredBuffer( 7, m_vertexOffsetBuffer );
 }

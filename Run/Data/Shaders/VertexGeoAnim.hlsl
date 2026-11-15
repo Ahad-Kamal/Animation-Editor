@@ -93,7 +93,7 @@ cbuffer WindowConstants : register( b11 )
 }
 
 //-----------------------------------------------------------------------------------------------
-StructuredBuffer<float3> s_vertexPoseBuffer : register( t6 );
+StructuredBuffer<float3> s_vertexAnimBuffer : register( t7 );
 
 //-----------------------------------------------------------------------------------------------
 float3 EncodeXYZtoRGB( float3 xyzInput )

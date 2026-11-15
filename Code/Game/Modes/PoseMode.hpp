@@ -13,6 +13,9 @@ public:
 	PoseMode() = default;
 	~PoseMode() = default;
 
+	void Reset();
+	void Shutdown();
+
 	void Update( float deltaSeconds );
 	void Render() const;
 	void UpdateGUI();

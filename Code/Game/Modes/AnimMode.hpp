@@ -5,15 +5,12 @@
 
 //-----------------------------------------------------------------------------------------------
 struct AnimationClip;
+struct Vec3;
+class StructuredBuffer;
 
 //-----------------------------------------------------------------------------------------------
 typedef std::vector<AnimationClip*> Animations;
-
-//-----------------------------------------------------------------------------------------------
-struct AnimationOffsets
-{
-	std::vector<Vec3> m_animVertexOffsets;
-};
+typedef std::vector<std::vector<Vec3>> AnimationOffsets;
 
 //-----------------------------------------------------------------------------------------------
 class AnimMode
@@ -21,6 +18,9 @@ class AnimMode
 public:
 	AnimMode() = default;
 	~AnimMode() = default;
+
+	void Reset();
+	void Shutdown();
 
 	void Update( float deltaSeconds );
 	void Render() const;
@@ -32,14 +32,15 @@ public:
 
 	void AddKeyframe();
 	void AddKeyframeFromPose( int poseIndex );
-
 	void DeleteKeyframe( int frameNum );
-
 	void CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex, int numFramesToCreate = 1 );
+
+	void SetVertexOffsetBuffer();
 
 public:
 	Animations m_storedAnimations;
 	std::vector<AnimationOffsets> m_vertexOffsetsPerAnim;
+	StructuredBuffer* m_vertexOffsetBuffer = nullptr;
 
 	std::vector<int> m_selectedFrames;
 	int m_currentAnimIndex = -1;

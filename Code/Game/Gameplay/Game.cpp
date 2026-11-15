@@ -44,6 +44,9 @@ Game::~Game()
 	delete m_model;
 	m_model = nullptr;
 
+	m_poseMode.Shutdown();
+	m_animMode.Shutdown();
+
 	DeleteAnimCBOs();
 	DeleteLightCBO();
 }
@@ -51,6 +54,7 @@ Game::~Game()
 //-----------------------------------------------------------------------------------------------
 void Game::Startup()
 {
+	g_game = this;
 	m_gameClock = new Clock( Clock::GetSystemClock() );
 
 	g_engine->m_input->SetCursorMode( CursorMode::FPS );
@@ -262,24 +266,19 @@ void Game::LoadModel()
 		}
 
 		m_model = g_engine->m_render->CreateOrGetModel( fbxModelPath.c_str() );
-		m_poseMode.m_poseVertexOffsets.clear();
-
-		//m_model->SetAnimationByIndex( 0 );
-		//m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
-		//m_modelAnimTimer->Start();
 		if( m_model && m_model->m_skeleton )
 		{
 			m_model->m_skeleton->SetToBindPose();
-			//m_model->m_skeleton->CreateJointsAndBones( m_jointRadius, m_boneRadius, m_selectedBoneIndex );
 			m_model->m_skeleton->SetAllIKTargetsToJoint();
 
 			if( m_model->m_mesh->m_vertices.size() > g_blackboard->GetValue( "maxVertexAmt", INT_MAX ) )
 			{
 				ERROR_RECOVERABLE( "WARNING: This model contains a large number of vertices, performance may be affected" );
 			}
-
-			m_poseMode.m_poseVertexOffsets.resize( m_model->m_mesh->m_vertices.size() );
 		}
+
+		m_poseMode.Reset();
+		m_animMode.Reset();
 	}
 }
 
@@ -287,7 +286,6 @@ void Game::LoadModel()
 void Game::DebugLoadModel( std::string const& filePath, Vec3 const& camPosition, Mode mode )
 {
 	m_model = g_engine->m_render->CreateOrGetModel( filePath.c_str() );
-	m_poseMode.m_poseVertexOffsets.clear();
 	if( m_model && m_model->m_skeleton )
 	{
 		m_model->m_skeleton->SetToBindPose();
@@ -298,18 +296,16 @@ void Game::DebugLoadModel( std::string const& filePath, Vec3 const& camPosition,
 			ERROR_RECOVERABLE( "WARNING: This model contains a large number of vertices, performance may be affected." );
 		}
 
-		m_poseMode.m_poseVertexOffsets.resize( m_model->m_mesh->m_vertices.size() );
-
 		if( mode == Mode::ANIM_MODE )
 		{
 			m_model->SetAnimationByIndex( 0 );
 			m_modelAnimTimer = new Timer( m_model->GetCurrentAnimPeriod(), m_gameClock );
 			m_modelAnimTimer->Start();
-
-			m_animMode.m_storedAnimations = m_model->m_animations;
-			m_animMode.m_currentAnimIndex = 0;
 		}
 	}
+
+	m_poseMode.Reset();
+	m_animMode.Reset();
 
 	m_player->m_position = camPosition;
 	m_currentMode = mode;

@@ -24,8 +24,8 @@ App::App()
 	config.m_windowConfig.m_clientAspect = 2.f;
 	config.m_windowConfig.m_windowTitle = "FBX Model Viewer";
 
-	g_engine = new Engine( config );
-	g_game = new Game();
+	new Engine( config );
+	new Game();
 	m_lastFrameTime = static_cast<float>( GetCurrentTimeSeconds() );
 
 	SubscribeEventCallbackFunction( "Quit", EventQuit );

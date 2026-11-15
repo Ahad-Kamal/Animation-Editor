@@ -11,6 +11,28 @@
 
 
 //-----------------------------------------------------------------------------------------------
+void PoseMode::Reset()
+{
+	m_poseVertexOffsets.clear();
+
+	Model* model = g_game->m_model;
+
+	if( model && model->m_mesh )
+	{
+		m_poseVertexOffsets.resize( model->m_mesh->m_vertices.size() );
+	}
+
+	SetVertexOffsetBuffer();
+}
+
+//-----------------------------------------------------------------------------------------------
+void PoseMode::Shutdown()
+{
+	delete m_vertexOffsetBuffer;
+	m_vertexOffsetBuffer = nullptr;
+}
+
+//-----------------------------------------------------------------------------------------------
 void PoseMode::Update( [[maybe_unused]] float deltaSeconds )
 {
 	Model* model = g_game->m_model;

@@ -106,7 +106,7 @@ Texture2D normalTexture : register( t1 );
 Texture2D specGlossEmitTexture : register( t2 );
 
 //-----------------------------------------------------------------------------------------------
-StructuredBuffer<float3> s_vertexPoseBuffer : register( t6 );
+StructuredBuffer<float3> s_vertexAnimBuffer : register( t7 );
 
 //------------------------------------------------------------------------------------------------
 SamplerState diffuseSampler : register( s0 );
@@ -142,10 +142,18 @@ float SmoothStep3( float t )
 }
 
 //-----------------------------------------------------------------------------------------------
-//float3 GetVertexOffset( uint vertexID )
-//{
-//	  
-//}
+float3 GetVertexOffset( uint vertexID )
+{
+	uint currentIndex = ( c_currentFrame * c_vertexCount ) + vertexID;
+	float3 currentOffset = s_vertexAnimBuffer[ currentIndex ];
+	
+	//uint nextIndex = ( c_nextFrame * c_vertexCount ) + vertexID;
+	//float3 nextOffset = s_vertexAnimBuffer[ nextIndex ];
+	
+	//float3 lerpedOffset = lerp( currentOffset, nextOffset, c_fractionBetween );
+	
+	return currentOffset;
+}
 
 //------------------------------------------------------------------------------------------------
 PixelInput VertexMain( VertexInput input )
@@ -155,8 +163,7 @@ PixelInput VertexMain( VertexInput input )
 	float4 modelBitangent = float4( input.modelBitangent, 0.0f );
 	float4 modelNormal = float4( input.modelNormal, 0.0f );
 	
-    float3 offset = s_vertexPoseBuffer[ input.id ];
-	offset *= float3( 0.053f, 0.053f, 0.053f ); // test offset conversion
+    float3 offset = GetVertexOffset( input.id );
     modelPosition.xyz += offset;
 	
 	float4 jointIndices = input.jointIndices;
