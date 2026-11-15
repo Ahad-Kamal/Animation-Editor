@@ -164,6 +164,7 @@ PixelInput VertexMain( VertexInput input )
 	float4 modelNormal = float4( input.modelNormal, 0.0f );
 	
     float3 offset = GetVertexOffset( input.id );
+	offset *= float3( 0.053f, 0.053f, 0.053f ); // test offset conversion
     modelPosition.xyz += offset;
 	
 	float4 jointIndices = input.jointIndices;

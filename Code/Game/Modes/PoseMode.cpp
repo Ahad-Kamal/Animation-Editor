@@ -361,7 +361,7 @@ void PoseMode::SavePose( std::string poseName )
 	}
 
 	Keyframe keyframe = CreateKeyframeFromPose( g_game->m_model->m_skeleton );
-	Pose pose = Pose( keyframe, poseName );
+	Pose pose = Pose( keyframe, poseName, m_poseVertexOffsets );
 	g_game->m_savedPoses.push_back( pose );
 }
 

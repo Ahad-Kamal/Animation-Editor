@@ -263,18 +263,17 @@ void AnimMode::UpdateGUI()
 		poseName = g_game->m_savedPoses[ currentPoseIndex ].m_poseName;
 	}
 	//ImGui::InputText( "Pose Name", &poseName );
-	if( ImGui::Button( "Load Pose" ) )
-	{
-		if( poseName.empty() )
-		{
-			SystemDialogue_Okay( "Empty Pose Name", "No name was given for the pose, please provide a name", MsgSeverityLevel::WARNING );
-		}
-		else
-		{
-			LoadPose( poseName );
-		}
-
-	}
+	//if( ImGui::Button( "Load Pose" ) )
+	//{
+	//	if( poseName.empty() )
+	//	{
+	//		SystemDialogue_Okay( "Empty Pose Name", "No name was given for the pose, please provide a name", MsgSeverityLevel::WARNING );
+	//	}
+	//	else
+	//	{
+	//		LoadPose( poseName );
+	//	}
+	//}
 	ImGui::Text( "" );
 
 	//---------------------------------------
@@ -319,11 +318,14 @@ void AnimMode::UpdateGUI()
 	//if( ImGui::Button( "Add Keyframe" ) )
 	//{
 	//	AddKeyframe();
+	//	SetVertexOffsetBuffer();
 	//}
-	//if( ImGui::Button( "Add Keyframe From Selected Pose" ) )
-	//{
-	//	AddKeyframeFromPose( currentPoseIndex );
-	//}
+	ImGui::Text( "" );
+	if( ImGui::Button( "Add Keyframe From Selected Pose" ) )
+	{
+		AddKeyframeFromPose( currentPoseIndex );
+		SetVertexOffsetBuffer();
+	}
 
 	////---------------------------------------
 	//ImGui::Text( "" );
@@ -371,6 +373,7 @@ void AnimMode::UpdateGUI()
 	static bool expanded = true;
 
 	sequencer.m_currentFrame = m_currentFrame;
+	sequencer.m_currentOffsets = &m_vertexOffsetsPerAnim[ m_currentAnimIndex ];
 
 	int sequencerSettings = ImSequencer::SEQUENCER_CHANGE_FRAME |
 		ImSequencer::SEQUENCER_ADD |
@@ -456,6 +459,9 @@ void AnimMode::CreateAnimation( std::string animationName )
 	Keyframes keyframes;
 	AnimationClip* animClip = new AnimationClip( animationName, keyframes, 30, 0 );
 	m_storedAnimations.push_back( animClip );
+
+	AnimationOffsets animOffsets;
+	m_vertexOffsetsPerAnim.push_back( animOffsets );
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -506,10 +512,24 @@ void AnimMode::AddKeyframeFromPose( int poseIndex )
 		return;
 	}
 
+	Model* model = g_game->m_model;
+	AnimationClip* animation = m_storedAnimations[ m_currentAnimIndex ];
 	Pose pose = g_game->m_savedPoses[ poseIndex ];
+
 	Keyframe newKeyframe = pose.m_keyframe;
-	m_storedAnimations[ m_currentAnimIndex ]->m_keyframes.push_back( newKeyframe );
-	// NOTE: add new keyframe logic from above function here
+	auto animIter = animation->m_keyframes.begin() + m_currentFrame;
+	newKeyframe.m_frame = animIter->m_frame;
+	newKeyframe.m_endFrame = animIter->m_endFrame;
+
+	animation->m_keyframes.insert( animIter, newKeyframe );
+	animation->m_frameCount++;
+
+	double newPeriod = model->GetCurrentAnimPeriod();
+	g_game->m_modelAnimTimer->SetPeriod( newPeriod );
+
+	// Set vertex offset information
+	AnimationOffsets& animOffsets = m_vertexOffsetsPerAnim[ m_currentAnimIndex ];
+	animOffsets.insert( animOffsets.begin() + m_currentFrame, pose.m_vertexOffsets );
 }
 
 //-----------------------------------------------------------------------------------------------

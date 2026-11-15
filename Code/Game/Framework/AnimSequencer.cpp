@@ -1,6 +1,7 @@
+#include "Game/Gameplay/Game.hpp"
 #include "Game/Framework/AnimSequencer.hpp"
-#include <algorithm>
 #include "Engine/Core/Engine.hpp"
+#include <algorithm>
 
 
 //-----------------------------------------------------------------------------------------------
@@ -94,8 +95,16 @@ void AnimSequence::Del( int index )
 	std::sort( m_selectedFrames.begin(), m_selectedFrames.end() );
 	for( int i = static_cast<int>( m_selectedFrames.size() ) - 1; i >= 0; i-- )
 	{
+		// Erase frame
 		auto animIter = m_animation->m_keyframes.erase( m_animation->m_keyframes.begin() + m_selectedFrames[ i ] );
 		
+		// Erase vertex offset
+		if( m_currentOffsets )
+		{
+			m_currentOffsets->erase( m_currentOffsets->begin() + m_selectedFrames[ i ] );
+		}
+
+		// Decrement frames, increment iterator
 		while( animIter != m_animation->m_keyframes.end() )
 		{
 			animIter->m_frame--;
@@ -106,6 +115,9 @@ void AnimSequence::Del( int index )
 
 	m_animation->m_frameCount -= static_cast<unsigned int>( m_selectedFrames.size() );
 	m_selectedFrames.clear();
+
+	// Update Buffer
+	g_game->m_animMode.SetVertexOffsetBuffer();
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -122,7 +134,17 @@ void AnimSequence::Duplicate( [[maybe_unused]] int index )
 	newFrame.m_frame = animIter->m_frame;
 	newFrame.m_endFrame = animIter->m_endFrame;
 
+	// Insert new frame
 	animIter = m_animation->m_keyframes.insert( animIter, newFrame );
+
+	// Insert vertex offsets
+	if( m_currentOffsets )
+	{
+		std::vector<Vec3> newOffsets = ( *m_currentOffsets )[ m_currentFrame ];
+		m_currentOffsets->insert( m_currentOffsets->begin() + m_currentFrame, newOffsets );
+	}
+
+	// Update frame numbers for all subsequent frames
 	animIter++;
 	while( animIter != m_animation->m_keyframes.end() )
 	{
@@ -133,6 +155,9 @@ void AnimSequence::Duplicate( [[maybe_unused]] int index )
 
 	m_selectedFrames.push_back( newFrame.m_frame );
 	m_animation->m_frameCount++;
+
+	// Update Buffer
+	g_game->m_animMode.SetVertexOffsetBuffer();
 }
 
 //-----------------------------------------------------------------------------------------------

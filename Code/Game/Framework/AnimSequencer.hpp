@@ -1,4 +1,5 @@
 #pragma once
+#include "Game/Modes/AnimMode.hpp"
 #include "Engine/3DAnimation/Animation.hpp"
 #include "ThirdParty/ImGuizmo/ImSequencer.h"
 #include "ThirdParty/DearImGui/imgui_internal.h"
@@ -30,6 +31,7 @@ public:
 
 	int m_currentFrame = 0;
 	std::vector<int> m_selectedFrames;
+	AnimationOffsets* m_currentOffsets = nullptr;
 
 	int m_startFrame = 0;
 	int m_endFrame = 0;

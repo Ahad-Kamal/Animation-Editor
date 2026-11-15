@@ -103,15 +103,17 @@ struct Pose
 {
 public:
 	Pose() = default;
-	Pose( Keyframe keyframe, std::string name )
+	Pose( Keyframe const& keyframe, std::string const& name, std::vector<Vec3> const& vertexOffsets )
 		: m_keyframe( keyframe )
 		, m_poseName( name )
+		, m_vertexOffsets( vertexOffsets )
 	{
 	}
 
 public:
 	Keyframe m_keyframe;
 	std::string m_poseName;
+	std::vector<Vec3> m_vertexOffsets;
 };
  
 //-----------------------------------------------------------------------------------------------
