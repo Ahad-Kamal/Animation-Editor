@@ -357,6 +357,7 @@ void AnimMode::UpdateGUI()
 		if( ImGui::Button( "Interpolate" ) )
 		{
 			CreateInterpolatedFrames( frame1, frame2, numFrames );
+			SetVertexOffsetBuffer();
 		}
 	}
 
@@ -382,7 +383,7 @@ void AnimMode::UpdateGUI()
 	ImGui::End();
 
 	//---------------------------------------
-	ImGui::SetNextWindowSize( ImVec2( 960.f, 400.f ), ImGuiCond_FirstUseEver );
+	ImGui::SetNextWindowSize( ImVec2( 1100.f, 400.f ), ImGuiCond_FirstUseEver );
 	ImGui::SetNextWindowPos( ImVec2( 630.f, 700.f ), ImGuiCond_FirstUseEver );
 	ImGui::Begin( "Sequencer", &g_game->m_showGUI );
 
@@ -521,8 +522,16 @@ void AnimMode::AddKeyframeFromPose( int poseIndex )
 	newKeyframe.m_frame = animIter->m_frame;
 	newKeyframe.m_endFrame = animIter->m_endFrame;
 
-	animation->m_keyframes.insert( animIter, newKeyframe );
 	animation->m_frameCount++;
+	animIter = animation->m_keyframes.insert( animIter, newKeyframe );
+	animIter++;
+
+	while( animIter != animation->m_keyframes.end() )
+	{
+		animIter->m_frame++;
+		animIter->m_endFrame++;
+		animIter++;
+	}
 
 	double newPeriod = model->GetCurrentAnimPeriod();
 	g_game->m_modelAnimTimer->SetPeriod( newPeriod );
@@ -551,9 +560,11 @@ void AnimMode::DeleteKeyframe( int frameNum )
 void AnimMode::CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex, int numFramesToCreate /*= 1*/ )
 {
 	AnimationClip* animation = m_storedAnimations[ m_currentAnimIndex ];
+	AnimationOffsets& vertexOffsetsPerFrame = m_vertexOffsetsPerAnim[ m_currentAnimIndex ];
 	Skeleton* skeleton = g_game->m_model->m_skeleton;
+	Mesh* mesh = g_game->m_model->m_mesh;
 
-	if( !skeleton || !animation )
+	if( !skeleton || !mesh || !animation )
 	{
 		return;
 	}
@@ -561,13 +572,17 @@ void AnimMode::CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex,
 	Keyframe frameStart = animation->m_keyframes[ frameStartIndex ];
 	Keyframe frameEnd = animation->m_keyframes[ frameEndIndex ];
 
+	std::vector<Vec3> frameStartVertexOffsets = vertexOffsetsPerFrame[ frameStartIndex ];
+	std::vector<Vec3> frameEndVertexOffsets = vertexOffsetsPerFrame[ frameEndIndex ];
+
 	float interpFraction = 1.f / ( static_cast<float>( numFramesToCreate + 1 ) );
 	float t = interpFraction;
+	int insertIndex = frameStartIndex + 1;
 
 	for( int frameIndex = 0; frameIndex < numFramesToCreate; frameIndex++ )
 	{
 		Keyframe newKeyframe;
-		for( int jointIndex = 0; jointIndex < skeleton->m_boneList.size(); jointIndex++ )
+		for( unsigned int jointIndex = 0; jointIndex < skeleton->m_boneList.size(); jointIndex++ )
 		{
 			JointPose startingPose = frameStart.m_jointPoses[ jointIndex ];
 			JointPose endingPose = frameEnd.m_jointPoses[ jointIndex ];
@@ -588,7 +603,19 @@ void AnimMode::CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex,
 			newKeyframe.m_jointPoses.push_back( newPose );
 		}
 
-		auto animIter = animation->m_keyframes.begin() + frameEndIndex;
+		std::vector<Vec3> newVertexOffsets;
+		for( unsigned int vertexIndex = 0; vertexIndex < mesh->m_vertices.size(); vertexIndex++ )
+		{
+			Vec3 startingOffset = frameStartVertexOffsets[ vertexIndex ];
+			Vec3 endingOffset = frameEndVertexOffsets[ vertexIndex ];
+
+			Vec3 newOffset = Interpolate( startingOffset, endingOffset, t );
+			newVertexOffsets.push_back( newOffset );
+		}
+
+		vertexOffsetsPerFrame.insert( vertexOffsetsPerFrame.begin() + insertIndex, newVertexOffsets );
+
+		auto animIter = animation->m_keyframes.begin() + insertIndex;
 		newKeyframe.m_frame = animIter->m_frame;
 		newKeyframe.m_endFrame = animIter->m_endFrame;
 
@@ -603,7 +630,7 @@ void AnimMode::CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex,
 
 		animation->m_frameCount++;
 		t += interpFraction;
-		frameEndIndex++;
+		insertIndex++;
 	}
 }
 
