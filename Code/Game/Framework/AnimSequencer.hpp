@@ -9,6 +9,8 @@
 //-----------------------------------------------------------------------------------------------
 struct AnimSequence : public ImSequencer::SequenceInterface
 {
+	friend AnimMode;
+
 private:
 	virtual int GetFrameMin() const override;
 	virtual int GetFrameMax() const override;
@@ -19,7 +21,7 @@ private:
 
 	virtual void Get( int index, int** start, int** end, int* type, unsigned int* color ) override;
 	virtual void Add( int type ) override;
-	virtual void Del( int index ) override;
+	virtual void Del( int index = 0 ) override;
 	virtual void Duplicate( int index ) override;
 
 	virtual size_t GetCustomHeight( int index ) override;

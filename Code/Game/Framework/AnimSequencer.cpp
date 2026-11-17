@@ -121,7 +121,7 @@ void AnimSequence::Del( int index )
 }
 
 //-----------------------------------------------------------------------------------------------
-void AnimSequence::Duplicate( [[maybe_unused]] int index )
+void AnimSequence::Duplicate( [[maybe_unused]] int index /*= 0*/ )
 {
 	if( !m_animation || !m_skeleton )
 	{

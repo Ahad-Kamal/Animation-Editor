@@ -390,6 +390,11 @@ void AnimMode::UpdateGUI()
 	ImSequencer::Sequencer( &sequencer, &m_currentFrame, &expanded, &selectedEntry, &firstFrame, sequencerSettings );
 	m_selectedFrames = sequencer.m_selectedFrames;
 
+	if( g_engine->m_input->WasKeyJustPressed( KEYCODE_DELETE ) )
+	{
+		sequencer.Del();
+	}
+
 	if( modelAnimTimer )
 	{
 		double time = modelAnimTimer->GetElaspedTime();
