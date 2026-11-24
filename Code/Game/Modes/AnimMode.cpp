@@ -155,6 +155,10 @@ void AnimMode::UpdateGUI()
 	{
 		g_game->m_currentMode = Mode::POSE_MODE;
 	}
+	if( ImGui::Button( "Export" ) )
+	{
+
+	}
 	ImGui::Text( "" );
 
 	//---------------------------------------
@@ -464,6 +468,7 @@ void AnimMode::CreateAnimation( std::string animationName )
 
 	Keyframes keyframes;
 	AnimationClip* animClip = new AnimationClip( animationName, keyframes, 30, 0 );
+	animClip->m_needsExporting = true;
 	m_storedAnimations.push_back( animClip );
 
 	AnimationOffsets animOffsets;
@@ -499,6 +504,7 @@ void AnimMode::AddKeyframe()
 
 	animation->m_keyframes.push_back( newKeyframe );
 	animation->m_frameCount++;
+	animation->m_needsExporting = true;
 
 	double newPeriod = model->GetCurrentAnimPeriod();
 	g_game->m_modelAnimTimer->SetPeriod( newPeriod );
@@ -528,6 +534,7 @@ void AnimMode::AddKeyframeFromPose( int poseIndex )
 	newKeyframe.m_endFrame = animIter->m_endFrame;
 
 	animation->m_frameCount++;
+	animation->m_needsExporting = true;
 	animIter = animation->m_keyframes.insert( animIter, newKeyframe );
 	animIter++;
 
@@ -549,15 +556,16 @@ void AnimMode::AddKeyframeFromPose( int poseIndex )
 //-----------------------------------------------------------------------------------------------
 void AnimMode::DeleteKeyframe( int frameNum )
 {
-	AnimationClip* currentAnim = m_storedAnimations[ m_currentAnimIndex ];
-	if( frameNum < 0 || frameNum > currentAnim->m_keyframes.size() )
+	AnimationClip* animation = m_storedAnimations[ m_currentAnimIndex ];
+	if( frameNum < 0 || frameNum > animation->m_keyframes.size() )
 	{
 		SystemDialogue_Okay( "Invalid Keyframe", "No keyframe exists at this index", MsgSeverityLevel::WARNING );
 		return;
 	}
 
-	auto iter = currentAnim->m_keyframes.begin() + frameNum;
-	currentAnim->m_keyframes.erase( iter );
+	auto iter = animation->m_keyframes.begin() + frameNum;
+	animation->m_keyframes.erase( iter );
+	animation->m_needsExporting = true;
 	m_storedAnimations[ m_currentAnimIndex ]->m_frameCount--;
 }
 
@@ -637,6 +645,8 @@ void AnimMode::CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex,
 		t += interpFraction;
 		insertIndex++;
 	}
+
+	animation->m_needsExporting = true;
 }
 
 //-----------------------------------------------------------------------------------------------

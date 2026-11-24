@@ -114,6 +114,7 @@ void AnimSequence::Del( int index )
 	}
 
 	m_animation->m_frameCount -= static_cast<unsigned int>( m_selectedFrames.size() );
+	m_animation->m_needsExporting = true;
 	m_selectedFrames.clear();
 
 	// Update Buffer
@@ -155,6 +156,7 @@ void AnimSequence::Duplicate( [[maybe_unused]] int index /*= 0*/ )
 
 	m_selectedFrames.push_back( newFrame.m_frame );
 	m_animation->m_frameCount++;
+	m_animation->m_needsExporting = true;
 
 	// Update Buffer
 	g_game->m_animMode.SetVertexOffsetBuffer();
