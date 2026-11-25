@@ -157,7 +157,7 @@ void AnimMode::UpdateGUI()
 	}
 	if( ImGui::Button( "Export" ) )
 	{
-
+		ExportAnimations();
 	}
 	ImGui::Text( "" );
 
@@ -647,6 +647,38 @@ void AnimMode::CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex,
 	}
 
 	animation->m_needsExporting = true;
+}
+
+//-----------------------------------------------------------------------------------------------
+bool AnimMode::ExportAnimations()
+{
+	if( !g_game->m_model )
+	{
+		return false;
+	}
+
+	FbxManager* fbxManager = g_engine->m_render->GetFbxManager();
+	FbxExporter* fbxExporter = FbxExporter::Create( fbxManager, "" );
+	std::string filePath = g_game->m_model->GetFilePath();
+	FbxScene* scene = g_engine->m_render->CreateOrGetFbxScene( filePath.c_str() );
+	std::string exportPath = "Data/Models/ExportedAnimation.fbx";
+
+	int fileFormat = fbxManager->GetIOPluginRegistry()->GetNativeWriterFormat();
+	if( !fbxExporter->Initialize( exportPath.c_str(), fileFormat, fbxManager->GetIOSettings() ) )
+	{
+		fbxExporter->Destroy();
+		return false;
+	}
+
+	bool result = fbxExporter->Export( scene );
+
+	if( !result )
+	{
+		ERROR_RECOVERABLE( fbxExporter->GetStatus().GetErrorString() );
+	}
+
+	fbxExporter->Destroy();
+	return result;
 }
 
 //-----------------------------------------------------------------------------------------------

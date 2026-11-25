@@ -35,6 +35,8 @@ public:
 	void DeleteKeyframe( int frameNum );
 	void CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex, int numFramesToCreate = 1 );
 
+	bool ExportAnimations();
+
 	void SetVertexOffsetBuffer();
 
 public:
