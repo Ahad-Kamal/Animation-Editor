@@ -157,7 +157,7 @@ void AnimMode::UpdateGUI()
 	}
 	if( ImGui::Button( "Export" ) )
 	{
-		ExportAnimations();
+		ExportFBX();
 	}
 	ImGui::Text( "" );
 
@@ -650,17 +650,35 @@ void AnimMode::CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex,
 }
 
 //-----------------------------------------------------------------------------------------------
-bool AnimMode::ExportAnimations()
+bool AnimMode::ExportFBX()
 {
-	if( !g_game->m_model )
+	Model* model = g_game->m_model;
+	if( !model || !model->m_skeleton )
 	{
 		return false;
 	}
+	Skeleton* skeleton = model->m_skeleton;
 
-	FbxManager* fbxManager = g_engine->m_render->GetFbxManager();
-	FbxExporter* fbxExporter = FbxExporter::Create( fbxManager, "" );
 	std::string filePath = g_game->m_model->GetFilePath();
 	FbxScene* scene = g_engine->m_render->CreateOrGetFbxScene( filePath.c_str() );
+	if( !scene )
+	{
+		ERROR_RECOVERABLE( "Error: Fbx scene could not be found" );
+	}
+
+	// Create anim stacks
+	for( unsigned int animIndex = 0; animIndex < m_storedAnimations.size(); animIndex++ )
+	{
+		AnimationClip& currentAnim = *m_storedAnimations[ animIndex ];
+		if( currentAnim.m_needsExporting )
+		{
+			ExportAnimation( scene, skeleton, currentAnim );
+		}
+	}
+
+	//	Create the Exporter
+	FbxManager* fbxManager = g_engine->m_render->GetFbxManager();
+	FbxExporter* fbxExporter = FbxExporter::Create( fbxManager, "" );
 	std::string exportPath = "Data/Models/ExportedAnimation.fbx";
 
 	int fileFormat = fbxManager->GetIOPluginRegistry()->GetNativeWriterFormat();
@@ -670,8 +688,10 @@ bool AnimMode::ExportAnimations()
 		return false;
 	}
 
+	// Export
 	bool result = fbxExporter->Export( scene );
 
+	// Check result TO-DO: Add a success message? //--------------------------------------- 
 	if( !result )
 	{
 		ERROR_RECOVERABLE( fbxExporter->GetStatus().GetErrorString() );
@@ -679,6 +699,123 @@ bool AnimMode::ExportAnimations()
 
 	fbxExporter->Destroy();
 	return result;
+}
+
+//-----------------------------------------------------------------------------------------------
+bool AnimMode::ExportAnimation( FbxScene* scene, Skeleton* skeleton, AnimationClip& animation )
+{
+	FbxAnimStack* animStack = FbxAnimStack::Create( scene, animation.m_name.c_str() );
+	FbxAnimLayer* animLayer = FbxAnimLayer::Create( scene, "Base" );
+	if( !animStack )
+	{
+		ERROR_RECOVERABLE( "Error: Something went wrong with the creating of the FbxAnimStack" );
+		return false;
+	}
+	if( !animLayer )
+	{
+		ERROR_RECOVERABLE( "Error: Something went wrong with the creating of the FbxAnimLayer" );
+		return false;
+	}
+
+	animStack->AddMember( animLayer );
+
+	FbxTime startTime;
+	startTime.SetSecondDouble( 0.0 );
+	FbxTime endTime;
+	endTime.SetSecondDouble( 0.0 );
+
+	if( animation.m_framesPerSecond > 0 )
+	{
+		// Export keyframes
+		for( unsigned int frameIndex = 0; frameIndex < animation.m_keyframes.size(); frameIndex++ )
+		//for( unsigned int frameIndex = 0; frameIndex < 1; frameIndex++ )
+		{
+			Keyframe& keyframe = animation.m_keyframes[ frameIndex ];
+			AddFbxKeyframe( animLayer, skeleton, keyframe, animation.m_framesPerSecond );
+		}
+
+		double time = static_cast<double>( animation.m_frameCount - 1 ) / static_cast<double>( animation.m_framesPerSecond );
+		endTime.SetSecondDouble( time );
+	}
+
+	// Set animation time span
+	FbxTimeSpan timeSpan = FbxTimeSpan( startTime, endTime );
+	animStack->SetLocalTimeSpan( timeSpan );
+
+	animation.SetAnimStack( animStack );
+
+	return true;
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::AddFbxKeyframe( FbxAnimLayer* layer, Skeleton* skeleton, Keyframe const& keyframe, unsigned int const& fps )
+{
+	for( JointPose jointPose : keyframe.m_jointPoses )
+	{
+		Bone* bone = skeleton->GetBoneByName( jointPose.m_name );
+		if( !bone )
+		{
+			continue;
+		}
+
+		FbxNode* node = bone->GetNode();
+		if( !node )
+		{
+			continue;
+		}
+
+		FbxTime time;
+		double timeAtFrame = static_cast<double>( keyframe.m_frame ) / static_cast<double>( fps );
+		time.SetSecondDouble( timeAtFrame );
+
+		Vec3 position = jointPose.m_position;
+		//EulerAngles rotation = jointPose.m_orientation.GetAsEulerAngle_IFwd_JLeft_KUp();
+		Quaternion rotation = jointPose.m_orientation;
+		float scale = jointPose.m_scale;
+
+		FbxAnimCurve* translationX = node->LclTranslation.GetCurve( layer, FBXSDK_CURVENODE_COMPONENT_X, true );
+		FbxAnimCurve* translationY = node->LclTranslation.GetCurve( layer, FBXSDK_CURVENODE_COMPONENT_Y, true );
+		FbxAnimCurve* translationZ = node->LclTranslation.GetCurve( layer, FBXSDK_CURVENODE_COMPONENT_Z, true );
+		FbxAnimCurve* rotationX = node->LclRotation.GetCurve( layer, FBXSDK_CURVENODE_COMPONENT_X, true );
+		FbxAnimCurve* rotationY = node->LclRotation.GetCurve( layer, FBXSDK_CURVENODE_COMPONENT_Y, true );
+		FbxAnimCurve* rotationZ = node->LclRotation.GetCurve( layer, FBXSDK_CURVENODE_COMPONENT_Z, true );
+		FbxAnimCurve* scaleX = node->LclScaling.GetCurve( layer, FBXSDK_CURVENODE_COMPONENT_X, true );
+		FbxAnimCurve* scaleY = node->LclScaling.GetCurve( layer, FBXSDK_CURVENODE_COMPONENT_Y, true );
+		FbxAnimCurve* scaleZ = node->LclScaling.GetCurve( layer, FBXSDK_CURVENODE_COMPONENT_Z, true );
+
+		// Position Curves
+		AddFbxKey( translationX, time, position.x );
+		AddFbxKey( translationY, time, position.y );
+		AddFbxKey( translationZ, time, position.z );
+
+		// Rotation Curves
+		Vec3 reorderedRotation = ConvertQuatToEulerWithFBXAMatrix( rotation );
+		AddFbxKey( rotationX, time, reorderedRotation.x );
+		AddFbxKey( rotationY, time, reorderedRotation.y );
+		AddFbxKey( rotationZ, time, reorderedRotation.z );
+		//AddFbxKey( rotationX, time, rotation.m_yawDegrees );
+		//AddFbxKey( rotationY, time, rotation.m_pitchDegrees );
+		//AddFbxKey( rotationZ, time, rotation.m_rollDegrees );
+
+		// Scaling Curves
+		AddFbxKey( scaleX, time, scale );
+		AddFbxKey( scaleY, time, scale );
+		AddFbxKey( scaleZ, time, scale );
+	}
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::AddFbxKey( FbxAnimCurve* curve, FbxTime const& time, float value )
+{
+	if( !curve )
+	{
+		return;
+	}
+
+	int keyIndex = curve->KeyAdd( time );
+
+	curve->KeySetValue( keyIndex, value );
+	curve->KeySetInterpolation( keyIndex, FbxAnimCurveDef::eInterpolationLinear );
 }
 
 //-----------------------------------------------------------------------------------------------

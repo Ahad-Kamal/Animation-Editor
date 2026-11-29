@@ -1,4 +1,5 @@
 #pragma once
+#include "Engine/3DAnimation/FbxUtills.hpp"
 #include <string>
 #include <vector>
 
@@ -26,7 +27,6 @@ public:
 	void Render() const;
 	void UpdateGUI();
 
-	// TO-DO: Add a way to select a pose rather than having to input a string to find it.
 	void LoadPose( std::string poseName );
 	void CreateAnimation( std::string animationName );
 
@@ -35,7 +35,12 @@ public:
 	void DeleteKeyframe( int frameNum );
 	void CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex, int numFramesToCreate = 1 );
 
-	bool ExportAnimations();
+	void CreateBlend( AnimationClip const& clipIn, AnimationClip const& clipOut );
+
+	bool ExportFBX();
+	bool ExportAnimation( FbxScene* scene, Skeleton* skeleton, AnimationClip& animation );
+	void AddFbxKeyframe( FbxAnimLayer* layer, Skeleton* skeleton, Keyframe const& keyframe, unsigned int const& fps );
+	void AddFbxKey( FbxAnimCurve* curve, FbxTime const& time, float value );
 
 	void SetVertexOffsetBuffer();
 
