@@ -287,6 +287,20 @@ void AnimMode::UpdateGUI()
 	ImGui::Text( "Animation Name" );
 	ImGui::InputText( "##AnimName", &animationName );
 
+	if( ImGui::Button( "Create Animation" ) )
+	{
+		if( animationName.empty() )
+		{
+			SystemDialogue_Okay( "Empty Animation Name", "No name was given for the animation, please provide a name", MsgSeverityLevel::WARNING );
+		}
+		else
+		{
+			CreateAnimation( animationName );
+			SetVertexOffsetBuffer();
+			animationName = "";
+		}
+	}
+
 	//---------------------------------------
 	ImGui::Text( "Saved Animations" );
 	ImGui::ListBox( "##Animations", &m_currentAnimIndex, AnimGetter, m_storedAnimations.data(), static_cast<int>( m_storedAnimations.size() ) );
@@ -303,20 +317,6 @@ void AnimMode::UpdateGUI()
 		g_game->m_modelAnimTimer->Start();
 
 		skipFrameCheck = true;
-	}
-
-	if( ImGui::Button( "Create Animation" ) )
-	{
-		if( animationName.empty() )
-		{
-			SystemDialogue_Okay( "Empty Animation Name", "No name was given for the animation, please provide a name", MsgSeverityLevel::WARNING );
-		}
-		else
-		{
-			CreateAnimation( animationName );
-			animationName = "";
-		}
-
 	}
 
 	////---------------------------------------
@@ -368,7 +368,20 @@ void AnimMode::UpdateGUI()
 	}
 
 	//---------------------------------------
-	ImGui::ListBox( "##BlendAnimations1", &m_currentAnimIndex, AnimGetter, m_storedAnimations.data(), static_cast<int>( m_storedAnimations.size() ) );
+	if( ImGui::CollapsingHeader( "Blending", ImGuiTreeNodeFlags_DefaultOpen ) )
+	{
+		ImGui::Text( "Animation to Blend From:" );
+		ImGui::ListBox( "##BlendAnimations1", &m_blendIndexFrom, AnimGetter, m_storedAnimations.data(), static_cast<int>( m_storedAnimations.size() ) );
+		ImGui::Text( "" );
+
+		ImGui::Text( "Animation to Blend To:" );
+		ImGui::ListBox( "##BlendAnimations2", &m_blendIndexTo, AnimGetter, m_storedAnimations.data(), static_cast<int>( m_storedAnimations.size() ) );
+
+		if( ImGui::Button( "Create Blend" ) )
+		{
+			
+		}
+	}
 
 	//---------------------------------------
 	static AnimSequence sequencer;
@@ -471,13 +484,34 @@ void AnimMode::CreateAnimation( std::string animationName )
 		return;
 	}
 
+	std::vector<JointPose> jointPoses;
+
+	for( Bone* bone : model->m_skeleton->m_boneList )
+	{
+		Mat44 localTransform = bone->m_localTransform;
+		JointPose newJointPose = JointPose( bone->m_name, localTransform.GetTranslation3D(),
+			localTransform.GetQuaternion(), localTransform.GetUniformScale() );
+
+		jointPoses.push_back( newJointPose );
+	}
+
 	Keyframes keyframes;
-	AnimationClip* animClip = new AnimationClip( animationName, keyframes, 30, 0 );
+	Keyframe newKeyframe = Keyframe( jointPoses );
+	newKeyframe.m_frame = 0;
+	newKeyframe.m_endFrame =  1;
+	keyframes.push_back( newKeyframe );
+
+	AnimationClip* animClip = new AnimationClip( animationName, keyframes, 30, 1 );
 	animClip->m_needsExporting = true;
 	m_storedAnimations.push_back( animClip );
 
 	AnimationOffsets animOffsets;
+	size_t vertexCount = model->m_mesh->m_vertices.size();
+	animOffsets.resize( 1 );
+	animOffsets[ 0 ].resize( vertexCount );
 	m_vertexOffsetsPerAnim.push_back( animOffsets );
+
+	model->m_animations.push_back( animClip );
 }
 
 //-----------------------------------------------------------------------------------------------

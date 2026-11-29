@@ -53,6 +53,9 @@ public:
 	int m_currentAnimIndex = -1;
 	int m_currentFrame = 0;
 
+	int m_blendIndexFrom = -1;
+	int m_blendIndexTo = -1;
+
 	bool m_isPlayback = false;
 	bool m_isUnpausing = false;
 };
