@@ -154,6 +154,8 @@ void AnimMode::UpdateGUI()
 	if( ImGui::Button( "Pose Mode" ) )
 	{
 		g_game->m_currentMode = Mode::POSE_MODE;
+
+		model->m_skeleton->SetToBindPose();
 	}
 	if( ImGui::Button( "Export" ) )
 	{
@@ -364,6 +366,9 @@ void AnimMode::UpdateGUI()
 			SetVertexOffsetBuffer();
 		}
 	}
+
+	//---------------------------------------
+	ImGui::ListBox( "##BlendAnimations1", &m_currentAnimIndex, AnimGetter, m_storedAnimations.data(), static_cast<int>( m_storedAnimations.size() ) );
 
 	//---------------------------------------
 	static AnimSequence sequencer;
@@ -647,6 +652,12 @@ void AnimMode::CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex,
 	}
 
 	animation->m_needsExporting = true;
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::CreateBlend( AnimationClip const& clipIn, AnimationClip const& clipOut )
+{
+
 }
 
 //-----------------------------------------------------------------------------------------------

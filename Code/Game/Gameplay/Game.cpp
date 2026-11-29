@@ -99,7 +99,7 @@ void Game::Startup()
 
 	AddDebugObjects();
 	//DebugLoadModel( "Data/Models/AnimatedWoman.fbx", Vec3( 130.f, 520.f, 300.f ), Mode::ANIM_MODE );
-	//DebugLoadModel( "Data/Models/AnimatedWoman.fbx", Vec3( 400.f, 300.f, 460.f ), Mode::ANIM_MODE );
+	DebugLoadModel( "Data/Models/AnimatedWoman.fbx", Vec3( 400.f, 300.f, 460.f ), Mode::ANIM_MODE );
 	//FbxTesting();
 }
 
@@ -286,17 +286,17 @@ void Game::LoadModel()
 //-----------------------------------------------------------------------------------------------
 void Game::DebugLoadModel( std::string const& filePath, Vec3 const& camPosition, Mode mode )
 {
-	auto file = pfd::open_file( "Select a model", ".", { "Fbx Files (.fbx)", "*.fbx", "All Files", "*" } ).result();
-	std::string fbxModelPath;
-	if( !file.empty() )
-	{
-		fbxModelPath = file[ 0 ];
-	}
+	//auto file = pfd::open_file( "Select a model", ".", { "Fbx Files (.fbx)", "*.fbx", "All Files", "*" } ).result();
+	//std::string fbxModelPath;
+	//if( !file.empty() )
+	//{
+	//	fbxModelPath = file[ 0 ];
+	//}
 
 	m_model = g_engine->m_render->CreateOrGetModel( filePath.c_str() );
 	if( m_model && m_model->m_skeleton )
 	{
-		m_model->m_filePath = fbxModelPath;
+		//m_model->m_filePath = fbxModelPath;
 		m_model->m_skeleton->SetToBindPose();
 		m_model->m_skeleton->SetAllIKTargetsToJoint();
 

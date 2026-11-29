@@ -130,6 +130,11 @@ void PoseMode::UpdateGUI()
 	if( ImGui::Button( "Anim Mode" ) )
 	{
 		g_game->m_currentMode = Mode::ANIM_MODE;
+		
+		if( !model->m_animations.empty() )
+		{
+			g_game->m_animMode.m_currentAnimIndex = 0;
+		}
 	}
 	ImGui::Text( "" );
 
