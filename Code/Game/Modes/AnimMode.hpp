@@ -1,5 +1,6 @@
 #pragma once
 #include "Engine/3DAnimation/FbxUtills.hpp"
+#include "Game/Framework/GameCommon.hpp"
 #include <string>
 #include <vector>
 
@@ -28,14 +29,16 @@ public:
 	void UpdateGUI();
 
 	void LoadPose( std::string poseName );
-	void CreateAnimation( std::string animationName );
+	void CreateAnimation( std::string const& animationName );
+	void CreateAnimation( std::string const& animationName, Pose const& initialPose );
 
 	void AddKeyframe();
 	void AddKeyframeFromPose( int poseIndex );
+	void AddKeyframeFromPose( Pose const& pose );
 	void DeleteKeyframe( int frameNum );
 	void CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex, int numFramesToCreate = 1 );
-
-	void CreateBlend( AnimationClip const& clipIn, AnimationClip const& clipOut );
+	void CreateInterpolatedFrames( AnimationClip* animClip, Pose const& startPose, Pose const& endPose, unsigned int animIndex, int numFramesToCreate = 1 );
+	void CreateBlend( AnimationClip const* clipIn, AnimationClip const* clipOut, int inIndex, int outIndex, int inBetweenFrames = 5 );
 
 	bool ExportFBX();
 	bool ExportAnimation( FbxScene* scene, Skeleton* skeleton, AnimationClip& animation );

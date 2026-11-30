@@ -1,6 +1,5 @@
 #include "Game/Modes/AnimMode.hpp"
 #include "Game/Gameplay/Game.hpp"
-#include "Game/Framework/GameCommon.hpp"
 #include "Game/Framework/AnimSequencer.hpp"
 #include "Engine/Core/Engine.hpp"
 #include "Engine/Core/Timer.hpp"
@@ -326,6 +325,7 @@ void AnimMode::UpdateGUI()
 	//	AddKeyframe();
 	//	SetVertexOffsetBuffer();
 	//}
+
 	ImGui::Text( "" );
 	if( ImGui::Button( "Add Keyframe From Selected Pose" ) )
 	{
@@ -377,9 +377,16 @@ void AnimMode::UpdateGUI()
 		ImGui::Text( "Animation to Blend To:" );
 		ImGui::ListBox( "##BlendAnimations2", &m_blendIndexTo, AnimGetter, m_storedAnimations.data(), static_cast<int>( m_storedAnimations.size() ) );
 
+		ImGui::Text( "" );
+		static int numFrames = 1;
+		ImGui::SliderInt( "Number of frames to blend between:", &numFrames, 1, 10 );
+
 		if( ImGui::Button( "Create Blend" ) )
 		{
-			
+			AnimationClip* clipIn = m_storedAnimations[ m_blendIndexFrom ];
+			AnimationClip* clipOut = m_storedAnimations[ m_blendIndexTo ];
+
+			CreateBlend( clipIn, clipOut, m_blendIndexFrom, m_blendIndexTo, numFrames );
 		}
 	}
 
@@ -470,7 +477,7 @@ void AnimMode::LoadPose( std::string poseName )
 }
 
 //-----------------------------------------------------------------------------------------------
-void AnimMode::CreateAnimation( std::string animationName )
+void AnimMode::CreateAnimation( std::string const& animationName )
 {
 	Model* model = g_game->m_model;
 	if( !model || !model->m_skeleton )
@@ -509,6 +516,39 @@ void AnimMode::CreateAnimation( std::string animationName )
 	size_t vertexCount = model->m_mesh->m_vertices.size();
 	animOffsets.resize( 1 );
 	animOffsets[ 0 ].resize( vertexCount );
+	m_vertexOffsetsPerAnim.push_back( animOffsets );
+
+	model->m_animations.push_back( animClip );
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::CreateAnimation( std::string const& animationName, Pose const& initialPose )
+{
+	Model* model = g_game->m_model;
+	if( !model || !model->m_skeleton )
+	{
+		return;
+	}
+
+	if( animationName.empty() )
+	{
+		SystemDialogue_Okay( "Empty Animation Name", "No name was given for the animation, please provide a name", MsgSeverityLevel::WARNING );
+		return;
+	}
+
+	Keyframes keyframes;
+	Keyframe newKeyframe = initialPose.m_keyframe;
+	newKeyframe.m_frame = 0;
+	newKeyframe.m_endFrame = 1;
+	keyframes.push_back( newKeyframe );
+
+	AnimationClip* animClip = new AnimationClip( animationName, keyframes, 30, 1 );
+	animClip->m_needsExporting = true;
+	m_storedAnimations.push_back( animClip );
+
+	AnimationOffsets animOffsets;
+	animOffsets.resize( 1 );
+	animOffsets[ 0 ] = initialPose.m_vertexOffsets;
 	m_vertexOffsetsPerAnim.push_back( animOffsets );
 
 	model->m_animations.push_back( animClip );
@@ -566,6 +606,37 @@ void AnimMode::AddKeyframeFromPose( int poseIndex )
 	Model* model = g_game->m_model;
 	AnimationClip* animation = m_storedAnimations[ m_currentAnimIndex ];
 	Pose pose = g_game->m_savedPoses[ poseIndex ];
+
+	Keyframe newKeyframe = pose.m_keyframe;
+	auto animIter = animation->m_keyframes.begin() + m_currentFrame;
+	newKeyframe.m_frame = animIter->m_frame;
+	newKeyframe.m_endFrame = animIter->m_endFrame;
+
+	animation->m_frameCount++;
+	animation->m_needsExporting = true;
+	animIter = animation->m_keyframes.insert( animIter, newKeyframe );
+	animIter++;
+
+	while( animIter != animation->m_keyframes.end() )
+	{
+		animIter->m_frame++;
+		animIter->m_endFrame++;
+		animIter++;
+	}
+
+	double newPeriod = model->GetCurrentAnimPeriod();
+	g_game->m_modelAnimTimer->SetPeriod( newPeriod );
+
+	// Set vertex offset information
+	AnimationOffsets& animOffsets = m_vertexOffsetsPerAnim[ m_currentAnimIndex ];
+	animOffsets.insert( animOffsets.begin() + m_currentFrame, pose.m_vertexOffsets );
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::AddKeyframeFromPose( Pose const& pose )
+{
+	Model* model = g_game->m_model;
+	AnimationClip* animation = m_storedAnimations[ m_currentAnimIndex ];
 
 	Keyframe newKeyframe = pose.m_keyframe;
 	auto animIter = animation->m_keyframes.begin() + m_currentFrame;
@@ -668,8 +739,17 @@ void AnimMode::CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex,
 		vertexOffsetsPerFrame.insert( vertexOffsetsPerFrame.begin() + insertIndex, newVertexOffsets );
 
 		auto animIter = animation->m_keyframes.begin() + insertIndex;
-		newKeyframe.m_frame = animIter->m_frame;
-		newKeyframe.m_endFrame = animIter->m_endFrame;
+
+		if( animIter != animation->m_keyframes.end() )
+		{
+			newKeyframe.m_frame = animIter->m_frame;
+			newKeyframe.m_endFrame = animIter->m_endFrame;
+		}
+		else
+		{
+			newKeyframe.m_frame = animation->m_keyframes.back().m_frame + 1;
+			newKeyframe.m_endFrame = newKeyframe.m_frame + 1;
+		}
 
 		animIter = animation->m_keyframes.insert( animIter, newKeyframe );
 		animIter++;
@@ -689,9 +769,116 @@ void AnimMode::CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex,
 }
 
 //-----------------------------------------------------------------------------------------------
-void AnimMode::CreateBlend( AnimationClip const& clipIn, AnimationClip const& clipOut )
+void AnimMode::CreateInterpolatedFrames( AnimationClip* animation, Pose const& startPose, Pose const& endPose, unsigned int animIndex, int numFramesToCreate /*= 1 */ )
 {
+	AnimationOffsets& vertexOffsetsPerFrame = m_vertexOffsetsPerAnim[ animIndex ];
+	Skeleton* skeleton = g_game->m_model->m_skeleton;
+	Mesh* mesh = g_game->m_model->m_mesh;
 
+	if( !skeleton || !mesh || !animation )
+	{
+		return;
+	}
+
+	Keyframe frameStart = startPose.m_keyframe;
+	Keyframe frameEnd = endPose.m_keyframe;
+
+	std::vector<Vec3> frameStartVertexOffsets = startPose.m_vertexOffsets;
+	std::vector<Vec3> frameEndVertexOffsets = endPose.m_vertexOffsets;
+
+	float interpFraction = 1.f / ( static_cast<float>( numFramesToCreate + 1 ) );
+	float t = interpFraction;
+	int insertIndex = frameStart.m_frame + 1;
+
+	for( int frameIndex = 0; frameIndex < numFramesToCreate; frameIndex++ )
+	{
+		Keyframe newKeyframe;
+		for( unsigned int jointIndex = 0; jointIndex < skeleton->m_boneList.size(); jointIndex++ )
+		{
+			JointPose startingPose = frameStart.m_jointPoses[ jointIndex ];
+			JointPose endingPose = frameEnd.m_jointPoses[ jointIndex ];
+
+			Vec3 startingPosition = startingPose.m_position;
+			Quaternion startingRotation = startingPose.m_orientation;
+			float startingScale = startingPose.m_scale;
+
+			Vec3 endingPosition = endingPose.m_position;
+			Quaternion endingRotation = endingPose.m_orientation;
+			float endingScale = endingPose.m_scale;
+
+			Vec3 newPosition = Interpolate( startingPosition, endingPosition, t );
+			Quaternion newRotation = NInterpolate( startingRotation, endingRotation, t );
+			float newScale = Interpolate( startingScale, endingScale, t );
+
+			JointPose newPose = JointPose( skeleton->m_boneList[ jointIndex ]->m_name, newPosition, newRotation, newScale );
+			newKeyframe.m_jointPoses.push_back( newPose );
+		}
+
+		std::vector<Vec3> newVertexOffsets;
+		for( unsigned int vertexIndex = 0; vertexIndex < mesh->m_vertices.size(); vertexIndex++ )
+		{
+			Vec3 startingOffset = frameStartVertexOffsets[ vertexIndex ];
+			Vec3 endingOffset = frameEndVertexOffsets[ vertexIndex ];
+
+			Vec3 newOffset = Interpolate( startingOffset, endingOffset, t );
+			newVertexOffsets.push_back( newOffset );
+		}
+
+		vertexOffsetsPerFrame.insert( vertexOffsetsPerFrame.begin() + insertIndex, newVertexOffsets );
+
+		auto animIter = animation->m_keyframes.begin() + insertIndex;
+
+		if( animIter != animation->m_keyframes.end() )
+		{
+			newKeyframe.m_frame = animIter->m_frame;
+			newKeyframe.m_endFrame = animIter->m_endFrame;
+		}
+		else
+		{
+			newKeyframe.m_frame = animation->m_keyframes.back().m_frame + 1;
+			newKeyframe.m_endFrame = newKeyframe.m_frame + 1;
+		}
+
+		animIter = animation->m_keyframes.insert( animIter, newKeyframe );
+		animIter++;
+		while( animIter != animation->m_keyframes.end() )
+		{
+			animIter->m_frame++;
+			animIter->m_endFrame++;
+			animIter++;
+		}
+
+		animation->m_frameCount++;
+		t += interpFraction;
+		insertIndex++;
+	}
+
+	animation->m_needsExporting = true;
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::CreateBlend( AnimationClip const* clipIn, AnimationClip const* clipOut, int inIndex, int outIndex, int inBetweenFrames /*= 5 */ )
+{
+	std::string blendName = clipIn->m_name + "_To_" + clipOut->m_name + "_Blend";
+
+	Keyframe inFrame = clipIn->m_keyframes.back();
+	inFrame.m_frame = 0;
+	inFrame.m_endFrame = 1;
+	AnimationOffsets inOffsets = m_vertexOffsetsPerAnim[ inIndex ];
+	std::vector<Vec3> inVertexOffsets = inOffsets.back();
+	Pose inPose( inFrame, "in", inVertexOffsets );
+
+	Keyframe outFrame = clipOut->m_keyframes[ 0 ];
+	outFrame.m_frame = 1;
+	outFrame.m_endFrame = 2;
+	AnimationOffsets outOffsets = m_vertexOffsetsPerAnim[ outIndex ];
+	std::vector<Vec3> outVertexOffsets = outOffsets[ 0 ];
+	Pose outPose( outFrame, "out", outVertexOffsets );
+
+	CreateAnimation( blendName, inPose );
+	unsigned int blendIndex = static_cast<unsigned int>( m_storedAnimations.size() ) - 1;
+	AnimationClip* blendClip = m_storedAnimations[ blendIndex ];
+	CreateInterpolatedFrames( blendClip, inPose, outPose, blendIndex, inBetweenFrames );
 }
 
 //-----------------------------------------------------------------------------------------------
