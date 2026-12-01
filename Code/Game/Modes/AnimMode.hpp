@@ -44,8 +44,7 @@ public:
 	bool ExportAnimation( FbxScene* scene, FbxBlendShape* blendShape, Mesh* mesh, Skeleton* skeleton, AnimationClip& animation, unsigned int animIndex );
 	void AddFbxKeyframe( FbxAnimLayer* layer, Skeleton* skeleton, Keyframe const& keyframe, unsigned int const& fps );
 	void AddFbxKey( FbxAnimCurve* curve, FbxTime const& time, float value );
-	void AddMorphTarget( FbxScene* scene, FbxMesh* mesh, FbxBlendShapeChannel* blendShapeChannel, FbxAnimLayer* layer, 
-						Keyframe const& keyframe, unsigned int animIndex, unsigned int const& fps );
+	void AddMorphTarget( FbxScene* scene, FbxMesh* mesh, FbxBlendShapeChannel* blendShapeChannel, Keyframe const& keyframe, unsigned int animIndex );
 
 	void SetVertexOffsetBuffer();
 	void MakeIndexifiedOffsets( std::vector<Vec3>& vertexOffsetsOut, std::vector<Vec3> const& vertexOffsetsIn );
