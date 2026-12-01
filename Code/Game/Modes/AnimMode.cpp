@@ -154,7 +154,7 @@ void AnimMode::UpdateGUI()
 	{
 		g_game->m_currentMode = Mode::POSE_MODE;
 
-		model->m_skeleton->SetToBindPose();
+		//model->m_skeleton->SetToBindPose();
 	}
 	if( ImGui::Button( "Export" ) )
 	{
@@ -900,19 +900,24 @@ bool AnimMode::ExportFBX()
 		return false;
 	}
 
+	// Create blend shape; Note: Do I need to clear any existing blends? probably. //---------------------------------------
+	FbxBlendShape* blendShape = FbxBlendShape::Create( scene, "VertexAnimations" );
+	FbxMesh* fbxMesh = mesh->GetNode()->GetMesh();
+	fbxMesh->AddDeformer( blendShape );
+
 	// Create anim stacks
 	for( unsigned int animIndex = 0; animIndex < m_storedAnimations.size(); animIndex++ )
 	{
 		AnimationClip& currentAnim = *m_storedAnimations[ animIndex ];
 		if( currentAnim.m_needsExporting )
 		{
-			ExportAnimation( scene, mesh, skeleton, currentAnim, animIndex );
+			ExportAnimation( scene, blendShape, mesh, skeleton, currentAnim, animIndex );
 		}
 	}
 
 	//	Create the Exporter
 	FbxManager* fbxManager = g_engine->m_render->GetFbxManager();
-	FbxExporter* fbxExporter = FbxExporter::Create( fbxManager, "" );
+	FbxExporter* fbxExporter = FbxExporter::Create( fbxManager, "Exporter" );
 	std::string exportPath = "Data/Models/ExportedAnimation.fbx";
 
 	int fileFormat = fbxManager->GetIOPluginRegistry()->GetNativeWriterFormat();
@@ -936,7 +941,7 @@ bool AnimMode::ExportFBX()
 }
 
 //-----------------------------------------------------------------------------------------------
-bool AnimMode::ExportAnimation( FbxScene* scene, Mesh* mesh, Skeleton* skeleton, AnimationClip& animation, unsigned int animIndex )
+bool AnimMode::ExportAnimation( FbxScene* scene, FbxBlendShape* blendShape, Mesh* mesh, Skeleton* skeleton, AnimationClip& animation, unsigned int animIndex )
 {
 	FbxAnimStack* animStack = FbxAnimStack::Create( scene, animation.m_name.c_str() );
 	FbxAnimLayer* animLayer = FbxAnimLayer::Create( scene, "Base" );
@@ -952,23 +957,49 @@ bool AnimMode::ExportAnimation( FbxScene* scene, Mesh* mesh, Skeleton* skeleton,
 	}
 
 	animStack->AddMember( animLayer );
+	scene->SetCurrentAnimationStack( animStack );
 
 	FbxTime startTime;
 	startTime.SetSecondDouble( 0.0 );
 	FbxTime endTime;
 	endTime.SetSecondDouble( 0.0 );
 
+	FbxMesh* fbxMesh = mesh->GetNode()->GetMesh();
+	if( !fbxMesh )
+	{
+		ERROR_RECOVERABLE( "Error: FbxMesh could not be found" );
+		return false;
+	}
+
 	if( animation.m_framesPerSecond > 0 )
 	{
 		// Export keyframes
 		for( unsigned int frameIndex = 0; frameIndex < animation.m_keyframes.size(); frameIndex++ )
 		{
+			// Adds a keyframe and writes skeletal animation information
 			Keyframe& keyframe = animation.m_keyframes[ frameIndex ];
-			AddFbxKeyframe( animLayer, mesh, skeleton, keyframe, animation.m_framesPerSecond );
+			AddFbxKeyframe( animLayer, skeleton, keyframe, animation.m_framesPerSecond );
+
+			// Create blend shape channel
+			std::string channelName = "Frame_" + std::to_string( keyframe.m_frame );
+			FbxBlendShapeChannel* blendShapeChannel = FbxBlendShapeChannel::Create( scene, channelName.c_str() );
+			blendShape->AddBlendShapeChannel( blendShapeChannel );
+
+			// Writes vertex animation information
+			AddMorphTarget( scene, fbxMesh, blendShapeChannel, animLayer, keyframe, animIndex, animation.m_framesPerSecond );
 		}
 
 		double time = static_cast<double>( animation.m_frameCount - 1 ) / static_cast<double>( animation.m_framesPerSecond );
 		endTime.SetSecondDouble( time );
+	}
+
+	FbxAnimCurve* testCurve = skeleton->GetRootBone()->GetNode()->LclTranslation.GetCurve(animLayer, FBXSDK_CURVENODE_COMPONENT_X, false );
+
+	if( testCurve )
+	{
+		int numKeys = testCurve->KeyGetCount();
+		DebuggerPrintf( "Animation: %s, Hips translation keys: %i\n",
+			animation.m_name.c_str(), numKeys );
 	}
 
 	// Set animation time span
@@ -981,7 +1012,7 @@ bool AnimMode::ExportAnimation( FbxScene* scene, Mesh* mesh, Skeleton* skeleton,
 }
 
 //-----------------------------------------------------------------------------------------------
-void AnimMode::AddFbxKeyframe( FbxAnimLayer* layer, Mesh* mesh, Skeleton* skeleton, Keyframe const& keyframe, unsigned int const& fps )
+void AnimMode::AddFbxKeyframe( FbxAnimLayer* layer, Skeleton* skeleton, Keyframe const& keyframe, unsigned int const& fps )
 {
 	for( JointPose jointPose : keyframe.m_jointPoses )
 	{
@@ -1048,9 +1079,56 @@ void AnimMode::AddFbxKey( FbxAnimCurve* curve, FbxTime const& time, float value 
 }
 
 //-----------------------------------------------------------------------------------------------
-void AnimMode::AddBlendShape( FbxScene* scene, FbxTime* mesh, FbxBlendShapeChannel* blendShapeChannel, FbxAnimLayer* layer, Keyframe const& keyframe, unsigned int const& fps )
+void AnimMode::AddMorphTarget( FbxScene* scene, FbxMesh* mesh, FbxBlendShapeChannel* blendShapeChannel, FbxAnimLayer* layer, Keyframe const& keyframe, unsigned int animIndex, unsigned int const& fps )
 {
+	std::string shapeName = "FrameShape_" + std::to_string( keyframe.m_frame );
+	FbxShape* shape = FbxShape::Create( scene, shapeName.c_str() );
 
+	// Note: Change to use my Mesh instead of FbxMesh? //---------------------------------------
+	int vertexCount = mesh->GetControlPointsCount();
+	shape->InitControlPoints( vertexCount );
+	FbxVector4* controlPoints = mesh->GetControlPoints();
+
+	int frameIndex = keyframe.m_frame;
+	std::vector<Vec3> const& vertexOffsetsIn = m_vertexOffsetsPerAnim[ animIndex ][ frameIndex ];
+	std::vector<Vec3> vertexOffsets;
+	MakeIndexifiedOffsets( vertexOffsets, vertexOffsetsIn );
+
+	if( vertexOffsets.size() != vertexCount )
+	{
+		ERROR_RECOVERABLE( "Vertex offset count does not match FBX control point count" );
+		return;
+	}
+
+	// Set target positions
+	for( int vertexIndex = 0; vertexIndex < vertexCount; vertexIndex++ )
+	{
+		FbxVector4 basePosition = controlPoints[ vertexIndex ];
+		Vec3 offset = vertexOffsets[ vertexIndex ];
+		offset *= 0.053f; // Editor to shader offset conversion
+
+		FbxVector4 targetPosition( basePosition[ 0 ] + offset.x,
+								   basePosition[ 1 ] + offset.y,
+								   basePosition[ 2 ] + offset.z,
+								   basePosition[ 3 ] );
+
+		shape->SetControlPointAt( targetPosition, vertexIndex );
+	}
+
+	// Set target weight. We want each frame to use a full weight, so for fbx it must be a multiple of 100.
+	//double fullWeight = static_cast<double>( frameIndex + 1 ) * 100;
+	blendShapeChannel->AddTargetShape( shape, 100.0 );
+
+	// Animate the curve for this frame
+	FbxAnimCurve* curve = blendShapeChannel->DeformPercent.GetCurve( layer, true );
+
+	FbxTime time;
+	double timeAtFrame = static_cast<double>( keyframe.m_frame ) / static_cast<double>( fps );
+	time.SetSecondDouble( timeAtFrame );
+
+	int keyIndex = curve->KeyAdd( time );
+	curve->KeySetValue( keyIndex, 100.f );
+	curve->KeySetInterpolation( keyIndex, FbxAnimCurveDef::eInterpolationLinear );
 }
 
 //-----------------------------------------------------------------------------------------------
