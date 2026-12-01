@@ -885,10 +885,11 @@ void AnimMode::CreateBlend( AnimationClip const* clipIn, AnimationClip const* cl
 bool AnimMode::ExportFBX()
 {
 	Model* model = g_game->m_model;
-	if( !model || !model->m_skeleton )
+	if( !model || !model->m_mesh || !model->m_skeleton )
 	{
 		return false;
 	}
+	Mesh* mesh = model->m_mesh;
 	Skeleton* skeleton = model->m_skeleton;
 
 	std::string filePath = g_game->m_model->GetFilePath();
@@ -896,6 +897,7 @@ bool AnimMode::ExportFBX()
 	if( !scene )
 	{
 		ERROR_RECOVERABLE( "Error: Fbx scene could not be found" );
+		return false;
 	}
 
 	// Create anim stacks
@@ -904,7 +906,7 @@ bool AnimMode::ExportFBX()
 		AnimationClip& currentAnim = *m_storedAnimations[ animIndex ];
 		if( currentAnim.m_needsExporting )
 		{
-			ExportAnimation( scene, skeleton, currentAnim );
+			ExportAnimation( scene, mesh, skeleton, currentAnim, animIndex );
 		}
 	}
 
@@ -934,7 +936,7 @@ bool AnimMode::ExportFBX()
 }
 
 //-----------------------------------------------------------------------------------------------
-bool AnimMode::ExportAnimation( FbxScene* scene, Skeleton* skeleton, AnimationClip& animation )
+bool AnimMode::ExportAnimation( FbxScene* scene, Mesh* mesh, Skeleton* skeleton, AnimationClip& animation, unsigned int animIndex )
 {
 	FbxAnimStack* animStack = FbxAnimStack::Create( scene, animation.m_name.c_str() );
 	FbxAnimLayer* animLayer = FbxAnimLayer::Create( scene, "Base" );
@@ -960,10 +962,9 @@ bool AnimMode::ExportAnimation( FbxScene* scene, Skeleton* skeleton, AnimationCl
 	{
 		// Export keyframes
 		for( unsigned int frameIndex = 0; frameIndex < animation.m_keyframes.size(); frameIndex++ )
-		//for( unsigned int frameIndex = 0; frameIndex < 1; frameIndex++ )
 		{
 			Keyframe& keyframe = animation.m_keyframes[ frameIndex ];
-			AddFbxKeyframe( animLayer, skeleton, keyframe, animation.m_framesPerSecond );
+			AddFbxKeyframe( animLayer, mesh, skeleton, keyframe, animation.m_framesPerSecond );
 		}
 
 		double time = static_cast<double>( animation.m_frameCount - 1 ) / static_cast<double>( animation.m_framesPerSecond );
@@ -980,7 +981,7 @@ bool AnimMode::ExportAnimation( FbxScene* scene, Skeleton* skeleton, AnimationCl
 }
 
 //-----------------------------------------------------------------------------------------------
-void AnimMode::AddFbxKeyframe( FbxAnimLayer* layer, Skeleton* skeleton, Keyframe const& keyframe, unsigned int const& fps )
+void AnimMode::AddFbxKeyframe( FbxAnimLayer* layer, Mesh* mesh, Skeleton* skeleton, Keyframe const& keyframe, unsigned int const& fps )
 {
 	for( JointPose jointPose : keyframe.m_jointPoses )
 	{
@@ -1001,7 +1002,6 @@ void AnimMode::AddFbxKeyframe( FbxAnimLayer* layer, Skeleton* skeleton, Keyframe
 		time.SetSecondDouble( timeAtFrame );
 
 		Vec3 position = jointPose.m_position;
-		//EulerAngles rotation = jointPose.m_orientation.GetAsEulerAngle_IFwd_JLeft_KUp();
 		Quaternion rotation = jointPose.m_orientation;
 		float scale = jointPose.m_scale;
 
@@ -1025,9 +1025,6 @@ void AnimMode::AddFbxKeyframe( FbxAnimLayer* layer, Skeleton* skeleton, Keyframe
 		AddFbxKey( rotationX, time, reorderedRotation.x );
 		AddFbxKey( rotationY, time, reorderedRotation.y );
 		AddFbxKey( rotationZ, time, reorderedRotation.z );
-		//AddFbxKey( rotationX, time, rotation.m_yawDegrees );
-		//AddFbxKey( rotationY, time, rotation.m_pitchDegrees );
-		//AddFbxKey( rotationZ, time, rotation.m_rollDegrees );
 
 		// Scaling Curves
 		AddFbxKey( scaleX, time, scale );
@@ -1048,6 +1045,12 @@ void AnimMode::AddFbxKey( FbxAnimCurve* curve, FbxTime const& time, float value 
 
 	curve->KeySetValue( keyIndex, value );
 	curve->KeySetInterpolation( keyIndex, FbxAnimCurveDef::eInterpolationLinear );
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::AddBlendShape( FbxScene* scene, FbxTime* mesh, FbxBlendShapeChannel* blendShapeChannel, FbxAnimLayer* layer, Keyframe const& keyframe, unsigned int const& fps )
+{
+
 }
 
 //-----------------------------------------------------------------------------------------------

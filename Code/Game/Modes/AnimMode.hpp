@@ -41,9 +41,11 @@ public:
 	void CreateBlend( AnimationClip const* clipIn, AnimationClip const* clipOut, int inIndex, int outIndex, int inBetweenFrames = 5 );
 
 	bool ExportFBX();
-	bool ExportAnimation( FbxScene* scene, Skeleton* skeleton, AnimationClip& animation );
-	void AddFbxKeyframe( FbxAnimLayer* layer, Skeleton* skeleton, Keyframe const& keyframe, unsigned int const& fps );
+	bool ExportAnimation( FbxScene* scene, Mesh* mesh, Skeleton* skeleton, AnimationClip& animation, unsigned int animIndex );
+	void AddFbxKeyframe( FbxAnimLayer* layer, Mesh* mesh, Skeleton* skeleton, Keyframe const& keyframe, unsigned int const& fps );
 	void AddFbxKey( FbxAnimCurve* curve, FbxTime const& time, float value );
+	void AddBlendShape( FbxScene* scene, FbxTime* mesh, FbxBlendShapeChannel* blendShapeChannel, FbxAnimLayer* layer, 
+						Keyframe const& keyframe, unsigned int const& fps );
 
 	void SetVertexOffsetBuffer();
 	void MakeIndexifiedOffsets( std::vector<Vec3>& vertexOffsetsOut, std::vector<Vec3> const& vertexOffsetsIn );
