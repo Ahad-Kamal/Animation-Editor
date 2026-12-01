@@ -46,6 +46,7 @@ public:
 	void AddFbxKey( FbxAnimCurve* curve, FbxTime const& time, float value );
 
 	void SetVertexOffsetBuffer();
+	void MakeIndexifiedOffsets( std::vector<Vec3>& vertexOffsetsOut, std::vector<Vec3> const& vertexOffsetsIn );
 
 public:
 	Animations m_storedAnimations;

@@ -142,3 +142,28 @@ const char* AnimGetter( void* data, int index )
 
 	return output;
 }
+
+////-----------------------------------------------------------------------------------------------
+//std::vector<Vec3> MakeIndexifiedVector( std::vector<Vec3> const& inputPositions )
+//{
+//	std::vector<Vec3> newPositionList;
+//	for( int i = 0; i < static_cast<int>( inputPositions.size() ); i++ )
+//	{
+//		bool wasPosFound = false;
+//
+//		for( int j = 0; j < static_cast<int>( newPositionList.size() ); j++ )
+//		{
+//			if( inputPositions[ i ] == newPositionList[ j ] )
+//			{
+//				wasPosFound = true;
+//			}
+//		}
+//
+//		if( !wasPosFound )
+//		{
+//			newPositionList.push_back( inputPositions[ i ] );
+//		}
+//	}
+//
+//	return newPositionList;
+//}

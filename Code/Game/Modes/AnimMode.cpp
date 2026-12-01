@@ -1088,3 +1088,42 @@ void AnimMode::SetVertexOffsetBuffer()
 	m_vertexOffsetBuffer->Create( clipVertexOffsetBuffer.data() );
 	g_engine->m_render->BindStructuredBuffer( 7, m_vertexOffsetBuffer );
 }
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::MakeIndexifiedOffsets( std::vector<Vec3>& vertexOffsetsOut, std::vector<Vec3> const& vertexOffsetsIn )
+{
+	Model* model = g_game->m_model;
+	if( !model || !model->m_mesh )
+	{
+		return;
+	}
+
+	SkinVertexList vertsCopy = model->m_mesh->m_vertices;
+	SkinVertexList newVertexList;
+
+	if( vertsCopy.size() != vertexOffsetsIn.size() )
+	{
+		ERROR_RECOVERABLE( "Error: MakeIndexifiedOffsets; vertices and offsets mismatch" );
+		return;
+	}
+
+	for( int i = 0; i < static_cast<int>( vertsCopy.size() ); i++ )
+	{
+		bool wasVertFound = false;
+
+		for( int j = 0; j < static_cast<int>( newVertexList.size() ); j++ )
+		{
+			if( vertsCopy[ i ].ComparePosAndWeight( newVertexList[ j ] ) )
+			{
+				wasVertFound = true;
+				break;
+			}
+		}
+
+		if( !wasVertFound )
+		{
+			newVertexList.push_back( vertsCopy[ i ] );
+			vertexOffsetsOut.push_back( vertexOffsetsIn[ i ] );
+		}
+	}
+}
