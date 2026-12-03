@@ -174,7 +174,7 @@ void ViewMode::UpdateGUI()
 				}
 			}
 
-			EulerAngles modelRotation =  g_game->m_modelRotation;
+			static EulerAngles modelRotation =  g_game->m_modelRotation;
 			float rotationFloats[ 3 ] = { modelRotation.m_rollDegrees, modelRotation.m_pitchDegrees, modelRotation.m_yawDegrees };
 			//---------------------------------------
 			if( ImGui::InputFloat3( "Rotation", rotationFloats ) )
