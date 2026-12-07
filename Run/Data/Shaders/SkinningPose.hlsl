@@ -132,12 +132,6 @@ float SmoothStep3( float t )
     return partC + partD;
 }
 
-//-----------------------------------------------------------------------------------------------
-//float3 GetVertexOffset( uint vertexID )
-//{
-//	  
-//}
-
 //------------------------------------------------------------------------------------------------
 PixelInput VertexMain( VertexInput input )
 {
@@ -150,14 +144,14 @@ PixelInput VertexMain( VertexInput input )
 	offset *= float3( 0.053f, 0.053f, 0.053f ); // test offset conversion
     modelPosition.xyz += offset;
 	
-	float4 jointIndices = input.jointIndices;
+	uint4 jointIndices = input.jointIndices;
 	float3 jointWeights = input.jointWeights;
 	
 	float4 skinnedPosition = 0.f;
 	float4 skinnedTangent = 0.f;
 	float4 skinnedBitangent = 0.f;
 	float4 skinnedNormal = 0.f;
-	
+
 	for( int i = 0; i < 4; i++)
 	{		
 		if( i != 3 )

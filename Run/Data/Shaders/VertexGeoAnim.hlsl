@@ -131,7 +131,7 @@ GeometryInput VertexMain( VertexInput input )
     float4 modelBitangent = float4( input.modelBitangent, 0.0f );
     float4 modelNormal = float4( input.modelNormal, 0.0f );
 	
-    float4 jointIndices = input.jointIndices;
+    uint4 jointIndices = input.jointIndices;
     float3 jointWeights = input.jointWeights;
 	
     float4 skinnedPosition = 0.f;
