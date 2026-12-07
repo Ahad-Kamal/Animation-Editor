@@ -82,7 +82,7 @@ void AnimMode::Update( [[maybe_unused]] float deltaSeconds )
 
 	// Set Constants
 	unsigned int nextFrame = m_currentFrame + 1;
-	if( nextFrame == m_storedAnimations[ m_currentAnimIndex ]->m_frameCount )
+	if( m_storedAnimations.empty() || nextFrame == m_storedAnimations[ m_currentAnimIndex ]->m_frameCount )
 	{
 		nextFrame = 0;
 	}
@@ -403,7 +403,11 @@ void AnimMode::UpdateGUI()
 	static bool expanded = true;
 
 	sequencer.m_currentFrame = m_currentFrame;
-	sequencer.m_currentOffsets = &m_vertexOffsetsPerAnim[ m_currentAnimIndex ];
+
+	if( !m_vertexOffsetsPerAnim.empty() )
+	{
+		sequencer.m_currentOffsets = &m_vertexOffsetsPerAnim[ m_currentAnimIndex ];
+	}
 
 	int sequencerSettings = ImSequencer::SEQUENCER_CHANGE_FRAME |
 		ImSequencer::SEQUENCER_ADD |
@@ -1148,6 +1152,11 @@ void AnimMode::AddMorphTarget( FbxScene* scene, FbxMesh* mesh, FbxBlendShapeChan
 //-----------------------------------------------------------------------------------------------
 void AnimMode::SetVertexOffsetBuffer()
 {
+	if( m_storedAnimations.empty() )
+	{
+		return;
+	}
+
 	AnimationClip* animation = m_storedAnimations[ m_currentAnimIndex ];
 	AnimationOffsets animOffsets = m_vertexOffsetsPerAnim[ m_currentAnimIndex ];
 
