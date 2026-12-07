@@ -124,7 +124,11 @@ void Game::Update()
 	{
 		UpdateAnimMode( deltaSeconds );
 		if( m_showGUI ) { UpdateAnimModeGUI(); }
-
+	}
+	else if( m_currentMode == Mode::DEMO_MODE )
+	{
+		UpdateDemoMode( deltaSeconds );
+		if( m_showGUI ) { UpdateDemoModeGUI(); }
 	}
 
 	m_player->Update( deltaSeconds );
@@ -145,6 +149,10 @@ void Game::Render() const
 	else if( m_currentMode == Mode::ANIM_MODE )
 	{
 		RenderAnimMode();
+	}
+	else if( m_currentMode == Mode::DEMO_MODE )
+	{
+		RenderDemoMode();
 	}
 
 	m_player->Render();
@@ -236,6 +244,28 @@ void Game::RenderAnimMode() const
 void Game::UpdateAnimModeGUI()
 {
 	m_animMode.UpdateGUI();
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::UpdateDemoMode( float deltaSeconds )
+{
+	m_demoMode.Update( deltaSeconds );
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::RenderDemoMode() const
+{
+	g_engine->m_render->BindTexture( nullptr );
+
+	m_grid->Render();
+
+	m_demoMode.Render();
+}
+
+//-----------------------------------------------------------------------------------------------
+void Game::UpdateDemoModeGUI()
+{
+	m_demoMode.UpdateGUI();
 }
 
 //-----------------------------------------------------------------------------------------------

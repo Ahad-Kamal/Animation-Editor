@@ -3,20 +3,12 @@
 #include "Game/Modes/ViewMode.hpp"
 #include "Game/Modes/PoseMode.hpp"
 #include "Game/Modes/AnimMode.hpp"
+#include "Game/Modes/DemoMode.hpp"
 #include "Engine/Math/RandomNumberGenerator.hpp"
 #include "Engine/Math/EulerAngles.hpp"
 #include "Engine/Core/Vertex.hpp"
 #include <fbxsdk.h>
 
-
-//-----------------------------------------------------------------------------------------------
-enum class Mode
-{
-	VIEW_MODE,
-	POSE_MODE,
-	ANIM_MODE,
-	NUM_MODES
-};
 
 //-----------------------------------------------------------------------------------------------
 class Game;
@@ -55,7 +47,6 @@ public:
 	void Render() const;
 	void Shutdown();
 
-private:
 	void UpdateViewMode( float deltaSeconds );
 	void RenderViewMode() const;
 	void UpdateViewModeGUI();
@@ -68,7 +59,11 @@ private:
 	void RenderAnimMode() const;
 	void UpdateAnimModeGUI();
 
-	//---------------------------------------
+	void UpdateDemoMode( float deltaSeconds );
+	void RenderDemoMode() const;
+	void UpdateDemoModeGUI();
+	
+private:
 	void LoadModel();
 	void DebugLoadModel( std::string const& filePath, Vec3 const& camPosition, Mode mode );
 	void UpdateInput();
@@ -93,6 +88,7 @@ public:
 	ViewMode	m_viewMode;
 	PoseMode	m_poseMode;
 	AnimMode	m_animMode;
+	DemoMode	m_demoMode;
 
 	Player*		m_player = nullptr;
 	Prop*		m_grid = nullptr;
@@ -112,12 +108,12 @@ public:
 	int m_debugID = 0;
 	bool m_showGUI = true;
 	bool m_showModel = true;
-	bool m_showBones = true;
-	bool m_showWireframe = true;
+	bool m_showBones = false;
+	bool m_showWireframe = false;
 	bool m_selectVerts = true;
 	bool m_selectBones = false;
 
 private:
-	float m_jointRadius = 5.f;
-	float m_boneRadius = 5.f;
+	float m_jointRadius = 2.f;
+	float m_boneRadius = 2.f;
 };

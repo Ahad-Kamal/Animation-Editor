@@ -87,6 +87,12 @@ void ViewMode::UpdateGUI()
 	}
 
 	//---------------------------------------
+	if( ImGui::Button( "Demo Mode" ) )
+	{
+		g_game->m_currentMode = Mode::DEMO_MODE;
+	}
+
+	//---------------------------------------
 	if( ImGui::CollapsingHeader( "Light Options" ) )
 	{
 		ImGui::Text( "Sunlight Direction" );
