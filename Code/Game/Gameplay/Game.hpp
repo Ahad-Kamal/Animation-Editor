@@ -113,7 +113,6 @@ public:
 	bool m_selectVerts = true;
 	bool m_selectBones = false;
 
-private:
 	float m_jointRadius = 2.f;
 	float m_boneRadius = 2.f;
 };

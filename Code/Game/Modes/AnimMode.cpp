@@ -79,12 +79,20 @@ void AnimMode::Update( [[maybe_unused]] float deltaSeconds )
 	{
 		model->EvaluateAnimAtFrameNum( m_currentFrame );
 	}
+	else
+	{
+		model->m_skeleton->SetToBindPose();
+	}
 
 	// Set Constants
 	unsigned int nextFrame = m_currentFrame + 1;
-	if( m_storedAnimations.empty() || nextFrame == m_storedAnimations[ m_currentAnimIndex ]->m_frameCount )
+
+	if( !m_storedAnimations.empty() && m_currentAnimIndex >= 0 )
 	{
-		nextFrame = 0;
+		if( nextFrame == m_storedAnimations[ m_currentAnimIndex ]->m_frameCount )
+		{
+			nextFrame = 0;
+		}
 	}
 	SetFrameConstants( m_currentFrame, nextFrame, 0.f );
 
@@ -922,7 +930,7 @@ bool AnimMode::ExportFBX()
 	//	Create the Exporter
 	FbxManager* fbxManager = g_engine->m_render->GetFbxManager();
 	FbxExporter* fbxExporter = FbxExporter::Create( fbxManager, "Exporter" );
-	std::string exportPath = "Data/Models/ExportedAnimation.fbx";
+	std::string exportPath = "Data/Models/Demo.fbx";
 
 	int fileFormat = fbxManager->GetIOPluginRegistry()->GetNativeWriterFormat();
 	if( !fbxExporter->Initialize( exportPath.c_str(), fileFormat, fbxManager->GetIOSettings() ) )
