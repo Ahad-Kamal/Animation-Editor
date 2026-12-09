@@ -295,6 +295,18 @@ void DemoMode::DemoMakeVertexAnimation()
 		animMode.m_isUnpausing = true;
 	}
 
+	if( model && model->m_skeleton )
+	{
+		modelAnimTimer->DecrementPeriodIfElapsed();
+		time = modelAnimTimer->GetElaspedTime();
+
+		model->EvaluateAnimAtTime( time );
+		animMode.m_currentFrame = model->m_currentAnimation->GetKeyframeAtTime( time ).m_frame;
+
+		model->m_skeleton->EvaluateBones();
+		model->m_skeleton->CreateJointsAndBones( g_game->m_jointRadius, g_game->m_boneRadius );
+	}
+
 	if( m_mode == Mode::VIEW_MODE )
 	{
 		model->m_mesh->m_modelToWorldTransform.AppendZRotation( 90.f );
@@ -320,8 +332,97 @@ void DemoMode::DemoMakeBlend()
 	AnimationClip* walkClip = model->m_animations[ 9 ];
 	AnimationClip* runClip = model->m_animations[ 6 ];
 
-	animMode.CreateBlend( idleClip, walkClip, 1, 6 );
-	animMode.CreateBlend( walkClip, runClip, 1, 6 );
+	animMode.CreateBlend( idleClip, walkClip, 1, 6, 5 );
+	animMode.m_currentAnimIndex = static_cast<int>( animMode.m_storedAnimations.size() ) - 1;
+	AnimationClip* idleToWalkClip = model->m_animations[ animMode.m_currentAnimIndex ];
+
+	animMode.CreateBlend( walkClip, runClip, 1, 6, 5 );
+	animMode.m_currentAnimIndex += 1;
+	AnimationClip* walkToRunClip = model->m_animations[ animMode.m_currentAnimIndex ];
+
+	animMode.CreateBlend( runClip, idleClip, 6, 1, 5 );
+	animMode.m_currentAnimIndex += 1;
+	AnimationClip* runToIdleClip = model->m_animations[ animMode.m_currentAnimIndex ];
+
+	animMode.CreateAnimation( "BlendedAnimation" );
+
+	AnimationClip* blendedClip = animMode.m_storedAnimations[ animMode.m_currentAnimIndex ];
+	blendedClip->m_keyframes = idleClip->m_keyframes;
+	blendedClip->m_keyframes.insert( blendedClip->m_keyframes.end(), idleToWalkClip->m_keyframes.begin(), idleToWalkClip->m_keyframes.end() );
+	blendedClip->m_keyframes.insert( blendedClip->m_keyframes.end(), walkClip->m_keyframes.begin(), walkClip->m_keyframes.end() );
+	blendedClip->m_keyframes.insert( blendedClip->m_keyframes.end(), walkClip->m_keyframes.begin(), walkClip->m_keyframes.end() );
+	blendedClip->m_keyframes.insert( blendedClip->m_keyframes.end(), walkClip->m_keyframes.begin(), walkClip->m_keyframes.end() );
+	blendedClip->m_keyframes.insert( blendedClip->m_keyframes.end(), walkToRunClip->m_keyframes.begin(), walkToRunClip->m_keyframes.end() );
+	blendedClip->m_keyframes.insert( blendedClip->m_keyframes.end(), runClip->m_keyframes.begin(), runClip->m_keyframes.end() );
+	blendedClip->m_keyframes.insert( blendedClip->m_keyframes.end(), runClip->m_keyframes.begin(), runClip->m_keyframes.end() );
+	blendedClip->m_keyframes.insert( blendedClip->m_keyframes.end(), runClip->m_keyframes.begin(), runClip->m_keyframes.end() );
+	blendedClip->m_keyframes.insert( blendedClip->m_keyframes.end(), runToIdleClip->m_keyframes.begin(), runToIdleClip->m_keyframes.end() );
+
+	blendedClip->m_frameCount = static_cast<unsigned int>( blendedClip->m_keyframes.size() );
+	animMode.m_currentFrame = 0;
+
+	AnimationOffsets& animOffsets = animMode.m_vertexOffsetsPerAnim.back();
+	for( unsigned int frameIndex = 0; frameIndex < blendedClip->m_frameCount; frameIndex++ )
+	{
+		std::vector<Vec3> vertexOffsets;
+		
+		for( unsigned int offsetIndex = 0; offsetIndex < model->m_mesh->m_vertices.size(); offsetIndex++ )
+		{
+			vertexOffsets.push_back( Vec3() );
+		}
+		
+		if( frameIndex != 0 )
+		{
+			animOffsets.push_back( vertexOffsets );
+		}
+		else
+		{
+			animOffsets[ 0 ] = vertexOffsets;
+		}
+	}
+
+	animMode.SetVertexOffsetBuffer();
+
+	Timer*& modelAnimTimer = g_game->m_modelAnimTimer;
+
+	delete modelAnimTimer;
+	modelAnimTimer = new Timer( model->GetCurrentAnimPeriod(), g_game->m_gameClock );
+	modelAnimTimer->Start();
+
+	animMode.m_isPlayback = true;
+	if( modelAnimTimer && model )
+	{
+		modelAnimTimer->Unpause();
+		animMode.m_isUnpausing = true;
+	}
+
+	if( model && model->m_skeleton )
+	{
+		modelAnimTimer->DecrementPeriodIfElapsed();
+		double time = modelAnimTimer->GetElaspedTime();
+
+		model->EvaluateAnimAtTime( time );
+		animMode.m_currentFrame = model->m_currentAnimation->GetKeyframeAtTime( time ).m_frame;
+
+		if( animMode.m_isUnpausing )
+		{
+			animMode.m_isUnpausing = false;
+		}
+
+		model->m_skeleton->EvaluateBones();
+		model->m_skeleton->CreateJointsAndBones( g_game->m_jointRadius, g_game->m_boneRadius );
+
+		if( m_mode == Mode::VIEW_MODE )
+		{
+			model->m_mesh->m_modelToWorldTransform = Mat44();
+			model->m_skeleton->m_modelToWorldTransform = Mat44();
+
+			model->m_mesh->m_modelToWorldTransform.AppendZRotation( 90.f );
+			model->m_skeleton->m_modelToWorldTransform.AppendZRotation( 90.f );
+		}
+	}
+
+	m_mode = Mode::ANIM_MODE;
 }
 
 //-----------------------------------------------------------------------------------------------

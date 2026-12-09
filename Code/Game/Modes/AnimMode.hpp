@@ -37,6 +37,7 @@ public:
 	void AddKeyframeFromPose( int poseIndex );
 	void AddKeyframeFromPose( Pose const& pose );
 	void DeleteKeyframe( int frameNum );
+
 	void CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex, int numFramesToCreate = 1 );
 	void CreateInterpolatedFrames( AnimationClip* animClip, Pose const& startPose, Pose const& endPose, unsigned int animIndex, int numFramesToCreate = 1 );
 	void CreateBlend( AnimationClip const* clipIn, AnimationClip const* clipOut, int inIndex, int outIndex, int inBetweenFrames = 5 );
