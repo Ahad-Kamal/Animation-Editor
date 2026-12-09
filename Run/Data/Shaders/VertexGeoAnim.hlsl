@@ -85,6 +85,15 @@ cbuffer SkinningConstants : register( b9 )
 };
 
 //-----------------------------------------------------------------------------------------------
+cbuffer FrameConstants : register( b10 )
+{
+    uint c_currentFrame;
+    uint c_nextFrame;
+    float c_fractionBetween;
+    float FRAME_EMPTY_PADDING;
+}
+
+//-----------------------------------------------------------------------------------------------
 cbuffer WindowConstants : register( b11 )
 {
     float c_windowWidth;
@@ -123,6 +132,15 @@ float SmoothStep3( float t )
     return partC + partD;
 }
 
+//-----------------------------------------------------------------------------------------------
+float3 GetVertexOffset( uint vertexID )
+{
+    uint currentIndex = ( c_currentFrame * c_vertexCount ) + vertexID;
+    float3 currentOffset = s_vertexAnimBuffer[ currentIndex ];
+	
+    return currentOffset;
+}
+
 //------------------------------------------------------------------------------------------------
 GeometryInput VertexMain( VertexInput input )
 {
@@ -131,9 +149,32 @@ GeometryInput VertexMain( VertexInput input )
     float4 modelBitangent = float4( input.modelBitangent, 0.0f );
     float4 modelNormal = float4( input.modelNormal, 0.0f );
 	
+    float3 offset = GetVertexOffset( input.id );
+    offset *= float3( 0.053f, 0.053f, 0.053f ); // test offset conversion
+    modelPosition.xyz += offset;
+    
     uint4 jointIndices = input.jointIndices;
     float3 jointWeights = input.jointWeights;
 	
+    // Don't do skinning if the vertex is not skinned
+    if( jointIndices.x == 0 && jointIndices.y == 0 && jointIndices.z == 0 && jointIndices.w == 0 &&
+		jointWeights.x == 0 && jointWeights.y == 0 && jointWeights.z == 0 )
+    {
+        float4 worldPosition = mul( c_modelToWorldTransform, modelPosition );
+        float4 cameraPosition = mul( c_worldToCameraTransform, worldPosition );
+        float4 renderPosition = mul( c_cameraToRenderTransform, cameraPosition );
+        float4 clipPosition = mul( c_renderToClipTransform, renderPosition );
+
+        float3 worldTangent = mul( c_modelToWorldTransform, modelTangent ).xyz;
+        float3 worldBitangent = mul( c_modelToWorldTransform, modelBitangent ).xyz;
+        float3 worldNormal = mul( c_modelToWorldTransform, modelNormal ).xyz;
+
+        PixelInput vsOutput;
+        vsOutput.clipPosition = clipPosition;
+        vsOutput.color = input.color;
+        return vsOutput;
+    }
+    
     float4 skinnedPosition = 0.f;
     float4 skinnedTangent = 0.f;
     float4 skinnedBitangent = 0.f;

@@ -20,6 +20,8 @@ private:
 	void DemoLoadModel();
 	void DemoMakeSkeletalAnimation();
 	void DemoMakeVertexAnimation();
+	void DemoMakeBlend();
+	void DemoExport();
 
 private:
 	Mode m_mode = Mode::VIEW_MODE;

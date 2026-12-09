@@ -62,7 +62,7 @@ void AnimMode::Update( [[maybe_unused]] float deltaSeconds )
 	Timer* modelAnimTimer = g_game->m_modelAnimTimer;
 
 	// Update Model Pose
-	if( modelAnimTimer && m_isPlayback )
+	if( model && modelAnimTimer && m_isPlayback )
 	{
 		modelAnimTimer->DecrementPeriodIfElapsed();
 		double time = modelAnimTimer->GetElaspedTime();
@@ -75,11 +75,11 @@ void AnimMode::Update( [[maybe_unused]] float deltaSeconds )
 			m_isUnpausing = false;
 		}
 	}
-	else if( modelAnimTimer )
+	else if( model && model->m_skeleton && modelAnimTimer )
 	{
 		model->EvaluateAnimAtFrameNum( m_currentFrame );
 	}
-	else
+	else if( model && model->m_skeleton )
 	{
 		model->m_skeleton->SetToBindPose();
 	}
@@ -492,7 +492,7 @@ void AnimMode::LoadPose( std::string poseName )
 void AnimMode::CreateAnimation( std::string const& animationName )
 {
 	Model* model = g_game->m_model;
-	if( !model || !model->m_skeleton )
+	if( !model )
 	{
 		return;
 	}
@@ -505,13 +505,16 @@ void AnimMode::CreateAnimation( std::string const& animationName )
 
 	std::vector<JointPose> jointPoses;
 
-	for( Bone* bone : model->m_skeleton->m_boneList )
+	if( model->m_skeleton )
 	{
-		Mat44 localTransform = bone->m_localTransform;
-		JointPose newJointPose = JointPose( bone->m_name, localTransform.GetTranslation3D(),
-			localTransform.GetQuaternion(), localTransform.GetUniformScale() );
+		for( Bone* bone : model->m_skeleton->m_boneList )
+		{
+			Mat44 localTransform = bone->m_localTransform;
+			JointPose newJointPose = JointPose( bone->m_name, localTransform.GetTranslation3D(),
+				localTransform.GetQuaternion(), localTransform.GetUniformScale() );
 
-		jointPoses.push_back( newJointPose );
+			jointPoses.push_back( newJointPose );
+		}
 	}
 
 	Keyframes keyframes;
@@ -531,6 +534,9 @@ void AnimMode::CreateAnimation( std::string const& animationName )
 	m_vertexOffsetsPerAnim.push_back( animOffsets );
 
 	model->m_animations.push_back( animClip );
+
+	m_currentAnimIndex = static_cast<int>( m_storedAnimations.size() - 1 );
+	ChangeAnimation( m_currentAnimIndex );
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -564,6 +570,20 @@ void AnimMode::CreateAnimation( std::string const& animationName, Pose const& in
 	m_vertexOffsetsPerAnim.push_back( animOffsets );
 
 	model->m_animations.push_back( animClip );
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::ChangeAnimation( int animToSwitchTo )
+{
+	Model* model = g_game->m_model;
+	m_currentAnimIndex = model->SwitchAnimation( animToSwitchTo );
+	m_currentFrame = 0;
+
+	SetVertexOffsetBuffer();
+
+	delete g_game->m_modelAnimTimer;
+	g_game->m_modelAnimTimer = new Timer( model->GetCurrentAnimPeriod(), g_game->m_gameClock );
+	g_game->m_modelAnimTimer->Start();
 }
 
 //-----------------------------------------------------------------------------------------------
@@ -699,7 +719,7 @@ void AnimMode::CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex,
 	Skeleton* skeleton = g_game->m_model->m_skeleton;
 	Mesh* mesh = g_game->m_model->m_mesh;
 
-	if( !skeleton || !mesh || !animation )
+	if( !mesh || !animation )
 	{
 		return;
 	}
@@ -717,25 +737,28 @@ void AnimMode::CreateInterpolatedFrames( int frameStartIndex, int frameEndIndex,
 	for( int frameIndex = 0; frameIndex < numFramesToCreate; frameIndex++ )
 	{
 		Keyframe newKeyframe;
-		for( unsigned int jointIndex = 0; jointIndex < skeleton->m_boneList.size(); jointIndex++ )
+		if( skeleton )
 		{
-			JointPose startingPose = frameStart.m_jointPoses[ jointIndex ];
-			JointPose endingPose = frameEnd.m_jointPoses[ jointIndex ];
+			for( unsigned int jointIndex = 0; jointIndex < skeleton->m_boneList.size(); jointIndex++ )
+			{
+				JointPose startingPose = frameStart.m_jointPoses[ jointIndex ];
+				JointPose endingPose = frameEnd.m_jointPoses[ jointIndex ];
 
-			Vec3 startingPosition = startingPose.m_position;
-			Quaternion startingRotation = startingPose.m_orientation;
-			float startingScale = startingPose.m_scale;
+				Vec3 startingPosition = startingPose.m_position;
+				Quaternion startingRotation = startingPose.m_orientation;
+				float startingScale = startingPose.m_scale;
 
-			Vec3 endingPosition = endingPose.m_position;
-			Quaternion endingRotation = endingPose.m_orientation;
-			float endingScale = endingPose.m_scale;
+				Vec3 endingPosition = endingPose.m_position;
+				Quaternion endingRotation = endingPose.m_orientation;
+				float endingScale = endingPose.m_scale;
 
-			Vec3 newPosition = Interpolate( startingPosition, endingPosition, t );
-			Quaternion newRotation = NInterpolate( startingRotation, endingRotation, t );
-			float newScale = Interpolate( startingScale, endingScale, t );
+				Vec3 newPosition = Interpolate( startingPosition, endingPosition, t );
+				Quaternion newRotation = NInterpolate( startingRotation, endingRotation, t );
+				float newScale = Interpolate( startingScale, endingScale, t );
 
-			JointPose newPose = JointPose( skeleton->m_boneList[ jointIndex ]->m_name, newPosition, newRotation, newScale );
-			newKeyframe.m_jointPoses.push_back( newPose );
+				JointPose newPose = JointPose( skeleton->m_boneList[ jointIndex ]->m_name, newPosition, newRotation, newScale );
+				newKeyframe.m_jointPoses.push_back( newPose );
+			}
 		}
 
 		std::vector<Vec3> newVertexOffsets;
@@ -897,7 +920,7 @@ void AnimMode::CreateBlend( AnimationClip const* clipIn, AnimationClip const* cl
 bool AnimMode::ExportFBX()
 {
 	Model* model = g_game->m_model;
-	if( !model || !model->m_mesh || !model->m_skeleton )
+	if( !model || !model->m_mesh )
 	{
 		return false;
 	}
@@ -905,6 +928,11 @@ bool AnimMode::ExportFBX()
 	Skeleton* skeleton = model->m_skeleton;
 
 	std::string filePath = g_game->m_model->GetFilePath();
+	if( filePath.empty() )
+	{
+		filePath = g_game->m_model->m_mesh->m_name;
+	}
+
 	FbxScene* scene = g_engine->m_render->CreateOrGetFbxScene( filePath.c_str() );
 	if( !scene )
 	{
@@ -912,10 +940,14 @@ bool AnimMode::ExportFBX()
 		return false;
 	}
 
-	// Create blend shape; Note: Do I need to clear any existing blends? probably. //---------------------------------------
-	FbxBlendShape* blendShape = FbxBlendShape::Create( scene, "VertexAnimations" );
 	FbxMesh* fbxMesh = mesh->GetNode()->GetMesh();
-	fbxMesh->AddDeformer( blendShape );
+	// Create blend shape; Note: Do I need to clear any existing blends? probably. //---------------------------------------
+	/*FbxBlendShape* blendShape = FbxBlendShape::Create( scene, "VertexAnimations" );
+	fbxMesh->AddDeformer( blendShape );*/
+
+	//// Store channels for each animation
+	//std::vector<std::vector<FbxBlendShapeChannel*>> channelsPerAnimation;
+	//channelsPerAnimation.resize( m_storedAnimations.size() );
 
 	// Create anim stacks
 	for( unsigned int animIndex = 0; animIndex < m_storedAnimations.size(); animIndex++ )
@@ -923,6 +955,10 @@ bool AnimMode::ExportFBX()
 		AnimationClip& currentAnim = *m_storedAnimations[ animIndex ];
 		if( currentAnim.m_needsExporting )
 		{
+			std::string deformerName = currentAnim.m_name + "_VertexAnimations";
+			FbxBlendShape* blendShape = FbxBlendShape::Create( scene, deformerName.c_str() );
+			fbxMesh->AddDeformer( blendShape );
+
 			ExportAnimation( scene, blendShape, mesh, skeleton, currentAnim, animIndex );
 		}
 	}
@@ -993,10 +1029,13 @@ bool AnimMode::ExportAnimation( FbxScene* scene, FbxBlendShape* blendShape, Mesh
 		{
 			// Adds a keyframe and writes skeletal animation information
 			Keyframe& keyframe = animation.m_keyframes[ frameIndex ];
-			AddFbxKeyframe( animLayer, skeleton, keyframe, animation.m_framesPerSecond );
+			if( skeleton )
+			{
+				AddFbxKeyframe( animLayer, skeleton, keyframe, animation.m_framesPerSecond );
+			}
 
 			// Create blend shape channel
-			std::string channelName = "Frame_" + std::to_string( keyframe.m_frame );
+			std::string channelName = "Anim_" + std::to_string( animIndex ) + "_Frame_" + std::to_string( keyframe.m_frame );
 			FbxBlendShapeChannel* blendShapeChannel = FbxBlendShapeChannel::Create( scene, channelName.c_str() );
 			blendShape->AddBlendShapeChannel( blendShapeChannel );
 			channels.push_back( blendShapeChannel );
@@ -1039,6 +1078,8 @@ bool AnimMode::ExportAnimation( FbxScene* scene, FbxBlendShape* blendShape, Mesh
 
 		double time = static_cast<double>( animation.m_frameCount - 1 ) / static_cast<double>( animation.m_framesPerSecond );
 		endTime.SetSecondDouble( time );
+
+		DisableBlendShapeInOtherStacks( scene, blendShape, animStack );
 	}
 
 	// Set animation time span
@@ -1120,10 +1161,12 @@ void AnimMode::AddFbxKey( FbxAnimCurve* curve, FbxTime const& time, float value 
 //-----------------------------------------------------------------------------------------------
 void AnimMode::AddMorphTarget( FbxScene* scene, FbxMesh* mesh, FbxBlendShapeChannel* blendShapeChannel, Keyframe const& keyframe, unsigned int animIndex )
 {
-	std::string shapeName = "FrameShape_" + std::to_string( keyframe.m_frame );
+	std::string shapeName = "Anim_" + std::to_string( animIndex ) +	"_FrameShape_" + std::to_string( keyframe.m_frame );
 	FbxShape* shape = FbxShape::Create( scene, shapeName.c_str() );
-	shape->SetLegacyStyle( false );
-	shape->SetAbsoluteMode( true );
+	//shape->SetLegacyStyle( false );
+	//shape->SetAbsoluteMode( true );
+	shape->SetLegacyStyle( true );
+	shape->SetAbsoluteMode( false );
 
 	// Note: Change to use my Mesh instead of FbxMesh? //---------------------------------------
 	int vertexCount = mesh->GetControlPointsCount();
@@ -1148,13 +1191,63 @@ void AnimMode::AddMorphTarget( FbxScene* scene, FbxMesh* mesh, FbxBlendShapeChan
 		Vec3 offset = vertexOffsets[ vertexIndex ];
 		offset *= 0.053f; // Editor to shader offset conversion
 
-		FbxVector4 targetPosition( offset.x, offset.y, offset.z, 0.f );
+		FbxVector4 targetPosition( basePosition[ 0 ] + offset.x, basePosition[ 1 ] + offset.y, basePosition[ 2 ] + offset.z, 0.f );
 
 		shape->SetControlPointAt( targetPosition, vertexIndex );
 	}
 
 	// Add the target to the blend shape channel
 	blendShapeChannel->AddTargetShape( shape, 100.0 );
+}
+
+//-----------------------------------------------------------------------------------------------
+void AnimMode::DisableBlendShapeInOtherStacks( FbxScene* scene, FbxBlendShape* blendShape, FbxAnimStack* currentStack )
+{
+	FbxBlendShapeChannel* channel = nullptr;
+
+	for( int channelIndex = 0; channelIndex < blendShape->GetBlendShapeChannelCount(); channelIndex++ )
+	{
+		channel = blendShape->GetBlendShapeChannel( channelIndex );
+
+		int stackCount = scene->GetSrcObjectCount<FbxAnimStack>();
+
+		for( int stackIndex = 0; stackIndex < stackCount; stackIndex++ )
+		{
+			FbxAnimStack* stack = scene->GetSrcObject<FbxAnimStack>( stackIndex );
+
+			if( stack == currentStack )
+			{
+				continue;
+			}
+
+			FbxAnimLayer* layer = stack->GetMember<FbxAnimLayer>( 0 );
+			if( !layer )
+			{
+				continue;
+			}
+
+			FbxAnimCurve* curve =
+				channel->DeformPercent.GetCurve( layer, true );
+
+			if( !curve )
+			{
+				continue;
+			}
+
+			FbxTime startTime;
+			startTime.SetSecondDouble( 0.0 );
+
+			curve->KeyModifyBegin();
+
+			int keyIndex = curve->KeyAdd( startTime );
+			curve->KeySetValue( keyIndex, 0.f );
+			curve->KeySetInterpolation(
+				keyIndex,
+				FbxAnimCurveDef::eInterpolationConstant );
+
+			curve->KeyModifyEnd();
+		}
+	}
 }
 
 //-----------------------------------------------------------------------------------------------

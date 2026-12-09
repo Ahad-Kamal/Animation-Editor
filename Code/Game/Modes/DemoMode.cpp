@@ -79,6 +79,18 @@ void DemoMode::UpdateGUI()
 		DemoMakeVertexAnimation();
 	}
 
+	//---------------------------------------
+	if( ImGui::Button( "Make Blend" ) )
+	{
+		DemoMakeBlend();
+	}
+
+	//---------------------------------------
+	if( ImGui::Button( "Export" ) )
+	{
+		DemoExport();
+	}
+
 	ImGui::Text( "" );
 	//---------------------------------------
 	if( ImGui::Button( "Go To View Mode" ) )
@@ -224,22 +236,33 @@ void DemoMode::DemoMakeVertexAnimation()
 		modelAnimTimer = nullptr;
 	}
 
-	model->m_skeleton->SetToBindPose();
+	model->SwitchAnimation( 1 );
+	animMode.m_currentAnimIndex = 1;
+	animMode.m_currentFrame = 0;
+
+	modelAnimTimer = new Timer( model->GetCurrentAnimPeriod(), g_game->m_gameClock );
+	modelAnimTimer->Start();
+	animMode.m_isPlayback = true;
+
+	modelAnimTimer->DecrementPeriodIfElapsed();
+	double time = modelAnimTimer->GetElaspedTime();
+
+	model->EvaluateAnimAtTime( time );
+	animMode.m_currentFrame = model->m_currentAnimation->GetKeyframeAtTime( time ).m_frame;
+
+	model->m_skeleton->EvaluateBones();
+	model->m_skeleton->CreateJointsAndBones( g_game->m_jointRadius, g_game->m_boneRadius );
 	
 	animMode.CreateAnimation( "SinWave" );
 	animMode.m_currentAnimIndex = static_cast<int>( animMode.m_storedAnimations.size() ) - 1;
 	model->SwitchAnimation( animMode.m_currentAnimIndex );
-	animMode.m_currentFrame = 0;
-
-	modelAnimTimer = new Timer( model->GetCurrentAnimPeriod(), g_game->m_gameClock );
-	
+	animMode.m_currentFrame = 0;	
 
 	for( int frameIndex = 0; frameIndex < 19; frameIndex++ )
 	{
 		animMode.AddKeyframe();
 	}
 
-	float t = 0.f;
 	AnimationOffsets& animOffsets = animMode.m_vertexOffsetsPerAnim.back();
 	for( int frameIndex = 0; frameIndex < 20; frameIndex++ )
 	{
@@ -266,25 +289,50 @@ void DemoMode::DemoMakeVertexAnimation()
 	}
 	animMode.SetVertexOffsetBuffer();
 
-	modelAnimTimer->Start();
-	animMode.m_isPlayback = true;
 	if( modelAnimTimer && model )
 	{
 		modelAnimTimer->Unpause();
 		animMode.m_isUnpausing = true;
 	}
 
-	if( m_mode == Mode::ANIM_MODE )
+	if( m_mode == Mode::VIEW_MODE )
 	{
 		model->m_mesh->m_modelToWorldTransform.AppendZRotation( 90.f );
 		model->m_skeleton->m_modelToWorldTransform.AppendZRotation( 90.f );
-
-		model->m_mesh->m_modelToWorldTransform.AppendXRotation( 90.f );
-		model->m_skeleton->m_modelToWorldTransform.AppendXRotation( 90.f );
-
-		model->m_mesh->m_modelToWorldTransform.AppendYRotation( 180.f );
-		model->m_skeleton->m_modelToWorldTransform.AppendYRotation( 180.f );
 	}
 
 	m_mode = Mode::ANIM_MODE;
+}
+
+//-----------------------------------------------------------------------------------------------
+void DemoMode::DemoMakeBlend()
+{
+	Model*& model = g_game->m_model;
+
+	if( !model )
+	{
+		return;
+	}
+
+	AnimMode& animMode = g_game->m_animMode;
+
+	AnimationClip* idleClip = model->m_animations[ 1 ];
+	AnimationClip* walkClip = model->m_animations[ 9 ];
+	AnimationClip* runClip = model->m_animations[ 6 ];
+
+	animMode.CreateBlend( idleClip, walkClip, 1, 6 );
+	animMode.CreateBlend( walkClip, runClip, 1, 6 );
+}
+
+//-----------------------------------------------------------------------------------------------
+void DemoMode::DemoExport()
+{
+	Model*& model = g_game->m_model;
+
+	if( !model )
+	{
+		return;
+	}
+
+	g_game->m_animMode.ExportFBX();
 }

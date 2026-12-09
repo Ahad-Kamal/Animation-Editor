@@ -147,6 +147,30 @@ PixelInput VertexMain( VertexInput input )
 	uint4 jointIndices = input.jointIndices;
 	float3 jointWeights = input.jointWeights;
 	
+	// Don't do skinning if the vertex is not skinned
+    if( jointIndices.x == 0 && jointIndices.y == 0 && jointIndices.z == 0 && jointIndices.w == 0 &&
+		jointWeights.x == 0 && jointWeights.y == 0 && jointWeights.z == 0 )
+    {
+        float4 worldPosition = mul( c_modelToWorldTransform, modelPosition );
+        float4 cameraPosition = mul( c_worldToCameraTransform, worldPosition );
+        float4 renderPosition = mul( c_cameraToRenderTransform, cameraPosition );
+        float4 clipPosition = mul( c_renderToClipTransform, renderPosition );
+
+        float3 worldTangent = mul( c_modelToWorldTransform, modelTangent ).xyz;
+        float3 worldBitangent = mul( c_modelToWorldTransform, modelBitangent ).xyz;
+        float3 worldNormal = mul( c_modelToWorldTransform, modelNormal ).xyz;
+
+        PixelInput vsOutput;
+        vsOutput.clipPosition = clipPosition;
+        vsOutput.color = input.color;
+        vsOutput.uv = input.uv;
+        vsOutput.worldPosition = worldPosition.xyz;
+        vsOutput.worldTangent = worldTangent;
+        vsOutput.worldBitangent = worldBitangent;
+        vsOutput.worldNormal = worldNormal;
+        return vsOutput;
+    }
+	
 	float4 skinnedPosition = 0.f;
 	float4 skinnedTangent = 0.f;
 	float4 skinnedBitangent = 0.f;

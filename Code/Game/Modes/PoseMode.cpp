@@ -354,7 +354,7 @@ void PoseMode::UpdateGUI()
 //-----------------------------------------------------------------------------------------------
 void PoseMode::SavePose( std::string poseName )
 {
-	if( !g_game->m_model || !g_game->m_model->m_skeleton )
+	if( !g_game->m_model  )
 	{
 		return;
 	}
@@ -365,7 +365,11 @@ void PoseMode::SavePose( std::string poseName )
 		SystemDialogue_Okay( "Duplicate Pose Name", "A pose with this name already exists", MsgSeverityLevel::WARNING );
 	}
 
-	Keyframe keyframe = CreateKeyframeFromPose( g_game->m_model->m_skeleton );
+	Keyframe keyframe;
+	if( g_game->m_model->m_skeleton )
+	{
+		keyframe = CreateKeyframeFromPose( g_game->m_model->m_skeleton );
+	}
 	Pose pose = Pose( keyframe, poseName, m_poseVertexOffsets );
 	g_game->m_savedPoses.push_back( pose );
 }

@@ -31,6 +31,7 @@ public:
 	void LoadPose( std::string poseName );
 	void CreateAnimation( std::string const& animationName );
 	void CreateAnimation( std::string const& animationName, Pose const& initialPose );
+	void ChangeAnimation( int animToSwitchTo );
 
 	void AddKeyframe();
 	void AddKeyframeFromPose( int poseIndex );
@@ -45,6 +46,7 @@ public:
 	void AddFbxKeyframe( FbxAnimLayer* layer, Skeleton* skeleton, Keyframe const& keyframe, unsigned int const& fps );
 	void AddFbxKey( FbxAnimCurve* curve, FbxTime const& time, float value );
 	void AddMorphTarget( FbxScene* scene, FbxMesh* mesh, FbxBlendShapeChannel* blendShapeChannel, Keyframe const& keyframe, unsigned int animIndex );
+	void DisableBlendShapeInOtherStacks( FbxScene* scene, FbxBlendShape* blendShape, FbxAnimStack* currentStack );
 
 	void SetVertexOffsetBuffer();
 	void MakeIndexifiedOffsets( std::vector<Vec3>& vertexOffsetsOut, std::vector<Vec3> const& vertexOffsetsIn );
