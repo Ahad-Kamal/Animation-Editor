@@ -156,7 +156,7 @@ void Game::Render() const
 	}
 
 	m_player->Render();
-	RenderDebugInfo();
+	//RenderDebugInfo();
 
 	if( g_engine->m_devConsole->IsOpen() )
 	{
