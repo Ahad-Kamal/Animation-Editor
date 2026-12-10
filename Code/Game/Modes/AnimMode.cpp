@@ -165,11 +165,13 @@ void AnimMode::UpdateGUI()
 		model->m_skeleton->SetToBindPose();
 		if( model->m_mesh )
 		{
+			model->m_mesh->m_modelToWorldTransform = Mat44();
 			model->m_mesh->m_modelToWorldTransform.AppendXRotation( 90.f );
 			g_game->m_modelRotation = EulerAngles( 0.f, 0.f, 90.f );
 		}
 		if( model->m_skeleton )
 		{
+			model->m_skeleton->m_modelToWorldTransform = Mat44();
 			model->m_skeleton->m_modelToWorldTransform.AppendXRotation( 90.f );
 		}
 	}
