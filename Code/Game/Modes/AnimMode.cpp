@@ -314,6 +314,10 @@ void AnimMode::UpdateGUI()
 
 	if( m_currentAnimIndex != static_cast<int>( model->m_animationIndex ) )
 	{
+		model->m_mesh->m_modelToWorldTransform = Mat44();
+		model->m_skeleton->m_modelToWorldTransform = Mat44();
+
+
 		model->SwitchAnimation( m_currentAnimIndex );
 		m_currentFrame = 0;
 
@@ -324,6 +328,7 @@ void AnimMode::UpdateGUI()
 		g_game->m_modelAnimTimer->Start();
 
 		skipFrameCheck = true;
+		Update( 0.f );
 	}
 
 	////---------------------------------------

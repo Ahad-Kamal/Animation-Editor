@@ -199,7 +199,7 @@ void PoseMode::UpdateGUI()
 			skeleton = model->m_skeleton;
 		}
 
-		if( m_selectedBone )
+		if( g_game->m_selectBones && m_selectedBone )
 		{
 			ImGui::Text( "" );
 			std::string boneString = "Selected Bone: " + m_selectedBone->m_name;
@@ -291,7 +291,7 @@ void PoseMode::UpdateGUI()
 			}
 		}
 
-		if( !m_selectedVerticies.empty() )
+		if( g_game->m_selectVerts && !m_selectedVerticies.empty() )
 		{
 			ImGui::Text( "" );
 			int index = m_selectedVertIndicies[ 0 ];

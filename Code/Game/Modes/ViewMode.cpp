@@ -78,6 +78,7 @@ void ViewMode::UpdateGUI()
 	if( ImGui::Button( "Open File" ) )
 	{
 		g_game->LoadModel();
+		model = g_game->m_model;
 	}
 
 	//---------------------------------------

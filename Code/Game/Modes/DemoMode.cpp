@@ -258,13 +258,13 @@ void DemoMode::DemoMakeVertexAnimation()
 	model->SwitchAnimation( animMode.m_currentAnimIndex );
 	animMode.m_currentFrame = 0;	
 
-	for( int frameIndex = 0; frameIndex < 19; frameIndex++ )
+	for( int frameIndex = 0; frameIndex < 38; frameIndex++ )
 	{
 		animMode.AddKeyframe();
 	}
 
 	AnimationOffsets& animOffsets = animMode.m_vertexOffsetsPerAnim.back();
-	for( int frameIndex = 0; frameIndex < 20; frameIndex++ )
+	for( int frameIndex = 0; frameIndex < 39; frameIndex++ )
 	{
 		std::vector<Vec3> vertexOffsets;
 
@@ -272,7 +272,7 @@ void DemoMode::DemoMakeVertexAnimation()
 		{
 			SkinnedVertex vertex = model->m_mesh->m_vertices[ offsetIndex ];
 			float zPos = vertex.m_position.z;
-			float xOffset = sinf( zPos + frameIndex );
+			float xOffset = sinf( zPos + frameIndex * 0.5f );
 
 			Vec3 vertexOffset = Vec3( xOffset, 0.f, 0.f );
 			vertexOffsets.push_back( vertexOffset );
@@ -360,6 +360,12 @@ void DemoMode::DemoMakeBlend()
 
 	blendedClip->m_frameCount = static_cast<unsigned int>( blendedClip->m_keyframes.size() );
 	animMode.m_currentFrame = 0;
+
+	for( unsigned int frameIndex = 0; frameIndex < blendedClip->m_frameCount; frameIndex++ )
+	{
+		blendedClip->m_keyframes[ frameIndex ].m_frame = frameIndex;
+		blendedClip->m_keyframes[ frameIndex ].m_endFrame = frameIndex + 1;
+	}
 
 	AnimationOffsets& animOffsets = animMode.m_vertexOffsetsPerAnim.back();
 	for( unsigned int frameIndex = 0; frameIndex < blendedClip->m_frameCount; frameIndex++ )

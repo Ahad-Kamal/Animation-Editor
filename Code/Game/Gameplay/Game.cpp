@@ -310,6 +310,19 @@ void Game::LoadModel()
 
 		m_poseMode.Reset();
 		m_animMode.Reset();
+
+		if( m_model )
+		{
+			if( m_model->m_mesh )
+			{
+				m_model->m_mesh->m_modelToWorldTransform.AppendXRotation( 90.f );
+				m_modelRotation = EulerAngles( 0.f, 0.f, 90.f );
+			}
+			if( m_model->m_skeleton )
+			{
+				m_model->m_skeleton->m_modelToWorldTransform.AppendXRotation( 90.f );
+			}
+		}
 	}
 }
 

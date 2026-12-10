@@ -178,7 +178,7 @@ GeometryInput VertexMain( VertexInput input )
             skinnedTangent += mul( c_skinningMatrices[ jointIndices.w ], modelTangent ) * fourthWeight;
             skinnedBitangent += mul( c_skinningMatrices[ jointIndices.w ], modelBitangent ) * fourthWeight;
             skinnedNormal += mul( c_skinningMatrices[ jointIndices.w ], modelNormal ) * fourthWeight;
-        }
+        }          
     }
 	
     float4 worldPosition = mul( c_modelToWorldTransform, skinnedPosition );
@@ -189,6 +189,7 @@ GeometryInput VertexMain( VertexInput input )
     GeometryInput vsOutput;
     vsOutput.clipPosition = clipPosition;
     vsOutput.color = input.color;
+    //vsOutput.color = float4( jointWeights.x, jointWeights.y, jointWeights.z, 1.f );
     
     return vsOutput;
 }
